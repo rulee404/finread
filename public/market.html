@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinRead · 美股投资研究</title><meta name="description" content="美股投资动态、原始研报、周报与公开交易记录。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f7e5e9%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23801c34%22%2F%3E%0A%20%20%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%22.5%22%20opacity%3D%22.25%22%2F%3E%0A%20%20%3Ctext%20x%3D%229%22%20y%3D%2224%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2222%22%20fill%3D%22url(%23g)%22%3EF%3C%2Ftext%3E%0A%20%20%3Crect%20x%3D%2219%22%20y%3D%229%22%20width%3D%225%22%20height%3D%222.2%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.7%22%2F%3E%0A%3C%2Fsvg%3E%0A">
+<style>:root {
+  color-scheme: light;
+  --paper: #fff;
+  --bg: #f7f7f8;
+  --ink: #202024;
+  --muted: #605e66;
+  --rule: #dcdbdf;
+  --shade: #f1f0f2;
+  --accent: #961e39;
+  --wine: #63172a;
+  --wash: #f7ecef;
+  --sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --headline: "STIX Two Text", "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --chart-line: #434753;
+  --chart-guide: #737782;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums }
+h1,h2,h3,p { margin: 0 }
+a { color: var(--accent); text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: 3px }
+::selection { background: #f2cdd5; color: var(--ink) }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+.metric summary:focus-visible { outline-offset: -3px }
+.wrap { width: min(1240px,calc(100% - 64px)); margin-inline: auto }
+header { background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 3 }
+html { scroll-padding-top: 68px }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px }
+.brand { color: var(--ink); font: 750 29px/1 var(--sans); letter-spacing: -.065em }
+.brand span { color: var(--accent) }
+.brand:hover { text-decoration: none }
+nav { display: flex; gap: clamp(14px,3vw,42px) }
+nav a { font-size: 13px; font-weight: 580; color: var(--muted); padding-block: 10px }
+.intro { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 28px 0 18px }
+h1 { font-size: clamp(28px,4vw,42px); line-height: 1.15; letter-spacing: -.025em }
+.intro p { font-size: 12px; color: var(--muted) }
+.intro time { color: var(--ink); font-weight: 650 }
+.features { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; overflow: hidden }
+.feature { display: flex; flex-direction: column; min-width: 0; padding: 14px clamp(9px,1.3vw,18px); color: var(--ink); border-left: 1px solid var(--rule) }
+.feature:first-child { border: 0 }
+.feature:hover { background: var(--wash); text-decoration: none }
+.feature span { font-size: 13px; font-weight: 640 }
+.feature strong { font-size: clamp(18px,2.1vw,29px); letter-spacing: -.045em; line-height: 1.4; margin-block: 5px 3px }
+.feature em { font:500 .54em var(--sans); color:var(--muted); letter-spacing:0 }
+.feature small { font-size: 11px; color: var(--muted); margin-top: auto }
+section { margin-top: 32px }
+h2 { font-size: 25px; letter-spacing: -.04em; line-height: 1.3; margin-bottom: 12px }
+.board { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 14px }
+.board h3 { font-size: 15px; padding: 12px 17px 10px }
+.inflation-note { padding: 0 17px 12px; font-size: 12px; color: var(--muted) }
+.inflation-note a { white-space: nowrap; margin-left: .5em }
+.metric-grid { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,3.2fr) minmax(92px,.94fr) minmax(76px,.76fr) minmax(64px,.85fr) minmax(77px,.8fr); gap: 16px; align-items: center; padding-inline: 16px }
+.colheads { background: var(--shade); border-block: 1px solid var(--rule); padding-block: 6px; color: var(--muted); font-size: 11px }
+.colheads span:nth-child(n+3),.value,.change,.period { text-align: right }
+.colheads span:nth-child(5) { text-align: center }
+.metric+.metric { border-top: 1px solid var(--rule) }
+.metric:target { background: var(--wash); box-shadow: inset 3px 0 var(--accent) }
+summary { list-style: none; cursor: pointer; min-height: 56px; padding-block: 10px }
+summary::-webkit-details-marker { display:none }
+summary:hover,details[open] summary { background: var(--shade) }
+.label { font-size: 14px; font-weight: 650; display: flex; align-items: baseline; gap: 8px; line-height: 1.45 }
+.label i { flex: 0 0 6px; height: 6px; border-right: 1.5px solid var(--accent); border-top: 1.5px solid var(--accent); transform: translateY(-2px) rotate(45deg) }
+details[open] .label i { transform: translateY(-3px) rotate(135deg) }
+.definition { color: #4d4c53; font-size: 13px; line-height: 1.62 }
+.value { font-size: 15px; font-weight: 680; line-height: 1.35 }
+.value small { display: block; color: var(--muted); font-size: 11px }
+.change,.period { font-size: 12px; color: var(--muted) }
+.direction-1 { color: #117150 }
+.direction--1 { color: #954353 }
+.trace { min-width: 0; text-align:center; color: var(--muted) }
+.spark { display: block; width: 100%; height: 25px }
+.detail { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 24px; padding: 16px 24px; background: #fafafa; border-top: 1px solid var(--rule) }
+.method:only-child { grid-column: 1/-1 }
+.chart-head { display:flex; align-items:center; justify-content:space-between }
+.chart-head b,.method b { font-size: 13px }
+select { font: inherit; font-size:12px; color:var(--ink); border: 1px solid var(--rule); background: white; border-radius: 5px; padding: 4px }
+.chart { width: 100%; height: 153px; display:block; touch-action:pan-y }
+output, .method p, .sources { font-size:12px; color: var(--muted) }
+.method p { margin: 5px 0 8px }
+.sources { display:flex; flex-wrap:wrap; gap:4px 12px }
+.sources a { text-decoration:underline; text-underline-offset:3px }
+footer { margin-top:24px; border-top:1px solid var(--rule); padding:14px 0 26px; display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:12px }
+footer a { white-space:nowrap }
+@media (max-width: 950px) {
+  .wrap { width:calc(100% - 32px) }
+  .metric-grid { gap:9px; padding-inline:11px; grid-template-columns:minmax(0,1.45fr) minmax(0,2.65fr) minmax(77px,.85fr) minmax(59px,.7fr) minmax(48px,.65fr) minmax(71px,.72fr) }
+}
+@media (max-width: 720px) {
+  .wrap { width:calc(100% - 24px) }
+  html { scroll-padding-top:60px }
+  .bar { height:48px }
+  .brand { font-size:24px }
+  nav a { font-size:12px }
+  .intro { margin:21px 0 13px }
+  .features { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .feature { padding:9px 12px; border:0; border-bottom:1px solid var(--rule) }
+  .feature:first-child { border-bottom:1px solid var(--rule) }
+  .feature:nth-child(even) { border-left:1px solid var(--rule) }
+  .feature:nth-last-child(-n+2) { border-bottom:0 }
+  .feature strong { margin-block:1px }
+  section { margin-top:22px }
+  h2 { font-size:22px }
+  .board h3,.inflation-note { padding-inline:12px }
+  .colheads { display:none }
+  summary.metric-grid { grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; padding:10px 12px; grid-template-areas:'label value' 'definition definition' 'period change' }
+  .label { grid-area:label }
+  .value { grid-area:value }
+  .value small { display:inline; margin-left:4px }
+  .definition { grid-area:definition; padding-left:14px }
+  .change { grid-area:change }
+  .change:before { content:'较前值 '; color:var(--muted) }
+  .period { grid-area:period; text-align:left; padding-left:14px }
+  .period:before { content:'统计期 ' }
+  .trace { display:none }
+  .detail { grid-template-columns:1fr; gap:8px; padding:12px }
+  footer { font-size:11px }
+}
+@media (max-width: 370px) {
+  .bar { gap:7px }
+  nav { gap:10px }
+  .label,.value { font-size:13px }
+  .feature small { font-size:10px }
+}
+[hidden] { display:none !important }
+nav a[aria-current] { color:var(--accent); box-shadow:inset 0 -2px var(--accent) }
+.editorial-grid { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); gap:18px }
+.text-link { font-size:12px; font-weight:650 }
+.digest {background:white;border:1px solid var(--rule);border-radius:5px;padding:16px 18px}
+.block-title,.market-head,.home-shortcuts a,.portfolio-nav {display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.block-title h2,.market-head h2 { margin:0 }
+.block-title a,.block-title small,.jump a,.home-shortcuts span { font-size:12px }
+.digest h2 {font-size:20px}
+.timeline { list-style:none;padding:0;margin:6px 0 0 }
+.timeline li {display:grid;grid-template-columns:48px 1fr;gap:10px;border-top:1px solid var(--rule);padding:8px 0}
+.timeline li:first-child {border:0}
+.timeline time,.content-panel time {color:var(--muted);font-family:var(--mono);font-size:12px}
+.timeline small {font-size:10px;color:var(--muted)}
+.news-title {display:block;color:var(--ink);font-weight:640}
+.home-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 23px}
+.home-shortcuts a {padding:11px 13px;border-bottom:1px solid var(--rule);flex-wrap:wrap;gap:2px;color:var(--ink)}
+.home-shortcuts span {color:var(--muted)}
+.market-head {justify-content:space-between;margin:18px 0 9px;flex-wrap:wrap}
+.jump,.portfolio-nav,.sources {display:flex;gap:14px}
+.units {margin-top:10px;color:var(--muted);font-size:12px}
+.content-page {max-width:940px;margin:32px auto 42px}
+.content-page h1 {margin-bottom:8px}
+.deck,.content-panel p,.reading p {color:var(--muted);line-height:1.8}
+.deck { margin-bottom:18px }
+.content-panel,.reading {background:white;border:1px solid var(--rule);border-radius:9px;padding:clamp(15px,2.6vw,30px);margin:14px 0}
+.content-panel h2,.reading h2 {font-size:22px}
+.content-panel h3 {font-size:18px;margin:8px 0}
+.content-panel .sources,.reading .sources {margin-top:12px}
+.content-panel .timeline li {padding:14px 0}
+.content-panel .timeline p {font-size:14px;margin:5px 0}
+.reading {display:grid;grid-template-columns:minmax(125px,.55fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.reading-cover {padding:13px;background:var(--ink)}
+.reading h2 {margin:6px 0}
+.content-page details summary {font-weight:650;color:var(--accent);min-height:0;padding:10px 0}
+.content-page details summary:before {content:'＋ ';font-size:12px}
+.content-page details[open] summary:before {content:'－ '}
+.reading details p,.content-page form {margin-top:7px;font-size:14px}
+.portfolio-nav {justify-content:flex-start;flex-wrap:wrap}
+.portfolio-nav a {border-bottom:1px solid var(--rule);padding:3px 1px}
+.challenge {background:#30282b;color:#fff}
+.challenge p,.challenge small {color:#e5e0e2}
+.challenge .challenge-number {font-size:28px;color:white}
+.challenge-number small {font-size:12px}
+form {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label {display:grid;gap:4px;color:var(--muted);font-size:12px}
+form input,textarea,button {font:inherit}
+form input,textarea {width:100%;padding:8px;color:var(--ink);border:1px solid var(--rule);border-radius:5px}
+form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent);color:white;cursor:pointer}
+.import input {max-width:100%}
+.import output {display:block;margin:8px 0}
+.ledger {overflow:auto;max-height:410px;margin:10px 0}
+.ledger table {border-collapse:collapse;width:100%;font-size:13px}
+.ledger th,.ledger td {padding:6px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ledger th {position:sticky;top:0;background:var(--shade);color:var(--ink)}
+@media(max-width:850px){.editorial-grid {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.home-shortcuts a {flex-direction:column}}
+@media(max-width:720px){.bar{height:auto;min-height:57px;flex-wrap:wrap;gap:0 12px;padding:5px 0}nav{gap:12px;flex-wrap:wrap}nav a{padding:3px 0}.editorial-grid{grid-template-columns:1fr;gap:10px}.digest{padding:12px}.home-shortcuts{gap:5px}.home-shortcuts a{padding:6px 4px;font-size:13px}.home-shortcuts span{font-size:10px}.reading{grid-template-columns:1fr;gap:13px}.reading-cover{max-width:130px}.content-page{margin:22px auto}.jump{gap:9px}.content-page form {grid-template-columns:1fr}.timeline li{padding:5px 0}}
+@media(max-width:420px){.bar nav{width:100%;justify-content:space-between}.bar{padding:7px 0;gap:4px}html{scroll-padding-top:80px}.market-head h2{font-size:19px}}
+
+.local-link { margin-block:12px; font-weight:620 }
+
+.research-item {padding:16px 0;border-bottom:1px solid var(--rule)}
+.research-item:last-child {border-bottom:0;padding-bottom:0}
+.research-meta,.institution-list span {color:var(--muted);font-size:12px}
+.research-item h3 {margin:4px 0}
+.research-item .sources {margin-top:5px}
+.institution-list {list-style:none;padding:0;margin:0}
+.institution-list li {display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap;padding:6px 0}
+
+/* Research library and long-form reading */
+.journal-lead { display:grid; grid-template-columns:minmax(0,1fr) auto; background:var(--paper); border:1px solid var(--rule); border-top:3px solid var(--accent); border-radius:4px; overflow:hidden }
+.lead-story { min-width:0; padding:clamp(18px,2.1vw,30px) }
+.lead-meta,.publication-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; color:var(--muted); font-size:12px }
+.lead-meta time,.publication-meta time { font-family:var(--mono); font-size:11px }
+.issue-label,.journal-action,.reader-link { font-size:13px; font-weight:650 }
+.journal-lead h2,.feature-reading h2,.reader-heading h1,.shelf h3 { font-family:var(--headline); letter-spacing:0; font-weight:700; text-wrap:pretty; line-height:1.35 }
+.journal-lead h2,.feature-reading h2 { font-size:clamp(25px,2.25vw,34px); margin:12px 0 }
+.journal-lead h2 a,.feature-reading h2 a,.shelf h3 a { color:inherit }
+.headline-source { color:var(--accent); font-family:var(--sans); font-weight:750; white-space:nowrap; letter-spacing:.01em }
+.journal-lead h2 .headline-source,.feature-reading h2 .headline-source,.reader-heading h1 .headline-source { display:block; font-size:1.12em; margin-bottom:5px }
+.journal-lead p,.feature-reading p { font-size:14px; line-height:1.75; margin:0 0 16px }
+.journal-lead p { color:var(--muted) }
+.forecast { background:var(--wine); color:white; padding:clamp(12px,1.7vw,23px); min-width:142px; display:flex; flex-direction:column; justify-content:center; gap:12px }
+.forecast>span { font-size:12px; line-height:1.55; color:#f5e1e6 }
+.forecast a { display:flex; align-items:baseline; justify-content:space-between; gap:12px; color:white; border-top:1px solid #a55f70; padding-top:8px }
+.forecast small { font-size:12px }
+.forecast strong { font:600 clamp(26px,2.5vw,36px)/1.15 var(--headline); font-variant-numeric:lining-nums tabular-nums }
+.forecast em { font:500 .47em var(--sans); margin-left:2px }
+.library { max-width:1120px; margin:34px auto 50px }
+.library-heading,.reader-signature,.reader-end { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px }
+.library-heading { margin-bottom:20px; border-bottom:1px solid var(--rule); padding-bottom:16px }
+.library-heading p { color:var(--muted); margin:6px 0 0 }
+.library-heading>span,.reader-signature,.publication-meta,.feature-reading>small { font-size:12px; color:var(--muted) }
+.library-grid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr); gap:clamp(16px,3vw,36px); align-items:start }
+.feature-reading { background:var(--wine); color:white; padding:clamp(20px,3vw,38px); border-radius:4px }
+.feature-reading h2 { margin:22px 0 15px }
+.feature-reading .headline-source { color:white }
+.feature-reading p,.feature-reading .publication-meta,.feature-reading>small { color:#f5e1e6 }
+.feature-reading>small { display:block; margin-top:11px }
+.reader-link { color:white; text-decoration:underline; text-underline-offset:4px }
+.library-heading>span { font-family:var(--mono) }
+.shelf-row { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:17px 0; border-bottom:1px solid var(--rule) }
+.shelf-row:first-child { padding-top:0 }
+.shelf-row h3 { font-size:clamp(19px,2vw,25px); line-height:1.42; margin:5px 0; letter-spacing:0 }
+.shelf-row p { color:var(--muted); font-size:13px; line-height:1.7 }
+.shelf-go { white-space:nowrap; font-size:12px; font-weight:600 }
+.shelf-go small { display:block; font-size:11px; color:var(--muted); font-weight:400 }
+.directory { margin-top:23px; padding:14px 18px }
+.directory summary,.contents summary { min-height:0; padding:3px 0; font-weight:650; list-style:revert }
+.directory .institution-list { margin-top:10px }
+.directory li { align-items:flex-start }
+.source-observation { flex:0 0 100% }
+.reader-page { max-width:1060px; margin:24px auto 40px }
+.reader-heading { border-top:3px solid var(--accent); border-bottom:1px solid var(--rule); margin-top:13px; padding:20px 0 17px }
+.reader-heading h1 { max-width:960px; margin:8px 0 5px; font-size:clamp(26px,3.3vw,43px); line-height:1.25 }
+.reader-heading>p { font:italic 16px/1.5 var(--headline); color:var(--muted) }
+.reader-signature { margin-top:12px }
+.reader-layout { display:grid; grid-template-columns:minmax(150px,.34fr) minmax(0,1fr); gap:clamp(20px,4vw,55px); margin-top:22px; align-items:start }
+.contents { position:sticky; top:72px; max-height:calc(100vh - 89px); overflow:auto; padding:0 10px 0 0; border-right:1px solid var(--rule) }
+.contents ul { margin:8px 0 0; list-style:none; padding:0 }
+.contents a { color:var(--muted); font-size:13px; display:block; padding:4px 1px; line-height:1.48 }
+.journal-text { width:100%; max-width:740px; min-width:0 }
+.translation-line { padding:12px 15px; border-left:3px solid var(--accent); background:var(--wash); color:var(--muted); font-size:13px; line-height:1.7 }
+.translation-line a { display:inline-block; margin-top:4px }
+.journal-text section { margin-top:28px }
+.journal-text h2 { font-size:21px; letter-spacing:-.025em; line-height:1.45; margin-bottom:9px }
+.journal-text section p { font-size:16px; line-height:1.92; color:var(--ink); margin:0 0 13px }
+.journal-text section:target h2 { color:var(--accent) }
+.reader-end { font-size:13px; margin-top:26px; padding-top:15px; border-top:1px solid var(--rule) }
+@media (max-width:720px) {
+ .library { margin-top:19px }
+ .library-grid,.reader-layout { grid-template-columns:1fr; gap:14px }
+ .shelf-row { padding:14px 0; align-items:baseline }
+ .contents { position:static; max-height:none; padding:8px 11px; border:1px solid var(--rule); border-radius:6px }
+ .reader-heading { padding:14px 0 }
+ .journal-text section p { font-size:15px; line-height:1.87 }
+ .contents ul { columns:2; column-gap:16px }
+ .contents li { break-inside:avoid }
+}
+@media (min-width:721px) and (max-width:1000px) {
+ .editorial-grid { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) }
+ .journal-lead { grid-template-columns:1fr }
+ .forecast { flex-direction:row; justify-content:space-between; align-items:center; gap:10px; padding:9px 18px }
+ .forecast a { border:0; padding:0; gap:6px }
+}
+@media (max-width:540px) {
+ .journal-lead { grid-template-columns:1fr }
+ .forecast { display:grid; grid-template-columns:1.15fr 1fr .8fr; align-items:center; gap:12px; padding:12px 16px }
+ .forecast a { display:grid; gap:2px; padding:0 0 0 12px; border:0; border-left:1px solid #a55f70 }
+ .forecast>span,.forecast small { font-size:11px }
+ .forecast strong { font-size:24px }
+}
+@media (max-width:460px) {
+ .shelf-row { display:block }
+ .shelf-go { display:inline-flex; flex-direction:row-reverse; gap:8px; margin-top:7px; align-items:center }
+ .reader-signature { gap:2px 10px }
+}
+
+.directory h3 { margin-top:18px; border-top:1px solid var(--rule); padding-top:14px; font-size:15px }
+
+.market-nav { display:flex; gap:4px; flex-wrap:wrap; margin-top:17px; border-bottom:1px solid var(--rule) }
+.market-nav a { padding:9px clamp(8px,2vw,24px); color:var(--muted); line-height:1.55; font-size:14px }
+.market-nav a[aria-current] { color:var(--accent); background:var(--wash); border-radius:4px 4px 0 0 }
+.market-panel { margin:16px 0 }
+.market-panel>h2 { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.board-note,.quote-method { padding:0 17px 12px; font-size:13px; color:var(--muted) }
+.inflation-note { font-size:13px; line-height:1.75 }
+.inflation-note p+p { margin-top:3px }
+.quote-board h3 small { font-weight:450; color:var(--muted); margin-left:.5em }
+.quote-board table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums }
+.quote-board th,.quote-board td { padding:9px 16px; border-top:1px solid var(--rule); vertical-align:middle }
+.quote-board thead { background:var(--shade); color:var(--muted); font-size:12px }
+.quote-board th { text-align:left }
+.quote-board th:nth-child(2),.quote-board th:nth-child(3),.quote-board td:nth-child(2),.quote-board td:nth-child(3) { text-align:right; white-space:nowrap }
+.quote-board td:nth-child(2),.quote-board td:nth-child(3) { font-weight:640 }
+.quote-board tbody tr:first-child { background:var(--wash) }
+.quote-board tbody th small { display:block; font-size:11px; font-weight:400; color:var(--muted) }
+.quote-note { font-size:12px; color:var(--muted) }
+.quote-method { border-top:1px solid var(--rule); padding-block:8px }
+.quote-method summary { padding:4px 0; min-height:0; color:var(--accent); list-style:revert; font-weight:600 }
+.quote-method p { margin:4px 0 }
+@media (max-width:720px) {
+  .quote-board .quote-note { display:none }
+  .quote-board th,.quote-board td { padding:8px 10px }
+  .board-note,.quote-method { padding-inline:12px }
+  .market-nav { gap:1px }
+  .market-nav a { padding:9px 7px; font-size:13px }
+  .feature strong { overflow-wrap:anywhere }
+}
+
+.stock-page { max-width:1120px; margin:28px auto 48px }
+.stock-heading { display:flex; justify-content:space-between; align-items:baseline; gap:8px 20px; flex-wrap:wrap; margin:18px 0 }
+.stock-heading p,.stock-heading small,.stock-index small,.stock-events time,.stock-metrics small { color:var(--muted) }
+.stock-switch { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:16px; border-bottom:1px solid var(--rule) }
+.stock-switch a { padding:6px 0 }
+.stock-index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.stock-index>a,.stock-thesis { background:var(--paper); border:1px solid var(--rule); border-top:3px solid var(--accent); border-radius:4px; padding:clamp(16px,2.5vw,30px) }
+.stock-index>a { display:flex; flex-direction:column; color:var(--ink) }
+.stock-index>a:hover { border-color:var(--accent); text-decoration:none }
+.stock-index h2 { margin:6px 0; font-size:clamp(23px,2.3vw,32px) }
+.stock-index p { margin:0 0 18px; font-size:16px }
+.stock-index a>div { border-top:1px solid var(--rule); padding-top:12px; margin-top:auto; display:grid; gap:3px }
+.stock-index time { font:11px var(--mono); color:var(--muted) }
+.stock-index b,.stock-thesis h2 { color:var(--accent); font-size:13px }
+.stock-index b { margin-top:16px }
+.stock-thesis { margin:0 }
+.stock-thesis h2,.stock-thesis h4 { margin:0 0 5px }
+.stock-thesis h3 { font:700 clamp(21px,2.6vw,30px)/1.45 var(--headline); margin:0 0 8px }
+.stock-thesis p,.stock-columns p { margin:0; line-height:1.8 }
+.stock-checks { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:15px; border-top:1px solid var(--rule); padding-top:13px }
+.stock-columns { display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(20px,4vw,46px) }
+.stock-columns section { min-width:0; margin-top:24px }
+.stock-columns h2 { font-size:21px }
+.stock-metrics,.stock-events { margin:0; padding:0; list-style:none; border-top:2px solid var(--ink) }
+.stock-metrics li,.stock-events li { border-bottom:1px solid var(--rule); padding:13px 0 }
+.stock-metrics li { display:grid; grid-template-columns:minmax(115px,.65fr) minmax(0,1.35fr); gap:12px }
+.stock-metrics h3,.stock-events h3 { margin:0 0 4px; font-size:15px }
+.stock-metrics strong,.stock-metrics small { display:block }
+.stock-metrics strong { font-size:18px }
+.stock-metrics small,.stock-events time,.evidence { font-size:12px }
+.stock-impact { margin-top:5px !important }
+.evidence { display:inline-block; margin-top:4px }
+@media(max-width:720px){
+ .stock-index,.stock-columns,.stock-checks { grid-template-columns:1fr }
+ .stock-columns { gap:0 }
+ .stock-metrics li { grid-template-columns:minmax(95px,.6fr) minmax(0,1fr) }
+ .bar nav { flex-wrap:wrap; gap:4px 10px }
+}
+
+.stock-contents,.stock-byline,.stock-sources { display:flex; flex-wrap:wrap; align-items:baseline }
+.stock-contents { gap:3px 20px; margin:-4px 0 16px }
+.stock-contents a { color:var(--wine); padding:3px 0; border-bottom:1px dotted var(--rule) }
+.stock-byline { justify-content:space-between; gap:4px 16px }
+.stock-byline small,.stock-dateline,.stock-daily-list time { color:var(--muted); font-size:12px }
+.stock-section { margin:28px 0 0 }
+.stock-section h2 { font-size:21px; margin-bottom:8px }
+.stock-observations,.stock-daily-list { list-style:none; padding:0; margin:0 }
+.stock-observations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; border-top:2px solid var(--ink) }
+.stock-observations li { padding:14px 0; border-bottom:1px solid var(--rule); min-width:0 }
+.stock-observations h3 { font:650 16px/1.5 var(--sans); margin:0 0 6px }
+.stock-observations p { line-height:1.75 }
+.stock-dateline { margin-bottom:5px }
+.stock-watch { margin-top:5px !important; color:var(--muted) }
+.stock-watch b { color:var(--wine); margin-right:4px; font-size:12px }
+.stock-sources { gap:0 12px }
+.stock-pillars { margin-top:16px; border-top:1px solid var(--rule) }
+.stock-thesis:has(.stock-pillars) .stock-checks { border:0; padding:0 }
+.stock-revisions { margin-top:14px; color:var(--muted); font-size:12px }
+.stock-revisions summary { list-style:revert; display:list-item; color:var(--wine); min-height:0; padding:3px 0; cursor:pointer }
+.stock-daily-list li { padding:12px 0; border-top:1px solid var(--rule) }
+.stock-daily-list time { display:block }
+@media(max-width:720px){
+ .stock-observations { grid-template-columns:1fr }
+ .stock-contents { gap:3px 14px }
+}
+
+.stock-section-intro { max-width:76ch; margin:4px 0 14px; line-height:1.8 }
+.stock-essay-link { display:inline-block; margin:12px 0 0; font-weight:650; border-bottom:1px solid var(--accent) }
+.thesis-reader { max-width:790px; margin:30px auto 60px; padding:0 clamp(0px,2vw,24px) }
+.thesis-reader .essay-meta { margin:22px 0 8px; color:var(--wine); font-size:13px }
+.thesis-reader h1 { font-family:var(--headline); line-height:1.28; margin:0 0 22px }
+.thesis-reader h2 { font:700 clamp(21px,3vw,27px)/1.45 var(--headline); margin:34px 0 10px; padding-top:14px; border-top:1px solid var(--rule) }
+.thesis-reader p { font-size:16px; line-height:1.95; margin:12px 0 }
+.thesis-reader .evidence { font:12px/1.5 var(--sans); margin:0 3px; vertical-align:baseline }
+.thesis-reader figure { margin:24px 0 }
+.essay-table table { width:100%; min-width:0; font-size:14px; border-collapse:collapse; font-variant-numeric:tabular-nums }
+.essay-table caption { font-weight:650; text-align:left; margin-bottom:8px }
+.essay-table th,.essay-table td { text-align:right; padding:8px 5px; border-bottom:1px solid var(--rule) }
+.essay-table tr>:first-child { text-align:left }
+.essay-table thead { background:var(--shade) }
+.essay-table figcaption { margin-top:7px; color:var(--muted); font-size:12px }
+</style></head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="#home">Fin<span>Read</span></a><nav aria-label="站点导航"><a href="#home">首页</a><a href="#daily">每日动态</a><a href="#research">研报站</a><a href="#stocks">个股跟踪</a><a href="#weekly">周报与计划</a><a href="#portfolio">公开持仓</a></nav></div></header>
+<main class="wrap"><div class="view" id="home"><div class="intro"><h1>美股投资观察</h1><p>数据快照 <time datetime="2026-12-02">2026.12.02</time> · 北京时间</p></div>
+<div class="editorial-grid"><article class="journal-lead"><div class="lead-story"><div class="lead-meta"><a class="issue-label" href="#research">研报站 · 本期主读</a><time datetime="2026-12-01">2026-12-01</time></div>
+<h2><a href="#read-bofa-2027-outlook"><span class="headline-source">美银全球研究</span> <span class="headline-view">2027 年标普 500 每股盈利预计增长 14%</span></a></h2><p>美银把持续的 AI 投资列入基准情景，给出标普 500 年末 7,800 点的目标。十组问答展开了团队对利率、信用和大宗商品的判断。</p><a class="journal-action" href="#read-bofa-2027-outlook">阅读中文译文 →</a></div><div class="forecast"><span>2027 年标普 500<br>每股盈利增速预测</span><a href="#read-bofa-2027-outlook"><small>美银全球研究</small><strong>14<em>%</em></strong></a><a href="#read-gs-earnings-outlook"><small>高盛</small><strong>11<em>%</em></strong></a></div></article>
+<aside class="digest"><div class="block-title"><h2>每日动态</h2><a href="#daily">全部动态 →</a></div><ol class="timeline"><li><time>12.02</time><div><small>情绪</small><a class="news-title" href="#fear-greed">美股反弹后，CNN 指数仍在恐惧区</a></div></li><li><time>12.01</time><div><small>AI 产业链</small><a class="news-title" href="#gpu-prices">H100 租约成交基准为每卡时 2.87 美元</a></div></li><li><time>11.30</time><div><small>信用</small><a class="news-title" href="#oas">美国高收益债利差回到 360 个基点</a></div></li></ol></aside></div>
+<div class="home-shortcuts"><a href="#weekly"><strong>本周仓位计划</strong><span>调仓条件与上周复盘 →</span></a><a href="#portfolio"><strong>公开持仓</strong><span>持仓快照与逐笔成交 →</span></a><a href="#challenge"><strong>5 万美元挑战</strong><span>独立组合与交易记录 →</span></a></div><div class="market-head" id="market"><h2>市场指标</h2></div>
+<div class="features" aria-label="重点指标">
+<a class="feature" href="#sp-cftc"><span>标普 500 期货 · 杠杆基金净仓</span><strong>-232,437 张</strong><small>2026-11-24 · CFTC 周度持仓</small></a>
+<a class="feature" href="#fear-greed"><span>市场情绪 · 恐惧与贪婪</span><strong>30.8 / 100</strong><small>2026-12-02 · CNN · 恐惧</small></a>
+<a class="feature" href="#core-cpi-mom"><span>通胀 · 核心 CPI 环比</span><strong>0.30%</strong><small>2026-10 · BLS · 季调</small></a>
+<a class="feature" href="#gpu-prices"><span>算力 · H100 成交基准</span><strong>$2.87 <em>/ 卡时</em></strong><small>2026-12-01 · Ornn</small></a>
+</div><nav class="market-nav" aria-label="指标分类"><a href="#flows">资金面与市场情绪</a><a href="#ai">AI 产业链</a><a href="#macro">宏观经济</a></nav><section class="market-panel" id="flows" aria-labelledby="flows-title"><h2 id="flows-title">资金面与市场情绪</h2><div class="board"><h3>CTA 管理期货策略 · 已披露仓位</h3><p class="board-note">下列仓位选自 Simplify 管理期货 ETF（CTA）的基金持仓表，方向和张数均可核对。</p><div class="colheads metric-grid" aria-hidden="true"><span>指标</span><span>简要解释</span><span>最新读数</span><span>较前值</span><span>近期趋势</span><span>统计期</span></div><details class="metric" id="cta-treasury" data-window="1"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>10 年期美债期货</span><span class="definition">Simplify 管理期货 ETF（CTA）持有的 2027 年 3 月美债期货空头。</span><strong class="value">-10,097 张</strong><span class="change direction-0">—</span><span class="trace">单期披露</span><span class="period">2026-12-01</span></summary><div class="detail"><div class="method"><b>统计口径</b><p>持仓表合约 TYH7。负号为空头，按合约张数记录。反映这一只基金收盘时的仓位，不能外推到全市场 CTA。</p><div class="sources"><a href="https://www.simplify.us/etfs/cta-simplify-managed-futures-strategy-etf#portfolio-holdings" target="_blank" rel="noopener noreferrer">Simplify · CTA 基金持仓 ↗</a></div></div></div></details>
+<details class="metric" id="cta-brent" data-window="1"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>布伦特原油期货</span><span class="definition">同一只 CTA 基金持有的 2027 年 2 月布伦特原油期货多头。</span><strong class="value">2,486 张</strong><span class="change direction-0">—</span><span class="trace">单期披露</span><span class="period">2026-12-01</span></summary><div class="detail"><div class="method"><b>统计口径</b><p>持仓表合约 COG7。正数为多头。商品与国债的合约面值、波动率不同，跨品种应结合基金的风险贡献表阅读。</p><div class="sources"><a href="https://www.simplify.us/etfs/cta-simplify-managed-futures-strategy-etf#portfolio-holdings" target="_blank" rel="noopener noreferrer">Simplify · CTA 基金持仓 ↗</a></div></div></div></details></div>
+<div class="board"><h3>跨境资金流向与杠杆仓位</h3><div class="colheads metric-grid" aria-hidden="true"><span>指标</span><span>简要解释</span><span>最新读数</span><span>较前值</span><span>近期趋势</span><span>统计期</span></div><details class="metric" id="foreign-equity-flows" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>境外投资者净买入美股</span><span class="definition">境外居民当月从美国居民净买入的美国公司股票金额。正值为净流入，负值为净流出。</span><strong class="value">667.9 亿美元</strong><span class="change direction--1">−831.4 亿美元</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-09</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="21">全部 21 期</option></select></div><canvas class="chart" role="img" aria-label="境外投资者净买入美股，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>使用全球合计（99996）中的美国公司权益证券净交易栏。原表单位为百万美元，除以 100 得亿美元。估值变动单独列报。统计按交易对手居住地划分，数据按月滞后发布。</p><div class="sources"><a href="https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/tic-forms-instructions/securities-a-us-transactions-with-foreign-residents-in-long-term-securities" target="_blank" rel="noopener noreferrer">美国财政部 · TIC 跨境证券交易 ↗</a> <a href="https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table1.txt" target="_blank" rel="noopener noreferrer">TIC · SLT 表 1 原始数据 ↗</a></div></div></div></details>
+<details class="metric" id="sp-cftc" data-window="8"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>标普 500 期货杠杆基金净仓位</span><span class="definition">E-mini 标普 500 期货中，杠杆基金多头张数减空头张数。</span><strong class="value">-232,437 张</strong><span class="change direction-1">+2,541 张</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-11-24</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="8">近 8 个观测期</option><option value="14">全部 14 期</option></select></div><canvas class="chart" role="img" aria-label="标普 500 期货杠杆基金净仓位，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>CFTC TFF 期货口径，合约代码 13874A，按周二持仓日。杠杆基金包含多种策略及对冲交易，无法单独识别趋势跟踪 CTA。</p><div class="sources"><a href="https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if" target="_blank" rel="noopener noreferrer">CFTC · 金融期货持仓（仅期货） ↗</a></div></div></div></details>
+<details class="metric" id="cftc" data-window="8"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>纳指期货杠杆基金净仓位</span><span class="definition">杠杆基金持有的 E-mini 纳指 100 期货多单减去空单。负值表示这个合约上净做空。</span><strong class="value">-8.9 千张</strong><span class="change direction-1">+2.0 千张</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-11-24</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="8">近 8 个观测期</option><option value="14">全部 14 期</option></select></div><canvas class="chart" role="img" aria-label="纳指期货杠杆基金净仓位，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>单位为千张合约，含对冲交易，无法据此推断这些基金的股票总仓位。</p><div class="sources"><a href="https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if" target="_blank" rel="noopener noreferrer">CFTC · 金融期货持仓（仅期货） ↗</a></div></div></div></details>
+<details class="metric" id="finra" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>FINRA 保证金借款余额</span><span class="definition">美国会员券商客户用保证金账户借了多少钱。余额上升说明客户整体借款规模增加。</span><strong class="value">1.448 万亿美元</strong><span class="change direction--1">−2.14%</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="13">全部 13 期</option></select></div><canvas class="chart" role="img" aria-label="FINRA 保证金借款余额，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>单位为万亿美元，反映证券保证金账户的借方余额。市值和账户规模都会影响总额。</p><div class="sources"><a href="https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics" target="_blank" rel="noopener noreferrer">FINRA · 月度余额 ↗</a></div></div></div></details>
+<details class="metric" id="ofr" data-window="8"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>OFR 对冲基金资产杠杆</span><span class="definition">将样本基金总资产合计除以净资产合计。倍数越高，每一美元净资产支撑的总资产越多。</span><strong class="value">2.52×</strong><span class="change direction--1">−0.04 ×</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026 Q2</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="8">近 8 个观测期</option><option value="54">全部 54 期</option></select></div><canvas class="chart" role="img" aria-label="OFR 对冲基金资产杠杆，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>来自合格对冲基金 Form PF 申报。它衡量资产负债表杠杆，不能用来还原基金多空净敞口。</p><div class="sources"><a href="https://www.financialresearch.gov/hedge-fund-monitor/datasets/fpf/" target="_blank" rel="noopener noreferrer">OFR · Form PF 数据 ↗</a></div></div></div></details></div>
+<div class="board"><h3>市场情绪</h3><div class="colheads metric-grid" aria-hidden="true"><span>指标</span><span>简要解释</span><span>最新读数</span><span>较前值</span><span>近期趋势</span><span>统计期</span></div><details class="metric" id="vix" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>VIX 美股波动率</span><span class="definition">标普 500 期权价格隐含的未来约 30 天年化波动率。读数越高，市场预期股价起伏越大。</span><strong class="value">19.26 点</strong><span class="change direction--1">−2.70 点</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-12-01</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="61">全部 61 期</option></select></div><canvas class="chart" role="img" aria-label="VIX 美股波动率，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>它衡量的是波动幅度。仅凭指数上升无法判断大盘下一步的方向。</p><div class="sources"><a href="https://www.cboe.com/tradable_products/vix/" target="_blank" rel="noopener noreferrer">Cboe · VIX 方法 ↗</a> <a href="https://finance.yahoo.com/quote/%5EVIX/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance · 历史行情 ↗</a></div></div></div></details>
+<details class="metric" id="aaii" data-window="8"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>AAII 散户看多比例</span><span class="definition">每周受访的个人投资者中，有多少人认为未来六个月美股会上涨。</span><strong class="value">37.1%</strong><span class="change direction-1">+3.8 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-11-25</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="8">近 8 个观测期</option><option value="21">全部 21 期</option></select></div><canvas class="chart" role="img" aria-label="AAII 散户看多比例，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>本期受访者看多 37.1%，中性 17.5%，看空 45.4%。</p><div class="sources"><a href="https://www.aaii.com/sentimentsurvey" target="_blank" rel="noopener noreferrer">AAII · 投资者情绪调查 ↗</a></div></div></div></details>
+<details class="metric" id="aaii-spread" data-window="8"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>AAII 散户多空差</span><span class="definition">看多比例减去看空比例。负值表示看空者更多，差值大小反映双方人数比例相差多少。</span><strong class="value">-8.3 个百分点</strong><span class="change direction-1">+0.6 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-11-25</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="8">近 8 个观测期</option><option value="21">全部 21 期</option></select></div><canvas class="chart" role="img" aria-label="AAII 散户多空差，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>本期受访者看多 37.1%，中性 17.5%，看空 45.4%。</p><div class="sources"><a href="https://www.aaii.com/sentimentsurvey" target="_blank" rel="noopener noreferrer">AAII · 投资者情绪调查 ↗</a></div></div></div></details>
+<details class="metric" id="fear-greed" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>CNN 恐惧与贪婪指数</span><span class="definition">综合动量、波动率等七项市场信号。分数从 0 到 100，越低越恐惧，越高越贪婪。</span><strong class="value">30.8 / 100<small>恐惧</small></strong><span class="change direction--1">−4.2 点</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-12-02</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="90">全部 90 期</option></select></div><canvas class="chart" role="img" aria-label="CNN 恐惧与贪婪指数，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>本次取样为北京时间 12 月 2 日 18:27，变化按 CNN 单独发布的前收盘值计算。</p><div class="sources"><a href="https://www.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener noreferrer">CNN · 指标与计算方法 ↗</a></div></div></div></details></div></section>
+<section class="market-panel" id="ai" aria-labelledby="ai-title"><h2 id="ai-title">AI 产业链</h2><div class="board quote-board" id="gpu-prices"><h3>GPU 租价对照 <small>美元 / 卡 / 小时</small></h3><p class="board-note">先看 Ornn 样本里租约的成交价格，再对照标准化指数和厂商按需报价。挂牌价按查价日记录。</p><table><thead><tr><th scope="col">来源与日期</th><th scope="col">H100</th><th scope="col">B200</th><th scope="col" class="quote-note">计价条件</th></tr></thead><tbody><tr><th scope="row"><a href="https://data.ornn.com/" target="_blank" rel="noopener noreferrer">Ornn ↗</a><small>成交结算 · 2026-12-01</small></th><td>$2.87</td><td>$8.95</td><td class="quote-note">已成交租约，按交易量加权并对极端价格缩尾。</td></tr><tr><th scope="row"><a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener noreferrer">Silicon Data ↗</a><small>标准化指数 · 2026-12-01</small></th><td>$3.10</td><td><a href="https://www.silicondata.com/products/silicon-index/b200" target="_blank" rel="noopener noreferrer">$7.48 ↗</a></td><td class="quote-note">专业云与 GPU 市场样本，校正租期与硬件配置。</td></tr><tr><th scope="row"><a href="https://lambda.com/pricing" target="_blank" rel="noopener noreferrer">Lambda ↗</a><small>按需挂牌 · 2026-12-02</small></th><td>$4.59</td><td>$7.69</td><td class="quote-note">8 卡 HGX 实例，官方直接列出每卡时费率，另加适用税费。</td></tr><tr><th scope="row"><a href="https://nebius.com/prices" target="_blank" rel="noopener noreferrer">Nebius ↗</a><small>按需挂牌 · 2026-12-02</small></th><td>$4.50</td><td>$8.50</td><td class="quote-note">HGX 按需 GPU-hour 栏。存储等按产品另计。</td></tr><tr><th scope="row"><a href="https://www.coreweave.com/pricing" target="_blank" rel="noopener noreferrer">CoreWeave ↗</a><small>按需挂牌 · 2026-12-02</small></th><td>$8.07</td><td>$14.38</td><td class="quote-note">8 卡 HGX 整机分别为 $64.56 和 $115.04 每小时，除以 8 折算。</td></tr></tbody></table><details class="quote-method"><summary>来源与可比性</summary><p>Ornn 以成交量加权，对极端价格缩尾。Silicon Data 把专业云与 GPU 市场的不同合同折算为标准价格。Lambda 取 8 卡 HGX 实例的每卡价，CoreWeave 取 8 卡整机价除以 8，Nebius 采用按需 GPU 小时栏。地区、租期、网络与存储配置都会影响价差。</p><div class="sources"><a href="https://data.ornn.com/methodology" target="_blank" rel="noopener noreferrer">Ornn 编制方法 ↗</a><a href="https://www.silicondata.com/products/silicon-index/methodology" target="_blank" rel="noopener noreferrer">Silicon Data 编制方法 ↗</a></div></details></div><div class="board"><h3>GPU 租价趋势</h3><div class="colheads metric-grid" aria-hidden="true"><span>指标</span><span>简要解释</span><span>最新读数</span><span>较前值</span><span>近期趋势</span><span>统计期</span></div><details class="metric" id="h100" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>H100 标准化租价</span><span class="definition">专业云与 GPU 市场的标准化每卡时价格，可逐日比较。</span><strong class="value">$3.10 / 卡时</strong><span class="change direction-1">+0.06 美元</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-12-01</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="30">全部 30 期</option></select></div><canvas class="chart" role="img" aria-label="H100 标准化租价，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>按单卡小时统一计价，校正租期、配置和互联等差异。与 Ornn 的样本和算法不同。变化栏为每卡时美元差额。</p><div class="sources"><a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener noreferrer">Silicon Data · H100 逐日读数 ↗</a> <a href="https://www.silicondata.com/products/silicon-index/methodology" target="_blank" rel="noopener noreferrer">Silicon Data · 编制方法 ↗</a></div></div></div></details>
+<details class="metric" id="b200" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>B200 标准化租价</span><span class="definition">专业云与 GPU 市场的标准化每卡时价格，可逐日比较。</span><strong class="value">$7.48 / 卡时</strong><span class="change direction-1">+0.27 美元</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-12-01</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="30">全部 30 期</option></select></div><canvas class="chart" role="img" aria-label="B200 标准化租价，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>按单卡小时统一计价，校正租期、配置和互联等差异。与 Ornn 的样本和算法不同。变化栏为每卡时美元差额。</p><div class="sources"><a href="https://www.silicondata.com/products/silicon-index/b200" target="_blank" rel="noopener noreferrer">Silicon Data · B200 逐日读数 ↗</a> <a href="https://www.silicondata.com/products/silicon-index/methodology" target="_blank" rel="noopener noreferrer">Silicon Data · 编制方法 ↗</a></div></div></div></details></div>
+<div class="board"><h3>模型用量与上游销售</h3><div class="colheads metric-grid" aria-hidden="true"><span>指标</span><span>简要解释</span><span>最新读数</span><span>较前值</span><span>近期趋势</span><span>统计期</span></div><details class="metric" id="router-tokens" data-window="1"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>OpenRouter 前十模型用量</span><span class="definition">该平台最近一个完整 24 小时内，用量前十的模型共处理多少 token。</span><strong class="value">24.46 万亿</strong><span class="change direction-0">—</span><span class="trace">单期披露</span><span class="period">2026-12-01</span></summary><div class="detail"><div class="method"><b>统计口径</b><p>把官方日榜前十名公布的 token 数相加。榜单已取整，合计为近似值。覆盖 OpenRouter 路由流量，受免费模型、上下文长度与模型更替影响。该观测反映调用量，无法直接换算收入或 GPU 利用率。</p><div class="sources"><a href="https://openrouter.ai/rankings" target="_blank" rel="noopener noreferrer">OpenRouter · 24 小时模型榜 ↗</a></div></div></div></details>
+<details class="metric" id="chip-sales" data-window="1"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>全球半导体销售额</span><span class="definition">从芯片厂商销售额观察上游景气，覆盖 AI、手机、汽车等终端。</span><strong class="value">172.6 十亿美元</strong><span class="change direction-0">—</span><span class="trace">单期披露</span><span class="period">2026-09</span></summary><div class="detail"><div class="method"><b>统计口径</b><p>以十亿美元计。WSTS 汇总的全球销售采用三个月移动平均，SIA 于 11 月 3 日发布。9 月较 8 月增长 7.9%。该口径涵盖全行业。</p><div class="sources"><a href="https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/" target="_blank" rel="noopener noreferrer">SIA／WSTS · 9 月全球销售 ↗</a></div></div></div></details></div></section>
+<section class="market-panel" id="macro" aria-labelledby="macro-title"><h2 id="macro-title">宏观经济</h2><div class="board"><h3>美国通胀</h3><div class="inflation-note"><p><b>10 月价格线索</b>　总体 CPI 环比 +0.35%，核心 +0.30%。能源 +0.70%，住房 +0.30%。各分项权重不同。</p><p>2025 年 10 月缺同月基数，同比栏显示最近可算的 9 月。每月 +0.2% 连续一年约为 +2.43%，美联储的 2% 长期目标使用 PCE 同比。<a href="https://www.federalreserve.gov/faqs/economy_14400.htm" target="_blank" rel="noopener noreferrer">美联储说明 ↗</a></p></div><div class="colheads metric-grid" aria-hidden="true"><span>指标</span><span>简要解释</span><span>最新读数</span><span>较前值</span><span>近期趋势</span><span>统计期</span></div><details class="metric" id="pce-yoy" data-window="11"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>总体 PCE 同比</span><span class="definition">美国家庭消费的商品和服务比一年前贵了多少。美联储用它衡量长期 2% 目标。</span><strong class="value">3.8%</strong><span class="change direction-1">+0.2 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b></div><canvas class="chart" role="img" aria-label="总体 PCE 同比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>历史趋势采用 BEA 各月公布时的读数，后续修订可能改变历史值。</p><div class="sources"><a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener noreferrer">BEA · 个人收入与支出 ↗</a> <a href="https://www.federalreserve.gov/faqs/economy_14400.htm" target="_blank" rel="noopener noreferrer">美联储 · 2% 目标 ↗</a></div></div></div></details>
+<details class="metric" id="pce-mom" data-window="11"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>总体 PCE 环比</span><span class="definition">整体消费价格比上个月涨了多少，能更快看出通胀加速或放缓。</span><strong class="value">0.3%</strong><span class="change direction--1">−0.2 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b></div><canvas class="chart" role="img" aria-label="总体 PCE 环比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>历史趋势采用 BEA 各月公布时的读数，后续修订可能改变历史值。</p><div class="sources"><a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener noreferrer">BEA · 个人收入与支出 ↗</a></div></div></div></details>
+<details class="metric" id="core-pce-yoy" data-window="11"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>核心 PCE 同比</span><span class="definition">剔除食品与能源后，消费价格过去一年的涨幅，常用于观察较持久的通胀压力。</span><strong class="value">3.3%</strong><span class="change direction-1">+0.2 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b></div><canvas class="chart" role="img" aria-label="核心 PCE 同比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>历史趋势采用 BEA 各月公布时的读数，后续修订可能改变历史值。</p><div class="sources"><a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener noreferrer">BEA · 个人收入与支出 ↗</a></div></div></div></details>
+<details class="metric" id="core-pce-mom" data-window="11"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>核心 PCE 环比</span><span class="definition">剔除食品与能源后，消费价格较上月的涨幅。连续几个月回落才更能说明降温。</span><strong class="value">0.3%</strong><span class="change direction-0">0.0 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b></div><canvas class="chart" role="img" aria-label="核心 PCE 环比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>历史趋势采用 BEA 各月公布时的读数，后续修订可能改变历史值。</p><div class="sources"><a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener noreferrer">BEA · 个人收入与支出 ↗</a></div></div></div></details>
+<details class="metric" id="cpi-yoy" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>总体 CPI 同比</span><span class="definition">美国城市消费者购买一篮子商品和服务，成本比一年前涨了多少。</span><strong class="value">3.74%</strong><span class="change direction-1">+0.34 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-09</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="20">全部 20 期</option></select></div><canvas class="chart" role="img" aria-label="总体 CPI 同比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>使用未季调指数。2025 年 10 月缺少同月基数，因此此快照的同比截至 2026 年 9 月。</p><div class="sources"><a href="https://data.bls.gov/timeseries/CUUR0000SA0" target="_blank" rel="noopener noreferrer">BLS · 原始序列 ↗</a></div></div></div></details>
+<details class="metric" id="cpi-mom" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>总体 CPI 环比</span><span class="definition">城市消费篮子比上月贵了多少。季调处理减弱节假日等规律性波动的影响。</span><strong class="value">0.35%</strong><span class="change direction--1">−0.30 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="24">全部 24 期</option></select></div><canvas class="chart" role="img" aria-label="总体 CPI 环比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>以相邻两个月的季调指数计算，保留两位小数。</p><div class="sources"><a href="https://data.bls.gov/timeseries/CUSR0000SA0" target="_blank" rel="noopener noreferrer">BLS · 原始序列 ↗</a></div></div></div></details>
+<details class="metric" id="core-cpi-yoy" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>核心 CPI 同比</span><span class="definition">城市消费篮子扣除食品与能源后的年涨幅，房租等服务价格仍计入。</span><strong class="value">2.56%</strong><span class="change direction-1">+0.12 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-09</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="20">全部 20 期</option></select></div><canvas class="chart" role="img" aria-label="核心 CPI 同比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>使用未季调指数。2025 年 10 月缺少同月基数，因此此快照的同比截至 2026 年 9 月。</p><div class="sources"><a href="https://data.bls.gov/timeseries/CUUR0000SA0L1E" target="_blank" rel="noopener noreferrer">BLS · 原始序列 ↗</a></div></div></div></details>
+<details class="metric" id="core-cpi-mom" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>核心 CPI 环比</span><span class="definition">剔除食品与能源后，城市消费价格较上月的季调涨幅，可观察最近的核心价格压力。</span><strong class="value">0.30%</strong><span class="change direction--1">−0.04 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="24">全部 24 期</option></select></div><canvas class="chart" role="img" aria-label="核心 CPI 环比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>以相邻两个月的季调核心 CPI 指数计算。</p><div class="sources"><a href="https://data.bls.gov/timeseries/CUSR0000SA0L1E" target="_blank" rel="noopener noreferrer">BLS · 原始序列 ↗</a></div></div></div></details>
+<details class="metric" id="cpi-shelter" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>住房 CPI 环比</span><span class="definition">住房分项包含主要居所租金和业主等价租金，可观察住房成本的黏性。</span><strong class="value">0.30%</strong><span class="change direction--1">−0.09 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="19">全部 19 期</option></select></div><canvas class="chart" role="img" aria-label="住房 CPI 环比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>按相邻月份季调指数计算。变化栏以百分点计。</p><div class="sources"><a href="https://data.bls.gov/timeseries/CUSR0000SAH1" target="_blank" rel="noopener noreferrer">BLS · 原始序列 ↗</a></div></div></div></details>
+<details class="metric" id="cpi-energy" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>能源 CPI 环比</span><span class="definition">汽油、电力等能源项目的价格变化，常是总体与核心通胀分化的原因。</span><strong class="value">0.70%</strong><span class="change direction--1">−4.50 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="19">全部 19 期</option></select></div><canvas class="chart" role="img" aria-label="能源 CPI 环比，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>按相邻月份季调指数计算。分项涨幅代表价格变化，计算对整体 CPI 的贡献还需要相对权重。</p><div class="sources"><a href="https://data.bls.gov/timeseries/CUSR0000SA0E" target="_blank" rel="noopener noreferrer">BLS · 原始序列 ↗</a></div></div></div></details></div>
+<div class="board"><h3>利率与风险定价</h3><div class="colheads metric-grid" aria-hidden="true"><span>指标</span><span>简要解释</span><span>最新读数</span><span>较前值</span><span>近期趋势</span><span>统计期</span></div><details class="metric" id="treasury" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>美国 10 年期国债收益率</span><span class="definition">美国政府长期借款的基准利率。收益率上升时，未来利润折算到今天的价值通常下降。</span><strong class="value">5.054%</strong><span class="change direction-1">+13.10 bp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-12-01</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="61">全部 61 期</option></select></div><canvas class="chart" role="img" aria-label="美国 10 年期国债收益率，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>取 10 年期美债收益率行情收盘值。变化按基点计算。</p><div class="sources"><a href="https://finance.yahoo.com/quote/%5ETNX/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance · 历史行情 ↗</a></div></div></div></details>
+<details class="metric" id="sofr" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>SOFR 隔夜融资利率</span><span class="definition">用美债作抵押借一晚现金的成本。与 SOFR 挂钩的浮息债务会随基准重新定价。</span><strong class="value">4.03%</strong><span class="change direction-1">+5.00 bp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-11-30</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="61">全部 61 期</option></select></div><canvas class="chart" role="img" aria-label="SOFR 隔夜融资利率，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>按纽约联储公布的利率生效日列示。</p><div class="sources"><a href="https://www.newyorkfed.org/markets/reference-rates/sofr" target="_blank" rel="noopener noreferrer">纽约联储 · SOFR ↗</a></div></div></div></details>
+<details class="metric" id="oas" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>美国高收益债利差 OAS</span><span class="definition">低评级企业债相对美债多付的收益率。利差扩大，说明投资者要求更多信用风险补偿。</span><strong class="value">360 bp</strong><span class="change direction--1">−8 bp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-11-30</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="65">全部 65 期</option></select></div><canvas class="chart" role="img" aria-label="美国高收益债利差 OAS，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>已调整债券内含期权。FRED 原序列的单位为百分点，表中换算为基点，100 个基点等于 1 个百分点。</p><div class="sources"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener noreferrer">ICE BofA 指数 · FRED 数据 ↗</a></div></div></div></details>
+<details class="metric" id="move" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>MOVE 美债波动率</span><span class="definition">从美国国债期权价格推算市场预期的利率波动。数值越高，市场预期的波动幅度越大。</span><strong class="value">90.55 点</strong><span class="change direction--1">−3.82 点</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-12-01</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="61">全部 61 期</option></select></div><canvas class="chart" role="img" aria-label="MOVE 美债波动率，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>同时覆盖多个美债期限，指数变动以点数列示。</p><div class="sources"><a href="https://finance.yahoo.com/quote/%5EMOVE/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance · 历史行情 ↗</a></div></div></div></details>
+<details class="metric" id="jobs" data-window="12"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>美国失业率</span><span class="definition">劳动力中正在找工作但没有工作的人占多少。持续上升常提示就业市场走弱。</span><strong class="value">4.1%</strong><span class="change direction--1">−0.1 pp</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-10</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="12">近 12 个观测期</option><option value="24">全部 24 期</option></select></div><canvas class="chart" role="img" aria-label="美国失业率，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>采用美国劳工统计局季调 U-3 失业率，分母为劳动力人口。</p><div class="sources"><a href="https://data.bls.gov/timeseries/LNS14000000" target="_blank" rel="noopener noreferrer">BLS · 原始序列 ↗</a></div></div></div></details>
+<details class="metric" id="dxy" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>美元指数 DXY</span><span class="definition">美元相对欧元、日元等六种货币的强弱。指数上涨表示美元对这个货币篮子升值。</span><strong class="value">104.72 点</strong><span class="change direction-1">+0.32%</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-12-01</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="61">全部 61 期</option></select></div><canvas class="chart" role="img" aria-label="美元指数 DXY，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>欧元权重最高。变化栏为指数相对前收的涨跌幅。</p><div class="sources"><a href="https://finance.yahoo.com/quote/DX-Y.NYB/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance · 历史行情 ↗</a></div></div></div></details>
+<details class="metric" id="wti" data-window="20"><summary class="metric-grid"><span class="label"><i aria-hidden="true"></i>WTI 原油近月期货</span><span class="definition">一桶美国基准原油最近交割月份的期货报价，可用来跟踪能源成本。</span><strong class="value">$86.41</strong><span class="change direction-1">+4.87%</span><span class="trace"><canvas class="spark" aria-hidden="true"></canvas></span><span class="period">2026-12-01</span></summary><div class="detail"><div class="history"><div class="chart-head"><b>历史趋势</b><select aria-label="趋势观察区间"><option value="20">近 20 个观测期</option><option value="61">全部 61 期</option></select></div><canvas class="chart" role="img" aria-label="WTI 原油近月期货，左右方向键查看历史读数" tabindex="0"></canvas><output></output></div><div class="method"><b>统计口径</b><p>单位为美元／桶。近月合约换月也可能引起报价变化。</p><div class="sources"><a href="https://finance.yahoo.com/quote/CL%3DF/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance · 历史行情 ↗</a></div></div></div></details></div></section><p class="units">bp 为基点，pp 为百分点。1 个百分点等于 100 个基点。</p></div><section class="view content-page" id="daily"><h1>每日动态</h1><p class="deck">按观测日回看市场变化，每条动态都可以追到数据来源。</p><div class="content-panel"><h2>2026 年 11 月 — 12 月</h2><ol class="timeline"><li><time>12.02</time><div><small>情绪</small><a class="news-title" href="#fear-greed">美股反弹后，CNN 指数仍在恐惧区</a><p>北京时间 18:27 的读数为 30.8。这个指数综合七项市场信号，可与 AAII 调查的散户预期对照。</p><a class="text-link" href="#fear-greed">看趋势与来源 →</a></div></li><li><time>12.01</time><div><small>AI 产业链</small><a class="news-title" href="#gpu-prices">H100 租约成交基准为每卡时 2.87 美元</a><p>Ornn 当期 B200 基准为 8.95 美元。同日还能对照 Silicon Data 的标准化租价。</p><a class="text-link" href="#gpu-prices">看趋势与来源 →</a></div></li><li><time>11.30</time><div><small>信用</small><a class="news-title" href="#oas">美国高收益债利差回到 360 个基点</a><p>前一个观测值为 368 个基点。低评级企业相对美债的利息补偿收窄了 8 个基点。</p><a class="text-link" href="#oas">看趋势与来源 →</a></div></li><li><time>11.25</time><div><small>情绪</small><a class="news-title" href="#aaii-spread">AAII 调查里，看空者仍多于看多者</a><p>37.1% 的受访者看涨，45.4% 看跌，差距为 8.3 个百分点。调查问的是未来六个月。</p><a class="text-link" href="#aaii-spread">看趋势与来源 →</a></div></li></ol></div><section class="content-panel"><h2>公司与行业观察</h2><ul class="stock-daily-list"><li><a href="#stock-anthropic-signals"><strong>Anthropic</strong>　编程用户开始比较暂停工作后的账单</a><time>2026-12-01</time><p>观察独立团队能否复现，以及客户是否因此更换默认模型。该讨论只能说明开发者关注使用成本。</p></li><li><a href="#stock-spacex-signals"><strong>SpaceX</strong>　马斯克与民主党人士的分歧，已出现可追踪的许可节点</a><time>2026-12-01</time><p>跟 12 月 9 日当地听证的表决、附加条件和项目排期。个别官员的行动与民主党全国立场分开记录。</p></li><li><a href="#stock-crwv-signals"><strong>CoreWeave</strong>　CRWV +6.40%，相对 QQQ +4.60 个百分点</a><time>2026-12-01</time><p>再看下一次同行公告或公司披露后，相对表现是否延续。</p></li></ul></section></section><section class="view library" id="research"><div class="library-heading"><div><h1>研报站</h1><p>近期机构研究 · 中文精选</p></div><span>选入 4 篇 · 核对至 2026-12-02</span></div>
+<div class="library-grid" id="institution-updates"><article class="feature-reading"><div class="publication-meta"><span>宏观与信用</span><time datetime="2026-12-01">2026-12-01</time></div><h2><a href="#read-bofa-2027-outlook"><span class="headline-source">美银全球研究</span> <span class="headline-view">2027 年标普 500 每股盈利预计增长 14%</span></a></h2><p>美银把持续的 AI 投资列入基准情景，给出标普 500 年末 7,800 点的目标。十组问答展开了团队对利率、信用和大宗商品的判断。</p><a class="reader-link" href="#read-bofa-2027-outlook">阅读中文译文 →</a><small>公开发布稿正文全译 · 约 7 分钟</small></article><div class="shelf"><article class="shelf-row"><div><div class="publication-meta"><span>美股策略</span><time datetime="2026-11-30">2026-11-30</time></div><h3><a href="#read-ms-market-conviction"><span class="headline-source">摩根士丹利</span> <span class="headline-view">卖压减轻，Mike Wilson 判断美股已见阶段低点</span></a></h3><p>Mike Wilson 解释了他如何区分第一次反弹和低点回测，以及什么样的盈利预期让他愿意承担风险。</p></div><a class="shelf-go" href="#read-ms-market-conviction" aria-label="阅读摩根士丹利的译文《卖压减轻，Mike Wilson 判断美股已见阶段低点》"><small>约 5 分钟</small> 阅读译文 →</a></article><article class="shelf-row"><div><div class="publication-meta"><span>盈利与估值</span><time datetime="2026-11-19">2026-11-19</time></div><h3><a href="#read-gs-earnings-outlook"><span class="headline-source">高盛</span> <span class="headline-view">折旧成本上升，2027 年标普 500 盈利增速料放缓至 11%</span></a></h3><p>AI 投资贡献了今年标普每股盈利增量的约一半。高盛测算，下一步要看供给增加、利润率和折旧如何改变这个数字。</p></div><a class="shelf-go" href="#read-gs-earnings-outlook" aria-label="阅读高盛的译文《折旧成本上升，2027 年标普 500 盈利增速料放缓至 11%》"><small>约 6 分钟</small> 阅读译文 →</a></article><article class="shelf-row"><div><div class="publication-meta"><span>半导体与通胀</span><time datetime="2026-11-13">2026-11-13</time></div><h3><a href="#read-nomura-chipflation"><span class="headline-source">野村</span> <span class="headline-view">AI 挤占存储产能，亚洲电脑涨价快于手机</span></a></h3><p>同一轮芯片短缺，韩国电脑价格同比涨了 27.4%，手机涨了 8.3%。野村从物料成本、库存和采购合同解释这个差距。</p></div><a class="shelf-go" href="#read-nomura-chipflation" aria-label="阅读野村的译文《AI 挤占存储产能，亚洲电脑涨价快于手机》"><small>约 5 分钟</small> 阅读译文 →</a></article></div></div>
+<details class="content-panel directory"><summary>跟踪机构与原文入口（6）</summary><ul class="institution-list"><li><a href="https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market" target="_blank" rel="noopener noreferrer">摩根士丹利 · Morgan Stanley ↗</a><span>美股盈利修正、机构仓位与科技资本开支</span><span class="source-observation">2026-11-30 · <a href="https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/stock-market-caution-to-conviction-play-offense-mike-wilson" target="_blank" rel="noopener noreferrer">Mike Wilson 认为，仓位和盈利预期已经反映了相当大的悲观情绪 ↗</a></span></li><li><a href="https://business.bofa.com/en-us/content/market-strategies-insights.html" target="_blank" rel="noopener noreferrer">美银全球研究 · BofA Global Research ↗</a><span>信用市场、资金流及基金经理调查的公开披露</span><span class="source-observation">2026-12-01 · <a href="https://www.prnewswire.com/news-releases/bofa-global-research-sees-steady-global-economic-growth-in-2027-boosted-by-continued-strong-ai-capex-302954207.html" target="_blank" rel="noopener noreferrer">美银预计 2027 年标普 500 盈利增长 14%，看好部分 AI 债券 ↗</a></span></li><li><a href="https://www.nomuraconnects.com/articles/" target="_blank" rel="noopener noreferrer">野村 · Nomura ↗</a><span>亚洲半导体供需、日元与跨资产交易</span><span class="source-observation">2026-11-13 · <a href="https://www.nomuraconnects.com/focused-thinking-posts/chipflation-asias-new-inflation-wildcard/" target="_blank" rel="noopener noreferrer">野村观察到，AI 芯片的产能竞争已经传导到亚洲消费电子价格 ↗</a></span></li><li><a href="https://pershingsquareholdings.com/company-reports/letters-to-shareholders/" target="_blank" rel="noopener noreferrer">潘兴广场 · Pershing Square Holdings ↗</a><span>Bill Ackman 管理体系下上市基金 PSH 的投资逻辑、组合披露与净值</span><span class="source-observation">2026-11-02 · <a href="https://assets.pershingsquareholdings.com/wp-content/uploads/2026/11/03160731/PSH-Portfolio-Summary-1.pdf" target="_blank" rel="noopener noreferrer">Ackman 的基金追问，云厂商花出去的钱何时变成回报 ↗</a></span></li><li><a href="https://www.ubs.com/global/en/wealth-management/insights/chief-investment-office/market-insights.html" target="_blank" rel="noopener noreferrer">瑞银 · UBS ↗</a><span>全球财富管理首席投资办公室的跨资产观点和情景假设</span><span class="source-observation">2026-11-18 · <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20261118-ubs-year-ahead-2027.html" target="_blank" rel="noopener noreferrer">瑞银列出检验 AI 投资回报的三个信号 ↗</a></span></li><li><a href="https://www.goldmansachs.com/insights" target="_blank" rel="noopener noreferrer">高盛 · Goldman Sachs ↗</a><span>盈利、AI 投资和股票策略。主经纪商多空敞口另查原始报告</span><span class="source-observation">2026-11-19 · <a href="https://www.goldmansachs.com/insights/articles/us-stocks-predicted-to-extend-historic-rally-as-gains-moderate" target="_blank" rel="noopener noreferrer">高盛预计标普 500 盈利增长 11%，关注折旧开始侵蚀 AI 投资的利润贡献 ↗</a></span></li></ul><h3>延伸阅读</h3><ul class="institution-list"><li><a href="https://semianalysis.com/" target="_blank" rel="noopener noreferrer">SemiAnalysis ↗</a><span>GPU 集群、网络和算力成本，部分深度研究需要订阅。</span></li><li><a href="https://www.oaktreecapital.com/insights/memos" target="_blank" rel="noopener noreferrer">橡树资本 · Howard Marks 备忘录 ↗</a><span>信用周期、融资条件与风险定价。</span></li></ul></details></section>
+<article class="view reader-page" id="read-bofa-2027-outlook" data-parent="research"><a class="breadcrumb" href="#research">← 研报站</a>
+<div class="reader-heading"><div class="publication-meta"><span>宏观与信用</span><time datetime="2026-12-01">2026-12-01</time></div><h1><span class="headline-source">美银全球研究</span> <span class="headline-view">2027 年标普 500 每股盈利预计增长 14%</span></h1><p lang="en">BofA Global Research Sees Steady Global Economic Growth in 2027, Boosted by Continued Strong AI Capex</p><div class="reader-signature">美银全球研究团队 · Candace Browning 等<span>公开发布稿正文全译 · 约 7 分钟</span></div></div>
+<div class="reader-layout"><aside class="contents"><details open><summary>文章目录</summary><ul><li><a href="#read-bofa-2027-outlook-s1">持续强劲的 AI 资本支出支撑全球增长</a></li><li><a href="#read-bofa-2027-outlook-s2">1. 全球经济会增长多少？</a></li><li><a href="#read-bofa-2027-outlook-s3">2. 标普 500 盈利能增长多少？年末指数会到哪里？</a></li><li><a href="#read-bofa-2027-outlook-s4">3. AI 行情已经出现泡沫，还是仍有上涨空间？</a></li><li><a href="#read-bofa-2027-outlook-s5">4. 进入 2027 年，信用市场的吸引力在哪里？</a></li><li><a href="#read-bofa-2027-outlook-s6">5. 美联储会怎样行动？10 年期美债收益率将如何变化？</a></li><li><a href="#read-bofa-2027-outlook-s7">6. 投资者仍乐观，美联储还要加息，2027 年适合增持风险资产吗？</a></li><li><a href="#read-bofa-2027-outlook-s8">7. 大宗商品还有多少上行空间？</a></li><li><a href="#read-bofa-2027-outlook-s9">8. 欧洲股票的前景如何？</a></li><li><a href="#read-bofa-2027-outlook-s10">9. 新兴市场的前景在年内会怎样变化？</a></li><li><a href="#read-bofa-2027-outlook-s11">10. 移民和劳动力老龄化怎样影响美国经济？</a></li><li><a href="#read-bofa-2027-outlook-s12">发布机构说明</a></li></ul></details></aside>
+<div class="journal-text"><div class="translation-line"><p>美银署名发布稿的研究正文及全部十组问答，另附发布机构介绍。 章节导航由 FinRead 整理。</p><a href="https://www.prnewswire.com/news-releases/bofa-global-research-sees-steady-global-economic-growth-in-2027-boosted-by-continued-strong-ai-capex-302954207.html" target="_blank" rel="noopener noreferrer">英文原文 ↗</a></div><section id="read-bofa-2027-outlook-s1"><h2>持续强劲的 AI 资本支出支撑全球增长</h2><p>美银全球研究预计，2027 年全球经济仍将以与今年相近的速度扩张。GDP 和企业盈利稳健增长，加上估值更具吸引力，应当给信用市场和标普 500 指数带来上涨空间。美国以外市场的形势则更为复杂。</p><p>全球经济增速预计将从 2026 年的 3.5% 小幅降至 2027 年的 3.4%。AI 投资对不同国家增长的推动作用并不均衡。AI 资本支出应会继续支撑全球增长，一旦投资放缓，这份支撑也可能减弱。按美银全球研究的衡量标准，美国核心 AI 股票尚未越过泡沫风险阈值。</p><p>美银预计，标普 500 指数将在 2027 年底达到 7,800 点，企业盈利增速将放缓，但增长依然强劲。全球信用市场有望录得接近两位数的个位数总回报，AI 相关债券则可能成为 2027 年具有投资价值的领域。</p><p>纽约，2026 年 12 月 1 日。经济增速大体延续，并不足以描述全貌。AI 投资为部分经济体带来的提振明显大于其他经济体。全球通胀预计只会小幅回落，利率面临的压力也可能在年内改变方向。在这组 2027 年展望中，美银的经济学家和策略师讨论了这些力量如何影响全球经济，以及股市、债市和大宗商品市场的前景有何差异。</p><p>美银全球研究负责人 Candace Browning 表示：“我们的团队预计，全球经济增长又将展现韧性，但世界经济与企业盈利并不总是同步。我们预计 2027 年标普 500 企业盈利增长 14%。这比表现格外突出的 2026 年慢，但依然是强劲增长。由 AI 引发回调的风险仍然存在，我们的经济学家和策略师都没有把 AI 活动明显放缓列入基准情景。加息一旦结束，许多风险资产可能迎来增长与通胀都较为适宜的环境。”</p><p>全球增长和标普 500 盈利只是其中两部分。以下十个问题概括了美银全球研究经济学家和策略师对 2027 年经济与市场的主要判断。</p></section><section id="read-bofa-2027-outlook-s2"><h2>1. 全球经济会增长多少？</h2><p>全球经济研究负责人 Claudio Irigoyen 预计，2027 年全球 GDP 增长 3.4%，略低于 2026 年的 3.5%。他认为美国仍是一处增长动力，居民消费和 AI 投资共同支撑经济，预计美国 GDP 增长 2.3%。不过，全球经济中增长强劲的部分正日益集中在受益于 AI 热潮的经济体。他对欧元区和中国的预测均低于市场共识，预计增速分别为 0.8% 和 4.2%。</p></section><section id="read-bofa-2027-outlook-s3"><h2>2. 标普 500 盈利能增长多少？年末指数会到哪里？</h2><p>美国股票与量化策略负责人 Savita Subramanian 预计，标普 500 指数年末达到 7,800 点，2027 年每股盈利增长 14%。尽管低于 2026 年的 35%，这仍是可观的增幅。持续的 AI 投资、制造业的强势和生产率提高，都将支撑企业盈利，多个行业的众多公司有望共同参与增长。</p></section><section id="read-bofa-2027-outlook-s4"><h2>3. AI 行情已经出现泡沫，还是仍有上涨空间？</h2><p>美银全球研究认为，AI 行情仍有延续的空间。局部投机完全可能存在。一种市场叙事获得广泛认同后，投资者的注意力有时会比基本面更能左右交易行为。全球股票衍生品研究负责人 Ben Bowler 构建的泡沫风险指标，尚未越过历史上通常意味着某个细分市场进入泡沫区间的阈值。</p></section><section id="read-bofa-2027-outlook-s5"><h2>4. 进入 2027 年，信用市场的吸引力在哪里？</h2><p>经过表现疲弱的 2026 年，当前起始收益率处在多年来较具吸引力的水平。美银全球研究预计，全球信用市场会反弹，全年总回报有望达到较高的个位数百分比。美国信用策略负责人 Neha Khoda 认为，美债收益率曲线可能出现牛市趋平，即长端收益率下降得更多，这将有利于长期公司债的表现。</p><p>欧洲方面，欧洲信用策略负责人 Barnaby Martin 认为，欧洲央行的降息周期可能推动信用利差明显收窄。团队还认为，AI 相关债券在过去一年曾是明显的价值陷阱，到了 2027 年，其定价可能提供有吸引力的投资机会。</p></section><section id="read-bofa-2027-outlook-s6"><h2>5. 美联储会怎样行动？10 年期美债收益率将如何变化？</h2><p>美国经济研究团队预计，美联储将在 12 月、次年 1 月和 3 月再加息三次，本轮利率最终达到 4.50% 至 4.75%。全球利率策略联席负责人 Mark Cabana 预计，2027 年底 10 年期美债收益率为 4.75%。美国经济仍强但增速逐步放缓，通胀仍高，团队认为上半年收益率面临的风险偏向上行，下半年则偏向下行。</p></section><section id="read-bofa-2027-outlook-s7"><h2>6. 投资者仍乐观，美联储还要加息，2027 年适合增持风险资产吗？</h2><p>首席投资策略师 Michael Hartnett 预计经济软着陆，股票与信用资产在 2027 年均取得正回报。他认为，如果加息届时已经结束，风险资产有望在 3 月或 4 月前后重新上涨。</p></section><section id="read-bofa-2027-outlook-s8"><h2>7. 大宗商品还有多少上行空间？</h2><p>与原油相比，团队更看好金属和谷物。对数据中心、发电设施和电网的投资应会支撑工业金属需求。油价的路径则在很大程度上取决于当前地缘政治冲突如何演变。大宗商品与衍生品研究负责人 Francisco Blanch 预计，2027 年布伦特原油均价为每桶 80 美元，WTI 为每桶 74 美元。</p></section><section id="read-bofa-2027-outlook-s9"><h2>8. 欧洲股票的前景如何？</h2><p>与全球股票相比，美银全球研究继续低配欧洲股票。2026 年欧洲股票风险溢价一度跌至 4.2%，为 20 年低点，随后回升。欧洲股票策略负责人 Sebastian Raedler 认为，如果市场更加担心 AI 投资难以持续，这一溢价还有进一步上升的空间。</p></section><section id="read-bofa-2027-outlook-s10"><h2>9. 新兴市场的前景在年内会怎样变化？</h2><p>全球新兴市场固定收益策略负责人 David Hauner 预计，第一季度可能波动较大，美国加息和美元走强都可能给市场带来压力。此后，新兴市场环境有望改善。看全年，团队认为有韧性的全球增长、较低的通胀和走弱的美元将构成支撑。</p></section><section id="read-bofa-2027-outlook-s11"><h2>10. 移民和劳动力老龄化怎样影响美国经济？</h2><p>美国经济研究负责人 Aditya Bhave 认为，移民有助于扩大劳动年龄人口，但无法完全抵消出生率下降和人均寿命延长的影响。团队预计移民政策将保持偏紧，政策逆转难以迅速缓解这些压力。</p></section><section id="read-bofa-2027-outlook-s12"><h2>发布机构说明</h2><p>美国银行向个人消费者、中小企业和大型公司提供银行、投资、资产管理及其他金融和风险管理服务。按发布稿口径，美国银行在美国服务超过 6,900 万名客户，约有 3,500 家零售金融中心和 15,000 台自动柜员机，约有 6,000 万名经核实的数字银行用户。其业务涵盖财富管理、企业与投资银行，以及多个资产类别的交易，服务对象包括各国企业、政府、机构和个人。该行称其为美国最大的小企业贷款机构，为约 400 万小企业家庭提供金融产品和服务。业务覆盖美国及其属地和超过 35 个国家或司法辖区。美国银行股票在纽约证券交易所上市，代码为 BAC。</p><p>美银全球研究覆盖近 3,700 只股票和逾 1,400 个信用研究标的。按发布稿列举的 Extel（原 Institutional Investor）2026 年调查，美银在全球研究机构中排名第二，在欧洲发达市场和新兴市场研究中排名第一，在全美股票及全美固定收益研究中排名第二。奖项详情、新闻订阅和媒体联系方式见原发布稿。</p></section>
+<div class="reader-end"><a href="https://www.prnewswire.com/news-releases/bofa-global-research-sees-steady-global-economic-growth-in-2027-boosted-by-continued-strong-ai-capex-302954207.html" target="_blank" rel="noopener noreferrer">核对英文原文 ↗</a><a href="#research">返回研报站 ↑</a></div></div></div></article>
+<article class="view reader-page" id="read-ms-market-conviction" data-parent="research"><a class="breadcrumb" href="#research">← 研报站</a>
+<div class="reader-heading"><div class="publication-meta"><span>美股策略</span><time datetime="2026-11-30">2026-11-30</time></div><h1><span class="headline-source">摩根士丹利</span> <span class="headline-view">卖压减轻，Mike Wilson 判断美股已见阶段低点</span></h1><p lang="en">From Market Caution to Conviction</p><div class="reader-signature">Mike Wilson · 首席投资官兼首席美国股票策略师<span>公开讲话全文译 · 约 5 分钟</span></div></div>
+<div class="reader-layout"><aside class="contents"><details open><summary>文章目录</summary><ul><li><a href="#read-ms-market-conviction-s1">抛售与确认</a></li><li><a href="#read-ms-market-conviction-s2">再次试探 11 月低点</a></li><li><a href="#read-ms-market-conviction-s3">美联储仍是风险</a></li><li><a href="#read-ms-market-conviction-s4">下一阶段，谁可能领涨？</a></li><li><a href="#read-ms-market-conviction-s5">Wilson 的结论</a></li></ul></details></aside>
+<div class="journal-text"><div class="translation-line"><p>据 Thoughts on the Market 官网当期逐字稿翻译，保留演讲者第一人称。 章节导航由 FinRead 整理。</p><a href="https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/stock-market-caution-to-conviction-play-offense-mike-wilson" target="_blank" rel="noopener noreferrer">英文原文 ↗</a></div><section id="read-ms-market-conviction-s1"><h2>抛售与确认</h2><p>Mike Wilson：欢迎收听《Thoughts on the Market》。我是摩根士丹利首席投资官兼首席美国股票策略师 Mike Wilson。今天想谈谈我们近期提出的积极买入判断。现在是纽约时间 11 月 30 日星期一上午 11 点 30 分。我们直接进入正题。</p><p>过去几周，我们给出了一个明确判断：我们在夏天预测的这轮回调很可能已经走完。市场偶尔会给人这样的机会，犹豫的代价可能很高。两周前，我们看到了投资者集中抛售、放弃抵抗的迹象。上周，我们看到了对这一信号的确认。</p><p>区分这两步很重要。消息让人安心时，市场很少恰好见底。低点往往出现在仓位已大幅出清、估值重新调整，而投资者更关心接下来可能出什么问题、较少留意价格已经反映了多少坏消息的时候。</p><p>这一次，集中抛售的信号已经相当清晰。标普 500 一度跌破我们长期关注的 7,100 至 7,300 点支撑区间，我们的情绪指标跌至 −1.6，VIX 达到 36。与此同时，对冲基金的净杠杆水平接近历史低位。当时市场价格隐含的 2027 年盈利增速约为 −6%，而我们自己的预测为 +14%。</p><p>估值也出现了明显折价。标普 500 的估值倍数比我们框架所隐含的合理区间大约低了三个倍数单位。在我看来，当时的价格已经一次性计入了相当多的利空。</p></section><section id="read-ms-market-conviction-s2"><h2>再次试探 11 月低点</h2><p>接下来是对低点的再度检验。市场反弹后很快就回到了 11 月低位，其他一些人因此判断这轮反弹会失败。但这次回调恰好回补了标普 500 期货的缺口，而且成交量更小，下行动能也更弱。</p><p>这正是我希望在调整末期看到的表现。它意味着卖方的力量正在减弱，买方则越来越愿意进场。从技术面看，这次回测接近理想状态。这明显增强了我的信心，我认为低点已经出现，牛市下一段行情正在开始。</p></section><section id="read-ms-market-conviction-s3"><h2>美联储仍是风险</h2><p>剩下的风险仍然来自美联储。我认为，最近的政策表态偏鹰，程度超过了市场或经济实际所需。长期利率上升、美元走强、信用利差扩大，加上此前能源价格上涨，已经带来了相当大的紧缩效应。</p><p>换句话说，市场已经替美联储完成了不少工作。如果等到每位美联储官员的表态都让人安心才增加风险，很容易错过最好的价格。我预计 12 月会议的措辞会比许多投资者担心的更为平衡。即便政策沟通仍然嘈杂，我们通常用以识别市场低点的条件也已经具备。</p></section><section id="read-ms-market-conviction-s4"><h2>下一阶段，谁可能领涨？</h2><p>这也意味着领涨范围有望扩大。我们现在更积极地转向优质周期股，以及部分受益于 AI 资本支出的企业。回到 6 月，当时投资者对半导体极为乐观，盈利预测上修的广度正在见顶。我们当时认为，这个板块很容易遭遇一次重大回调。现在看来，这轮调整已经完成。我至少预期会有一次强劲反弹，其中最优质的公司明年有望创下新高。</p><p>我们依然看好采用 AI 的企业，新的配置与此相辅相成。我希望组合兼顾两端，持有最有实力的基础设施受益者，也持有已能把 AI 转化为可衡量的生产率和利润率提升的企业，同时配置有望受益于更广泛经济复苏的优质周期股。</p><p>基本面支持这个判断。盈利预测修正的广度仍为正，失业救济申请人数处于历史低位，工业活动的改善正在扩散，高收入消费者仍有韧性。能源价格回落也应能缓解通胀与金融条件两方面的压力。2027 年的盈利增长很可能放缓，但增速放缓与盈利收缩相差很远，市场此前计入的情形要糟得多。</p></section><section id="read-ms-market-conviction-s5"><h2>Wilson 的结论</h2><p>市场见底时不会有人敲钟，但有时候信号已经相当接近了。我们经历了集中抛售，也看到了对低点的回测，现在的估值已具有吸引力，而盈利依然坚挺。接下来可能仍有波动，但现在该由看空者拿出证据了。</p><p>此刻若要等一切都明朗，机会可能已经过去。一个适合挥棒的好球已经来了。我认为现在就该行动。</p><p>谢谢收听，希望这期节目对你有帮助。欢迎留下评论，告诉我们你的想法。如果你觉得《Thoughts on the Market》值得一听，也请推荐给朋友或同事。</p></section>
+<div class="reader-end"><a href="https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/stock-market-caution-to-conviction-play-offense-mike-wilson" target="_blank" rel="noopener noreferrer">核对英文原文 ↗</a><a href="#research">返回研报站 ↑</a></div></div></div></article>
+<article class="view reader-page" id="read-gs-earnings-outlook" data-parent="research"><a class="breadcrumb" href="#research">← 研报站</a>
+<div class="reader-heading"><div class="publication-meta"><span>盈利与估值</span><time datetime="2026-11-19">2026-11-19</time></div><h1><span class="headline-source">高盛</span> <span class="headline-view">折旧成本上升，2027 年标普 500 盈利增速料放缓至 11%</span></h1><p lang="en">US Stocks Are Predicted to Extend Their Historic Rally as Gains Moderate</p><div class="reader-signature">高盛执行办公室 · 据首席美国股票策略师 Ben Snider 团队研究<span>官网解读正文全译 · 约 6 分钟</span></div></div>
+<div class="reader-layout"><aside class="contents"><details open><summary>文章目录</summary><ul><li><a href="#read-gs-earnings-outlook-s1">涨势有望延续，回报可能趋缓</a></li><li><a href="#read-gs-earnings-outlook-s2">标普 500 的回报预期是多少？</a></li><li><a href="#read-gs-earnings-outlook-s3">2027 年的回报从哪里来？</a></li><li><a href="#read-gs-earnings-outlook-s4">最大的下行风险是什么？</a></li><li><a href="#read-gs-earnings-outlook-s5">哪些股票主题值得关注？</a></li><li><a href="#read-gs-earnings-outlook-s6">原文的机构说明</a></li></ul></details></aside>
+<div class="journal-text"><div class="translation-line"><p>译自高盛执行办公室对策略研究的公开解读，涵盖全部正文和情景测算。 章节导航由 FinRead 整理。</p><a href="https://www.goldmansachs.com/insights/articles/us-stocks-predicted-to-extend-historic-rally-as-gains-moderate" target="_blank" rel="noopener noreferrer">英文原文 ↗</a></div><section id="read-gs-earnings-outlook-s1"><h2>涨势有望延续，回报可能趋缓</h2><p>高盛研究预计，从此次预测的基准时点算起，到 2027 年底，标普 500 的总回报将达到 18%。标普企业盈利增速预计将从今年约 30% 降至 2027 年的 11%。策略师认为，支撑美股表现的主动力仍将来自盈利，估值上升所起的作用有限。值得关注的股票包括持续回购的公司、具有长期增长前景的公司，以及波动较低、资产负债表强健的优质公司。</p><p>自四年前本轮牛市启动以来，标普 500 的累计回报已经超过 100%。高盛研究认为，美股在 2027 年仍有望走高，不过随着盈利增速放缓，回报也会趋于温和。</p></section><section id="read-gs-earnings-outlook-s2"><h2>标普 500 的回报预期是多少？</h2><p>高盛首席美国股票策略师 Ben Snider 在团队报告中写道，以 11 月 17 日为基准，预计截至 2027 年底，标普 500 的总回报为 18%。企业盈利预计增长 11%。若剔除超大型科技公司因持有非上市公司股权而计入的“其他收益”，预计盈利增速为 18%。这一增速已低于今年大约 30% 的水平，到了 2028 年还可能继续放缓。</p><p>Snider 写道，历史上，盈利保持增长但速度下降时，标普 500 往往仍能获得正回报，不过幅度趋缓，市场内部也会出现轮动。在这种环境下，由于估值倍数往往下降，投资回报通常要靠盈利增长来驱动。</p><p>按发稿时的走势，2026 年美股有望连续第四年上涨。自 2022 年末以来，标普 500 的回报已达 120%。据高盛研究统计，剔除互联网泡沫和经济衰退后的复苏行情，这是过去 50 年中涨幅最强的四年牛市。</p></section><section id="read-gs-earnings-outlook-s3"><h2>2027 年的回报从哪里来？</h2><p>Snider 写道，AI 投资推动标普企业盈利在 2026 年激增，但到了 2027 年，这股推动力应当开始减弱。今年标普 500 每股盈利的增量，约有一半来自 AI 资本开支。高盛研究认为，随着资本开支增速放缓、折旧费用逐步增加，2027 年的推动力可能较小。AI 基础设施之外的公司，盈利增长预计也会略为放缓。</p><p>即便如此，Snider 仍预计 2027 年股票回报主要由盈利推动。较高的利率、放慢的盈利增长，以及 AI 带来的不确定性，都将限制市盈率等估值倍数在整个市场普遍扩张。</p></section><section id="read-gs-earnings-outlook-s4"><h2>最大的下行风险是什么？</h2><p>Snider 认为，2027 年股市面临的最大下行风险在于，投资者对 2028 年盈利的预期转差。2027 年 AI 投资很可能仍会强劲增长，对标普企业盈利的贡献也将保持可观。但股市会提前反映未来，到了 2028 年，这一主题可能有多种走向。除了 AI 投资支出本身存在不确定性，半导体供应增加也可能压低利润率和盈利。</p><p>高盛策略师估算，在 2028 年，AI 资本开支每变动 500 亿美元，或者半导体利润率每变动 1 个百分点，均可能使标普 500 每股盈利增速移动约 1 个百分点。若市场对标普每股盈利的一致预期回落至过去 30 年的趋势水平，同时市盈率降至 30 年均值 17 倍，标普 500 将下跌约 25%，至约 5,600 点。</p><p>标普企业的盈利增长和近期股票回报还高度集中在少数公司上。Snider 写道，随着 AI 投资周期带来的盈利增长减弱，一个关键问题是能否出现另一个规模足够大的盈利来源，支撑整个指数的利润。在以往一些牛市后期出现过的情形，如美联储加息，如今已经出现。</p><p>Snider 同时指出，相较过去涨幅过大的牛市，当下市场缺少那样狂热的投机气氛。近期股票回报大体跟随短期盈利前景变化。主动型基金经理在 2026 年大部分时间面对艰难环境，但盈利驱动的回报、股票表现差异较大，以及上涨范围扩大，都有利于进入新一年后通过选股获取回报。</p></section><section id="read-gs-earnings-outlook-s5"><h2>哪些股票主题值得关注？</h2><p>随着 AI 资本开支增速放缓，Snider 预计，投资者将寻找下一批能从 AI 热潮中获得盈利的公司。例如，运营大型云平台的厂商已越来越多地表现出将 AI 投资转化为收入的迹象。</p><p>另一个主题来自企业为 AI 投资而大幅增加借款。高盛研究认为，企业加大资本开支，在一定程度上挤压了股票回购。这可能为“回购贵族”带来机会。这类公司能够产生充足的自由现金流，也有把现金返还给股东的意愿。</p><p>Snider 写道，过去几十年间，当盈利和经济增长同时放缓时，股价动能较强、盈利预期上修，以及具备低波动、强资产负债表等质量特征的股票，通常表现较好。信息技术和医疗保健行业在这类环境下都有过跑赢市场的记录。</p><p>他认为，投资者也可能从部分防御性股票的分散配置中获益。例如，必需消费品公司在经济放缓时往往仍能取得稳定利润。他写道，团队的基准情景仍是盈利继续增长、股市继续上涨，但较高的盈利水平和估值带来的下行风险，也支持在组合中纳入部分防御性资产。</p></section><section id="read-gs-earnings-outlook-s6"><h2>原文的机构说明</h2><p>此文由高盛执行办公室编写，介绍美国股票策略团队的研究结论。文中意见截至发布日期，可随时变动，也可能与高盛或其关联公司的机构观点有所不同。材料仅供参考，不构成投资、法律或税务意见，也不构成就任何证券或金融产品进行交易的建议、要约或招揽。</p><p>前瞻性陈述、案例、计算和示例仅作说明。过往表现无法预示未来结果。高盛及其关联公司不对信息的准确性或完整性作出明示或默示保证，并声明不承担依赖这些信息所产生的责任。第三方机构名称属于各自所有者，仅用于说明和识别。原文另载有关署名、使用及分发的条款。</p></section>
+<div class="reader-end"><a href="https://www.goldmansachs.com/insights/articles/us-stocks-predicted-to-extend-historic-rally-as-gains-moderate" target="_blank" rel="noopener noreferrer">核对英文原文 ↗</a><a href="#research">返回研报站 ↑</a></div></div></div></article>
+<article class="view reader-page" id="read-nomura-chipflation" data-parent="research"><a class="breadcrumb" href="#research">← 研报站</a>
+<div class="reader-heading"><div class="publication-meta"><span>半导体与通胀</span><time datetime="2026-11-13">2026-11-13</time></div><h1><span class="headline-source">野村</span> <span class="headline-view">AI 挤占存储产能，亚洲电脑涨价快于手机</span></h1><p lang="en">Chipflation: Asia’s New Inflation Wildcard</p><div class="reader-signature">Sonal Varma、Si Ying Toh · 亚洲经济研究<span>官网解读正文全译 · 约 5 分钟</span></div></div>
+<div class="reader-layout"><aside class="contents"><details open><summary>文章目录</summary><ul><li><a href="#read-nomura-chipflation-s1">半导体短缺如何改变亚洲的物价</a></li><li><a href="#read-nomura-chipflation-s2">电脑比手机更早感受到压力</a></li><li><a href="#read-nomura-chipflation-s3">电子产品涨一成，会推高多少整体通胀？</a></li><li><a href="#read-nomura-chipflation-s4">电价与政策反应</a></li></ul></details></aside>
+<div class="journal-text"><div class="translation-line"><p>译自 Nomura Connects 公开文章，覆盖研究要点及正文。原图表和底层研究入口见英文原文。 章节导航由 FinRead 整理。</p><a href="https://www.nomuraconnects.com/focused-thinking-posts/chipflation-asias-new-inflation-wildcard/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a></div><section id="read-nomura-chipflation-s1"><h2>半导体短缺如何改变亚洲的物价</h2><p>AI 带来的半导体短缺，正在改变亚洲的价格走势，也给政策制定者增加了一个需要考虑的因素。消费电子价格连续两年下降后，亚洲这一分项的通胀率在 3 月转正，到 9 月已经超过美国和欧元区。芯片涨价叠加原有的燃料和食品价格压力，增加了 2027 年亚洲商品通胀偏高的风险。这些产品在居民消费价格指数（CPI）中所占权重较小，眼下对货币政策的直接影响有限，但值得密切观察。</p><p>全球加速建设 AI 数据中心，给亚洲经济带来了出人意料的连锁反应。芯片变贵，消费电子随之涨价，明年的商品价格因而可能更难降下来。</p><p>我们的专有指标“野村芯片短缺指数”支持这样的判断：芯片相关投入品的成本压力会持续，而且很可能进一步上升。若再加上较高的能源成本，以及厄尔尼诺现象推高食品价格，2027 年亚洲商品通胀可能持续更久，从而令货币政策前景趋于复杂。</p></section><section id="read-nomura-chipflation-s2"><h2>电脑比手机更早感受到压力</h2><p>在价格连续两年下跌之后，生产资源从电脑与智能手机存储器转向 AI 芯片，加之数据中心用电成本上升，共同推动了这轮芯片相关通胀。亚洲消费电子通胀率在 3 月转为正值，到 9 月加速至同比 5.8%，超过美国与欧元区。消费电子产品在各 CPI 篮子中的权重仅为 0.13% 至 1.76%，因此整体通胀受到的影响目前仍可控。不过，明年可能会有变化。</p><p>亚洲各经济体普遍经历了这一转向，但涨价幅度相差很大。韩国消费电子价格同比涨幅最高，达到 12.3%，其次是泰国的 9.0% 和印度尼西亚的 7.5%。菲律宾、马来西亚和新加坡的涨幅则相对温和。</p><p>拆分产品类别，电脑的涨价压力已经强于手机。年初至今，电脑、笔记本电脑和平板电脑价格平均累计上涨 6.7%，手机为 3.1%。</p><p>韩国的差异尤其显著。2026 年 9 月，电脑价格同比上涨 27.4%，远高于手机的 8.3%。印度电脑相关价格同比上涨 6.5%，手机上涨 5.8%。马来西亚的电脑价格同比涨了 2.3%，而手机价格仍在下降。</p><p>原因在哪里？内存和固态硬盘在电脑的总物料成本中占比较大。智能手机厂商则更能借助采购安排和融资方案缓冲成本压力，推迟向消费者提价。</p><p>不过，库存逐渐消耗、供应合同重新定价之后，持续的短缺很可能越来越明显地推高手机价格。鉴于相关芯片市场价格涨得更快，我们预计电脑与手机的涨价都还有加速空间。</p></section><section id="read-nomura-chipflation-s3"><h2>电子产品涨一成，会推高多少整体通胀？</h2><p>敏感性分析表明，假设消费电子价格同比上涨 10%，对印度尼西亚与韩国整体通胀的直接影响最大，增幅约为 0.13 至 0.18 个百分点。其他经济体的影响较小。印度、新加坡与菲律宾的增幅约为 0.06 个百分点。</p><p>亚洲各经济体之间的差异，可能反映企业在利润率与销量之间作出了不同取舍，还涉及消费者的价格敏感程度、库存缓冲、汇率、各地 CPI 篮子所纳入项目的技术性差异，以及数据滞后。只要库存缓冲还在延后价格传导，亚洲经济体的消费电子通胀率就可能进一步上升。</p><p>芯片涨价带来的新风险，可能会与能源、食品价格偏高的压力叠加。成本持续上升最终还可能波及其他芯片用量较多的商品，例如家电和汽车，扩大通胀影响的范围。</p></section><section id="read-nomura-chipflation-s4"><h2>电价与政策反应</h2><p>目前对货币政策的影响有限，但需要持续关注。商品通胀若长期居高不下，尤其是开始影响通胀预期时，可能会增加政策判断的难度。</p><p>在上述挑战之中，仍有一项能让投资者和政策制定者稍感宽心的因素。芯片相关通胀的第二条传导路径，也就是电价，目前仍受到控制。</p><p>尽管油气涨价正在推高发电成本，亚洲多数经济体的电价通胀仍远低于消费电子通胀，原因是政府对能源价格实施了管制，以保护居民家庭。</p><p>总体而言，消费电子过去通常有助于压低商品通胀，现在多个市场的价格已普遍加速上涨。我们预计压力还会持续，芯片涨价已成为亚洲通胀前景中的一个新上行风险。</p><p>AI 热潮正在改变电子产品价格过去的规律。经历多年的降价力量之后，亚洲复杂的通胀问题多了一个新变量。随着数据中心建设继续推进，投资者和政策制定者都需要密切跟踪。</p></section>
+<div class="reader-end"><a href="https://www.nomuraconnects.com/focused-thinking-posts/chipflation-asias-new-inflation-wildcard/" target="_blank" rel="noopener noreferrer">核对英文原文 ↗</a><a href="#research">返回研报站 ↑</a></div></div></div></article><section class="view stock-page" id="stocks"><div class="stock-heading"><h1>个股跟踪</h1></div><div class="stock-index"><a href="#stock-anthropic"><small>Nasdaq · ANT</small><h2>Anthropic</h2><p>Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？</p><div><time>2026-12-01</time><span>AWS 披露 Claude 已运行在逾 100 万颗 Trainium2 上</span></div><b>查看跟踪 →</b></a><a href="#stock-spacex"><small>Nasdaq · SPCX</small><h2>SpaceX</h2><p>SpaceX 能否更快、更便宜地交付大型 AI 集群，并把机房转成持续收款的资产？</p><div><time>2026-12-01</time><span>Cochise 县通过对州总检察长的回函，许可仍待听证</span></div><b>查看跟踪 →</b></a><a href="#stock-crwv"><small>Nasdaq · CRWV</small><h2>CoreWeave</h2><p>2027 年建设高峰里，长期订单能否支撑项目融资，并留下股东现金回报？</p><div><time>2026-12-01</time><span>新一笔项目贷款开始推介，指示利差为 SOFR 加 325 个基点</span></div><b>查看跟踪 →</b></a></div></section><article id="stock-anthropic" class="view stock-page" data-parent="stocks">
+    <a class="breadcrumb" href="#stocks">← 个股跟踪</a><nav class="stock-switch" aria-label="切换公司"><a href="#stock-anthropic" aria-current="page">Anthropic</a><a href="#stock-spacex">SpaceX</a><a href="#stock-crwv">CoreWeave</a></nav>
+    <div class="stock-heading"><div><h1>Anthropic</h1><p>Nasdaq · ANT · 企业 AI 与模型服务</p></div><small>资料核对至 2026-12-02</small></div>
+    <nav class="stock-contents" aria-label="本页目录"><a href="#stock-anthropic-thesis">投资逻辑</a><a href="#stock-anthropic-signals">叙事与市场情绪</a><a href="#stock-anthropic-metrics">重点指标</a><a href="#stock-anthropic-updates">每日消息</a><a href="#stock-anthropic-economics">算力回报</a><a href="#stock-anthropic-rivals">竞争格局</a></nav>
+    <section class="stock-thesis" id="stock-anthropic-thesis"><div class="stock-byline"><h2>投资逻辑</h2><small>作者当前判断 · 2026-12-02</small></div>
+    <h3>Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？</h3><p>Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。</p>
+    <a class="stock-essay-link" href="#stock-anthropic-essay">阅读完整投资逻辑 · Claude 赚到的下一美元，从哪里来？ →</a>
+    <ul class="stock-observations stock-pillars"><li>
+    <h3>收入增长的下一站</h3><p>编程已经证明有人愿意为完成工作付费。Q2、Q3 分别新增 68.24 亿和 54.01 亿美元季度收入。下一段增长可能来自编程继续渗透，也可能来自 Cowork 在知识工作中的重复使用。</p>
+    <p class="stock-watch"><b>验证点</b> 看同一客户是否从研发扩展到财务、运营等部门，有没有付费续约、扩席或持续 API 消耗。科研等新场景先核对免费额度与付费预算。</p><div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a> <a class="evidence" href="https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions" target="_blank" rel="noopener noreferrer">Anthropic · AI for Science 项目 ↗</a></div></li><li>
+    <h3>每一代模型能留下多少利润</h3><p>模型越快换代，收回训练成本的时间可能越短。推理越便宜也有两种去向：公司留作利润，或通过降价传给客户。后者需要足够多的新任务才能补回差额。</p>
+    <p class="stock-watch"><b>验证点</b> 按模型代际看有效售价、直接推理成本、利用率和付费寿命。上一代留在低价层继续服务、或研究成果被下一代复用，都会改变回收期。</p><div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a> <a class="evidence" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude · API 价目与缓存计费 ↗</a></div></li></ul>
+    <div class="stock-checks"><div><h4>什么会削弱判断</h4><p>若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。</p></div><div><h4>下一步验证</h4><p>下一份财报看新增收入金额、老客户扩张和算力费用率。下一次模型更新后，用同一批真实任务复测成功率、延迟、重试次数和每项成功任务的成本。</p></div></div>
+    <details class="stock-revisions"><summary>查看逻辑修订记录</summary><p><time>2026-12-02</time>　本版把增长拆为编程与下一种高频工作流，并把模型全生命周期的算力回报列为第二条主线。</p></details></section>
+    <section class="stock-section" id="stock-anthropic-signals"><h2>叙事与市场情绪</h2><ul class="stock-observations"><li><div class="stock-dateline"><time datetime="2026-12-01">2026-12-01</time> · 开发者情绪</div>
+    <h3>编程用户开始比较暂停工作后的账单</h3><p>Requesty 用自身路由样本研究缓存失效后的额外付费。Hacker News 讨论中，有人关心不同配置的缓存时长，也有人质疑单一渠道样本的代表性。</p>
+    <p class="stock-watch"><b>验证点</b> 观察独立团队能否复现，以及客户是否因此更换默认模型。该讨论只能说明开发者关注使用成本。</p><div class="stock-sources"><a class="evidence" href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener noreferrer">Requesty · 开发者账单样本 ↗</a> <a class="evidence" href="https://news.ycombinator.com/item?id=50717029" target="_blank" rel="noopener noreferrer">Hacker News · 原帖与讨论 ↗</a> <a class="evidence" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude · API 价目与缓存计费 ↗</a></div></li><li><div class="stock-dateline"><time datetime="2026-12-01">2026-12-01</time> · 交易情绪</div>
+    <h3>ANT +4.05%，相对 QQQ +2.25 个百分点</h3><p>12 月 1 日美股常规时段收盘较前收盘，QQQ 同期 +1.80%。市场当天给予 ANT 更强的价格表现，单日涨幅无法归因于模型发布或芯片消息。</p>
+    <p class="stock-watch"><b>验证点</b> 再看下一次同行公告或公司披露后，相对表现是否延续。</p><div class="stock-sources"><a class="evidence" href="https://finance.yahoo.com/quote/ANT/history/" target="_blank" rel="noopener noreferrer">ANT · 历史收盘 ↗</a> <a class="evidence" href="https://finance.yahoo.com/quote/QQQ/history/" target="_blank" rel="noopener noreferrer">QQQ · 历史收盘 ↗</a></div></li><li><div class="stock-dateline"><time datetime="2026-12-01">2026-12-01</time> · 行业叙事</div>
+    <h3>自研芯片既帮助 Claude，也帮助竞争对手</h3><p>AWS 披露 Claude 已运行在逾 100 万颗 Trainium2 上，OpenAI 也承诺自 2027 年起使用 2 GW Trainium 容量。一个是部署颗数，一个是未来容量。</p>
+    <p class="stock-watch"><b>验证点</b> 同类任务的真实成本下降后，看降价幅度、毛利改善和用量增长分别落到谁身上。</p><div class="stock-sources"><a class="evidence" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener noreferrer">AWS · Trainium 公告 ↗</a></div></li><li><div class="stock-dateline"><time datetime="2026-10-28">2026-10-28</time> · 应用叙事</div>
+    <h3>科研已有机构尝试，付费转化尚待验证</h3><p>Anthropic 扩大 AI for Science，列出 20 家基金会、机构和研究团体。该计划包含免费 Claude 额度，现有证据支持真实应用探索。</p>
+    <p class="stock-watch"><b>验证点</b> 留意机构披露独立采购预算、重复用量或续约，才有依据上调这一场景的收入预期。</p><div class="stock-sources"><a class="evidence" href="https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions" target="_blank" rel="noopener noreferrer">Anthropic · AI for Science 项目 ↗</a></div></li></ul></section>
+    <div class="stock-columns"><section id="stock-anthropic-metrics"><h2>重点指标</h2><ul class="stock-metrics"><li><div><h3>季度确认收入</h3><strong>169.56 亿美元</strong><small>2026 Q3 · 公司披露</small></div><div><p>Q1 为 47.31 亿，Q2 为 115.55 亿美元。Q2 环比 +144.2%，Q3 为 +46.7%。较高基数解释了部分减速，不过两个季度的绝对新增收入也从 68.24 亿降至 54.01 亿美元。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li><div><h3>净收入留存率</h3><strong>约 900%</strong><small>截至 2026-09-30 · 公司定义</small></div><div><p>一年前同季有收入的合格客户，本季收入约为当时的九倍。按季度收入同比比较，排除 Pro、Max、Ultra 固定价个人订阅。这个口径尚不能分辨编程和非编程分别贡献多少。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li><div><h3>开放式工程任务成功率</h3><strong>约 90%</strong><small>2026 年 9 月 · 公司内部评测</small></div><div><p>公司在缺少明确规格、需工程师判断的内部任务上，九个月提升约 50 个百分点。后续看固定任务集上的独立复测，再看同样改善能否在非编程客户处重复。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li><div><h3>算力及基础设施费用</h3><strong>98.63 亿美元</strong><small>2026 Q3 · 收入占比 58.2%</small></div><div><p>Q2 为 55.58 亿美元，占收入 48.1%。这项费用合计训练、推理等支出，费用率上升约 10.1 个百分点。下一季看临时高价算力和长期容量交付情况。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li><div><h3>同类任务的客户成本</h3><strong>约下降 40%</strong><small>Opus 5.5 相对 Opus 5 · 公司测算</small></div><div><p>公司将下降归因于定价与效率共同变化。若首次成功率改善，同样工作也可能需要更少 token。这个数字衡量客户支出，公司实际节省多少另待披露。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li><div><h3>经调整经营利润率</h3><strong>14.53%</strong><small>2026 Q3</small></div><div><p>Q2 为 19.34%。Q3 GAAP 经营亏损 5.67 亿美元。两种口径一起观察，避免漏掉非现金费用与股权稀释。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li><div><h3>公司取得的发行毛款</h3><strong>约 1,176 亿美元</strong><small>2026-11-20 · 交割</small></div><div><p>公司公开发行部分约 916 亿美元，另有 260 亿美元同步私募，均为扣费前金额。跟踪这笔资金能覆盖多少未来算力付款。</p><a class="evidence" href="https://www.anthropic.com/news/ipo-close" target="_blank" rel="noopener noreferrer">Anthropic · IPO 交割公告 ↗</a></div></li></ul></section><section id="stock-anthropic-updates"><h2>每日消息</h2><ol class="stock-events"><li><time datetime="2026-12-01">2026-12-01</time><div><h3>AWS 披露 Claude 已运行在逾 100 万颗 Trainium2 上</h3><p>AWS 在发布面向推理的新芯片时披露了既有部署规模。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　已有大规模替代硬件路径。判断利润率能否改善，要等同类工作负载的单位成本或公司财报体现。</p><a class="evidence" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener noreferrer">AWS · Trainium 公告 ↗</a></div></li><li><time datetime="2026-11-20">2026-11-20</time><div><h3>IPO 与同步私募完成交割</h3><p>公司以每股 83 美元完成公开发行，七家产业伙伴以同价认购 Class N 股。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　算力扩张获得资金缓冲。接下来要看融资带来的容量、收入和现金回报能否抵消稀释。</p><a class="evidence" href="https://www.anthropic.com/news/ipo-close" target="_blank" rel="noopener noreferrer">Anthropic · IPO 交割公告 ↗</a></div></li><li><time datetime="2026-10-28">2026-10-28</time><div><h3>科研扩展项目提供非编程场景的观察样本</h3><p>Anthropic 公布 20 家参与方，并为研究者提供免费使用额度。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　从机构预算、续约与实际付费分辨试用和商业采用。</p><a class="evidence" href="https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions" target="_blank" rel="noopener noreferrer">Anthropic · AI for Science 项目 ↗</a></div></li></ol></section></div>
+    <section class="stock-section" id="stock-anthropic-economics"><h2>算力回报</h2><ul class="stock-observations"><li>
+    <h3>每百万 token 的贡献利润</h3><p>用同一模型、相同输入输出比例下的实收收入，减去服务这些 token 的直接推理成本。订阅收入应按实际用量分摊，并考虑批处理、缓存、折扣和重试。</p>
+    <p class="stock-watch"><b>验证点</b> 目前可查 API 标价；逐模型实收均价和服务成本缺少配套披露。</p><div class="stock-sources"><a class="evidence" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude · API 价目与缓存计费 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li>
+    <h3>每瓦能做多少有价值的工作</h3><p>固定模型质量和延迟，测成功任务数 ÷ 机房用电量（次/kWh）。再乘每项成功任务的贡献利润，得到美元/kWh。每瓦吞吐量用 token/s/W 表示，机房功耗要含冷却。</p>
+    <p class="stock-watch"><b>验证点</b> 同一任务同时记输入、输出与重试。芯片标称功率、签约 GW 和云厂商性能宣传均不足以算出 Anthropic 的实际每度电回报。</p><div class="stock-sources"><a class="evidence" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener noreferrer">AWS · Trainium 公告 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li>
+    <h3>训练投资何时回本</h3><p>逐代累计推理贡献利润，首次覆盖可归属训练及研发投入时达到盈亏平衡。生命周期 ROI 可按（累计贡献利润 − 可归属训练投入）÷ 可归属训练投入估算。</p>
+    <p class="stock-watch"><b>验证点</b> 待核对单代训练支出、上线到迁移的时间、老模型留存及跨代共用成本。当前公开数据不足以给出可信的百分比。</p><div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li></ul></section><section class="stock-section" id="stock-anthropic-rivals"><h2>竞争格局</h2><p class="stock-section-intro">四家的优势落在不同环节。当前我更看好 Claude 把工程团队的高频使用转成企业预算。若办公代理成为下一个大市场，Google 的办公席位与 OpenAI 的通用入口就更值得重估。Grok 的机会在实时信息密集的任务。谁能赢下一份续约，要看相同质量和延迟下的总账单、实际成功率，以及客户换模型有多难。</p><ul class="stock-observations"><li>
+    <h3>Anthropic · 从开发工具切入</h3><p>Claude Code 是获得高强度使用的入口，Claude 又可通过多家云厂商触达企业。</p>
+    <p class="stock-watch"><b>验证点</b> 能否从工程团队扩到其他付费部门，并在云渠道费用后保留利润。</p><div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li>
+    <h3>Google · 从已有办公席位切入</h3><p>Gemini 可以直接进入 Gmail、Docs 等既有工作流程；Google 同时拥有云与 TPU。</p>
+    <p class="stock-watch"><b>验证点</b> 当 AI 随办公产品提供时，客户是否仍愿为独立 Claude 产品再付一份钱。</p><div class="stock-sources"><a class="evidence" href="https://workspace.google.com/solutions/ai/" target="_blank" rel="noopener noreferrer">Google · Workspace 中的 Gemini ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">SEC · 最终招股书 ↗</a></div></li><li>
+    <h3>OpenAI · 从通用助手切入</h3><p>ChatGPT 的个人入口与企业产品相通。OpenAI 的企业使用研究披露了可重复工作流的使用增长。</p>
+    <p class="stock-watch"><b>验证点</b> 比较双方在同一企业流程的付费留存、每项成功任务成本和分发渠道。厂商自报用量的分母可能不同。</p><div class="stock-sources"><a class="evidence" href="https://openai.com/index/the-state-of-enterprise-ai-2025-report/" target="_blank" rel="noopener noreferrer">OpenAI · 企业 AI 使用研究 ↗</a></div></li><li>
+    <h3>xAI / Grok · 从实时信息切入</h3><p>Grok 可用 X 搜索获取实时讨论，也可通过 API 向开发者提供服务。</p>
+    <p class="stock-watch"><b>验证点</b> 实时信息优势能否转成研究、客服等企业任务的长期订单，再观察竞争是否压低行业售价。</p><div class="stock-sources"><a class="evidence" href="https://docs.grok.com/developers/models" target="_blank" rel="noopener noreferrer">xAI / Grok · 模型、工具与价格 ↗</a></div></li></ul></section>
+  </article><article id="stock-spacex" class="view stock-page" data-parent="stocks">
+    <a class="breadcrumb" href="#stocks">← 个股跟踪</a><nav class="stock-switch" aria-label="切换公司"><a href="#stock-anthropic">Anthropic</a><a href="#stock-spacex" aria-current="page">SpaceX</a><a href="#stock-crwv">CoreWeave</a></nav>
+    <div class="stock-heading"><div><h1>SpaceX</h1><p>Nasdaq · SPCX · 卫星通信、航天与算力</p></div><small>资料核对至 2026-12-02</small></div>
+    <nav class="stock-contents" aria-label="本页目录"><a href="#stock-spacex-thesis">投资逻辑</a><a href="#stock-spacex-signals">叙事与市场情绪</a><a href="#stock-spacex-metrics">重点指标</a><a href="#stock-spacex-updates">每日消息</a></nav>
+    <section class="stock-thesis" id="stock-spacex-thesis"><div class="stock-byline"><h2>投资逻辑</h2><small>作者当前判断 · 2026-12-02</small></div>
+    <h3>SpaceX 能否更快、更便宜地交付大型 AI 集群，并把机房转成持续收款的资产？</h3><p>当前最看重地面 AI 数据中心的大规模扩张。需求强只是起点。要让股东从扩张中获益，SpaceX 必须用有优势的成本建成机房，找到愿意长期付费的客户，再让融资、设备交付和收款的时间对得上。</p>
+
+    <ul class="stock-observations stock-pillars"><li>
+    <h3>建设成本究竟低多少</h3><p>成本远低于同行，是投资判断中最需要验证的假设。马斯克公开强调资本效率，已披露资料仍缺少同口径的项目决算。</p>
+    <p class="stock-watch"><b>验证点</b> 比较同地区、同代 GPU、同等级供电和冷却的已交付项目。分别算仅机房和含设备的每 MW 投资，同时记录租赁负债。</p><div class="stock-sources"><a class="evidence" href="https://stockanalysis.com/stocks/spcx/transcripts/723936-q3-2026/" target="_blank" rel="noopener noreferrer">SpaceX · Q3 电话会发言记录 ↗</a> <a class="evidence" href="https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf" target="_blank" rel="noopener noreferrer">SpaceX · Q3 业绩公告 ↗</a></div></li><li>
+    <h3>强需求能否带来更多独立客户</h3><p>行业嘉宾对算力供需的观察，与 Google、Anthropic 签下的协议互相印证。公开可辨认的大客户集中在少数几家。集团内部 Grok、Cursor 用量与外部租赁的收入质量不同。</p>
+    <p class="stock-watch"><b>验证点</b> 看第三个具名大客户、老客户续约、实际计费和最低采购约束。若增量一直靠同一买方，还要评估买方的自建与多云选择。</p><div class="stock-sources"><a class="evidence" href="https://sv101.fireside.fm/274" target="_blank" rel="noopener noreferrer">硅谷101 · 数据中心与算力信用市场 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026041150/spacexagreementfwp.htm" target="_blank" rel="noopener noreferrer">SpaceX · SEC 披露的 Google 协议 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">Anthropic · SEC 招股书中的容量协议 ↗</a></div></li><li>
+    <h3>融资条款给股东留下多少回报</h3><p>GPU 设备租赁已能调动大额资金。若起租早于客户验收，或承诺租期长于客户锁定期，剩余风险可能由 SpaceX 承担。</p>
+    <p class="stock-watch"><b>验证点</b> 按季对照集团现金、经营现金流、客户预付、设备租赁与新增债股融资。记录谁担保、何时付款、能否追索和潜在稀释。</p><div class="stock-sources"><a class="evidence" href="https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671" target="_blank" rel="noopener noreferrer">Apollo · GPU 融资定价公告 ↗</a> <a class="evidence" href="https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf" target="_blank" rel="noopener noreferrer">SpaceX · Q3 业绩公告 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">Anthropic · SEC 招股书中的容量协议 ↗</a></div></li><li>
+    <h3>建设速度能否穿过最后一公里</h3><p>马斯克在 Q3 电话会判断 2027 年可新增 10 GW 算力。检验它要逐站看到许可、实际接电、设备入场、整群联调和客户验收。</p>
+    <p class="stock-watch"><b>验证点</b> 按季度记录新增铭牌 MW 与已验收、已计费 MW。用目标日期对照实际进度，将供电、许可和客户侧验证造成的延期分别记录。</p><div class="stock-sources"><a class="evidence" href="https://stockanalysis.com/stocks/spcx/transcripts/723936-q3-2026/" target="_blank" rel="noopener noreferrer">SpaceX · Q3 电话会发言记录 ↗</a> <a class="evidence" href="https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf" target="_blank" rel="noopener noreferrer">SpaceX · Q3 业绩公告 ↗</a> <a class="evidence" href="https://www.cochise.az.gov/1014/Data-Centers" target="_blank" rel="noopener noreferrer">Cochise 县 · SU26-22 项目与听证 ↗</a></div></li></ul>
+    <div class="stock-checks"><div><h4>什么会削弱判断</h4><p>若同口径项目看不到成本优势，大客户缩量或行使解约权，或机房延期而租金照付，规模越大，现金流缺口可能越大。</p></div><div><h4>下一步验证</h4><p>先跟 12 月 9 日亚利桑那州 Cochise 县许可听证，再看 Anthropic 对 12 月容量交付的确认，以及融资租赁何时起租。</p></div></div>
+    <details class="stock-revisions"><summary>查看逻辑修订记录</summary><p><time>2026-12-02</time>　本版将地面 AI 数据中心列为首要驱动。上版以 Starlink 订阅与 AI 业务共同覆盖资本开支为主线。</p></details></section>
+    <section class="stock-section" id="stock-spacex-signals"><h2>叙事与市场情绪</h2><ul class="stock-observations"><li><div class="stock-dateline"><time datetime="2026-12-01">2026-12-01</time> · 政治与许可</div>
+    <h3>马斯克与民主党人士的分歧，已出现可追踪的许可节点</h3><p>民主党籍州总检察长 Kris Mayes 因用水、电网等问题要求推迟投票。县监事会 12 月 1 日批准回函，现场对该行动有支持和反对发言。项目仍待审。</p>
+    <p class="stock-watch"><b>验证点</b> 跟 12 月 9 日当地听证的表决、附加条件和项目排期。个别官员的行动与民主党全国立场分开记录。</p><div class="stock-sources"><a class="evidence" href="https://www.azag.gov/press-release/attorney-general-mayes-urges-cochise-county-delay-vote-proposed-spacex-data-center" target="_blank" rel="noopener noreferrer">亚利桑那州总检察长 · 延期请求 ↗</a> <a class="evidence" href="https://www.cochise.az.gov/m/newsflash/Home/Detail/461" target="_blank" rel="noopener noreferrer">Cochise 县 · 12 月 1 日表决结果 ↗</a> <a class="evidence" href="https://www.cochise.az.gov/1014/Data-Centers" target="_blank" rel="noopener noreferrer">Cochise 县 · SU26-22 项目与听证 ↗</a></div></li><li><div class="stock-dateline"><time datetime="2026-12-01">2026-12-01</time> · 交易情绪</div>
+    <h3>SPCX −0.30%，相对 QQQ −2.11 个百分点</h3><p>12 月 1 日美股常规时段收盘较前收盘，QQQ 同期 +1.80%。当天相对走势偏弱。仅凭价格不足以判断投资者是在交易政治消息、融资还是其他因素。</p>
+    <p class="stock-watch"><b>验证点</b> 再看下一次同行公告或公司披露后，相对表现是否延续。</p><div class="stock-sources"><a class="evidence" href="https://finance.yahoo.com/quote/SPCX/history/" target="_blank" rel="noopener noreferrer">SPCX · 历史收盘 ↗</a> <a class="evidence" href="https://finance.yahoo.com/quote/QQQ/history/" target="_blank" rel="noopener noreferrer">QQQ · 历史收盘 ↗</a></div></li><li><div class="stock-dateline"><time datetime="2026-11-28">2026-11-28</time> · X 讨论</div>
+    <h3>Google 可能追加租用，距离新增订单还有一步</h3><p>@XFreeze 推测 Google 最终租用量可能超过 Anthropic。马斯克回复称 Google 表达过增租兴趣，谁会买得更多仍不确定。</p>
+    <p class="stock-watch"><b>验证点</b> 看 Google 或 SpaceX 是否披露增量 GPU、期限及起租日。目前能核对的是原合同和当事人的公开回复。</p><div class="stock-sources"><a class="evidence" href="https://x.com/XFreeze/status/2126568578468241714" target="_blank" rel="noopener noreferrer">X · @XFreeze 原帖 ↗</a> <a class="evidence" href="https://x.com/elonmusk/status/2126569877221621795" target="_blank" rel="noopener noreferrer">X · @elonmusk 回应 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026041150/spacexagreementfwp.htm" target="_blank" rel="noopener noreferrer">SpaceX · SEC 披露的 Google 协议 ↗</a></div></li><li><div class="stock-dateline"><time datetime="2026-11-28">2026-11-28</time> · 行业叙事</div>
+    <h3>大训练集群与零散 GPU 的租价可能分化</h3><p>马斯克称，大规模高带宽集群租价上涨，约 5,000 张 GPU 以下的小集群租价下跌，SpaceX 平均租价上升。这是管理层所见。</p>
+    <p class="stock-watch"><b>验证点</b> 找同代 GPU、同地理区域、整群规模和相近租期的已成交合同或客户交叉披露。</p><div class="stock-sources"><a class="evidence" href="https://x.com/elonmusk/status/2126572259896623544" target="_blank" rel="noopener noreferrer">X · @elonmusk 谈整块集群租价 ↗</a> <a class="evidence" href="https://sv101.fireside.fm/274" target="_blank" rel="noopener noreferrer">硅谷101 · 数据中心与算力信用市场 ↗</a></div></li></ul></section>
+    <div class="stock-columns"><section id="stock-spacex-metrics"><h2>重点指标</h2><ul class="stock-metrics"><li><div><h3>已安装的铭牌算力容量</h3><strong>1.7 GW</strong><small>2026 Q3 末 · Q2 为 1.4 GW</small></div><div><p>单季增加 0.3 GW。下一道关口是能稳定运行的容量，再到客户验收与计费。公司该项披露没有列出实际计费 GW。</p><a class="evidence" href="https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf" target="_blank" rel="noopener noreferrer">SpaceX · Q3 业绩公告 ↗</a></div></li><li><div><h3>下一年度新增算力目标</h3><strong>10 GW</strong><small>2027 年 · CEO 在 Q3 电话会的判断</small></div><div><p>规模指年内新增量。跟踪项目实际通电、机房可用和合同验收，尤其注意管理层对 online 的口径。</p><a class="evidence" href="https://stockanalysis.com/stocks/spcx/transcripts/723936-q3-2026/" target="_blank" rel="noopener noreferrer">SpaceX · Q3 电话会发言记录 ↗</a></div></li><li><div><h3>AI 分部资本开支</h3><strong>164.44 亿美元</strong><small>2026 Q3 · SI Capex</small></div><div><p>上季为 158.28 亿美元。分部包含多种业务，跨季付款和 GPU 采购也影响数值，无法据此反推单个机房每 MW 的造价。</p><a class="evidence" href="https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf" target="_blank" rel="noopener noreferrer">SpaceX · Q3 业绩公告 ↗</a></div></li><li><div><h3>AI 解决方案及基础设施收入</h3><strong>70.22 亿美元</strong><small>2026 Q3 · 上季 21.94 亿</small></div><div><p>包括云服务以及软件等，分部同期并入 Cursor。这条数字用来跟踪商业化方向，独立数据中心的收入与利润仍需等拆分。</p><a class="evidence" href="https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf" target="_blank" rel="noopener noreferrer">SpaceX · Q3 业绩公告 ↗</a></div></li><li><div><h3>Anthropic 满额交付月费</h3><strong>约 31 亿美元</strong><small>客户招股书 · 预计 2026 年 12 月交齐</small></div><div><p>爬坡期另计，全部交付后才适用该月费。两份协议的初始不可撤销期分别到 2027 年 1 月和 3 月，此后可提前 90 天通知终止。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">Anthropic · SEC 招股书中的容量协议 ↗</a></div></li><li><div><h3>Google 合同月费</h3><strong>9.2 亿美元</strong><small>SEC 合同 · 足额交付条件</small></div><div><p>对应约 11 万张 NVIDIA GPU 等资源。交付不足可能按比例降费或终止。2026 年底后双方均可提前 90 天通知解约。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026041150/spacexagreementfwp.htm" target="_blank" rel="noopener noreferrer">SpaceX · SEC 披露的 Google 协议 ↗</a></div></li><li><div><h3>GPU 设备融资定价</h3><strong>约 440 亿美元</strong><small>2026-11-20 · Apollo 与高盛</small></div><div><p>优先及次级票据支持设备租赁。票据定价、承租设备交付和公司现金到账属于不同事项。跟踪交付与起租节奏。</p><a class="evidence" href="https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671" target="_blank" rel="noopener noreferrer">Apollo · GPU 融资定价公告 ↗</a></div></li><li><div><h3>经营现金流减资本开支</h3><strong>−349.72 亿美元</strong><small>2026 年前九个月 · 简算</small></div><div><p>经营现金流 130.97 亿减资本开支 480.69 亿。该缺口需要现金储备或融资覆盖，融资安排与投资收益要分开看。</p><a class="evidence" href="https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf" target="_blank" rel="noopener noreferrer">SpaceX · Q3 业绩公告 ↗</a></div></li></ul></section><section id="stock-spacex-updates"><h2>每日消息</h2><ol class="stock-events"><li><time datetime="2026-12-01">2026-12-01</time><div><h3>Cochise 县通过对州总检察长的回函，许可仍待听证</h3><p>县监事会通过回函，规划与分区委员会将审理 SU26-22 特别使用许可。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　地方争议已有可核对的程序节点，许可证结果和建设排期仍待公布。</p><a class="evidence" href="https://www.cochise.az.gov/m/newsflash/Home/Detail/461" target="_blank" rel="noopener noreferrer">Cochise 县 · 12 月 1 日表决结果 ↗</a></div></li><li><time datetime="2026-12-01">2026-12-01</time><div><h3>NVIDIA 与 SpaceX 公布轨道计算平台</h3><p>两家公司联合设计 Kyber Galaxy。每套连接 72 颗 Rubin GPU 和 36 颗 Vera CPU。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　硬件方案更具体了。商业化判断还需要发射、在轨可靠性、付费客户与单位成本数据。</p><a class="evidence" href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex" target="_blank" rel="noopener noreferrer">NVIDIA · 与 SpaceX 联合开发平台 ↗</a></div></li><li><time datetime="2026-11-28">2026-11-28</time><div><h3>马斯克回应 Google 增租意向</h3><p>马斯克在 X 回应用户，称 Google 表达过兴趣。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　已签合同与意向分别记录。出现客户侧确认或新协议后再调整收入预期。</p><a class="evidence" href="https://x.com/elonmusk/status/2126569877221621795" target="_blank" rel="noopener noreferrer">X · @elonmusk 回应 ↗</a></div></li><li><time datetime="2026-11-20">2026-11-20</time><div><h3>约 440 亿美元 GPU 设备融资完成定价</h3><p>Apollo 与高盛公布优先及次级票据定价，资金用途包括为 SpaceX 购置地面算力设备。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　设备有了更明确的融资路径。观察设备交付、起租与客户计费是否同步，定价金额应与到账资金分开记。</p><a class="evidence" href="https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671" target="_blank" rel="noopener noreferrer">Apollo · GPU 融资定价公告 ↗</a></div></li></ol></section></div>
+
+  </article><article id="stock-crwv" class="view stock-page" data-parent="stocks">
+    <a class="breadcrumb" href="#stocks">← 个股跟踪</a><nav class="stock-switch" aria-label="切换公司"><a href="#stock-anthropic">Anthropic</a><a href="#stock-spacex">SpaceX</a><a href="#stock-crwv" aria-current="page">CoreWeave</a></nav>
+    <div class="stock-heading"><div><h1>CoreWeave</h1><p>Nasdaq · CRWV · GPU 云与数据中心</p></div><small>资料核对至 2026-12-02</small></div>
+    <nav class="stock-contents" aria-label="本页目录"><a href="#stock-crwv-thesis">投资逻辑</a><a href="#stock-crwv-signals">叙事与市场情绪</a><a href="#stock-crwv-metrics">重点指标</a><a href="#stock-crwv-updates">每日消息</a></nav>
+    <section class="stock-thesis" id="stock-crwv-thesis"><div class="stock-byline"><h2>投资逻辑</h2></div>
+    <h3>2027 年建设高峰里，长期订单能否支撑项目融资，并留下股东现金回报？</h3><p>客户签长约后，预付款与项目贷款可以先覆盖部分设备和建设资金。机房按时通电、客户验收并开始付费，合同才逐步变成偿债现金。首份合同结束后，旧 GPU 若能迅速续租，设备便有机会在同一笔前期投入上再赚一轮。</p>
+
+
+    <div class="stock-checks"><div><h4>什么会削弱判断</h4><p>如果交付或预付款推迟，利息和设备款仍会到期。即使订单增长，更低的项目贷款覆盖率、更高的利差或旧卡空置都可能迫使母公司增发，摊薄每股回报。</p></div><div><h4>下一步验证</h4><p>优先看下一笔 DDTL 的最终金额、贷款覆盖率、提款条件和首笔提款，再核对客户预付款到账及下季投运容量。旧 GPU 的重签价格、租期和空置天数决定第二份合同的价值。</p></div></div>
+    </section>
+    <section class="stock-section" id="stock-crwv-signals"><h2>叙事与市场情绪</h2><ul class="stock-observations"><li><div class="stock-dateline"><time datetime="2026-12-01">2026-12-01</time> · 交易情绪</div>
+    <h3>CRWV +6.40%，相对 QQQ +4.60 个百分点</h3><p>12 月 1 日美股常规时段收盘较前收盘，QQQ 同期 +1.80%。同日 CFO 在 UBS 会议介绍了贷款推介进度。价格和事件发生在同一天，尚不能据此锁定上涨原因。</p>
+    <p class="stock-watch"><b>验证点</b> 再看下一次同行公告或公司披露后，相对表现是否延续。</p><div class="stock-sources"><a class="evidence" href="https://finance.yahoo.com/quote/CRWV/history/" target="_blank" rel="noopener noreferrer">CRWV · 历史收盘 ↗</a> <a class="evidence" href="https://finance.yahoo.com/quote/QQQ/history/" target="_blank" rel="noopener noreferrer">QQQ · 历史收盘 ↗</a></div></li><li><div class="stock-dateline"><time datetime="2026-12-01">2026-12-01</time> · 同行与客户</div>
+    <h3>云厂商自研芯片既争夺推理负载，也可能释放 GPU</h3><p>AWS 披露 Anthropic 已使用逾百万颗 Trainium2，OpenAI 对 Trainium 也有未来容量承诺。</p>
+    <p class="stock-watch"><b>验证点</b> 看 CRWV 客户是否改变 NVIDIA 集群的签约量、续租价格或预付节奏。仅凭替代芯片的部署数量，无法推断 CoreWeave 已流失订单。</p><div class="stock-sources"><a class="evidence" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener noreferrer">AWS · Trainium 与模型厂商部署 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">SEC · 三季度 10-Q ↗</a></div></li><li><div class="stock-dateline"><time datetime="2026-11-20">2026-11-20</time> · 融资叙事</div>
+    <h3>同行拿到设备租赁资金，CRWV 的项目贷款还要逐单看</h3><p>Apollo 和高盛为 SpaceX 的 GPU 设备租赁安排票据定价，说明大型算力资产有外部融资渠道。两家公司的担保、租期与融资结构不同。</p>
+    <p class="stock-watch"><b>验证点</b> 等 CRWV 本次 DDTL 签约，对照覆盖率、最终利差、提款条件和母公司追索条款。</p><div class="stock-sources"><a class="evidence" href="https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671" target="_blank" rel="noopener noreferrer">Apollo · SpaceX 同业融资 ↗</a> <a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CFO 发言记录 ↗</a></div></li></ul></section>
+    <div class="stock-columns"><section id="stock-crwv-metrics"><h2>重点指标</h2><ul class="stock-metrics"><li><div><h3>已投运容量</h3><strong>超过 1.7 GW</strong><small>2026 Q3 末</small></div><div><p>公司在三季度电话会另报已签约电力 4.6 GW。已投运容量反映交付进度；实际计费规模还取决于客户验收和合同起算日。</p><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/730325-q3-2026/" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 电话会文字记录 ↗</a></div></li><li><div><h3>在手收入合同</h3><strong>约 1,330 亿美元</strong><small>2026 Q3 末</small></div><div><p>Revenue backlog 是跨期合同指标。按季与确认收入、应收款和经营现金流对照，识别交付或回款延迟。</p><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/730325-q3-2026/" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 电话会文字记录 ↗</a></div></li><li><div><h3>季度资本开支</h3><strong>145 亿美元</strong><small>2026 Q3</small></div><div><p>按公司电话会 CapEx 口径。设备融资、应付款会影响现金支付时点，估算资金缺口时需与现金流量表对账。</p><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/730325-q3-2026/" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 电话会文字记录 ↗</a></div></li><li><div><h3>已融资可提款项目额度</h3><strong>约 50 亿美元</strong><small>2026-12-01 · 管理层口径</small></div><div><p>已安排的延迟提款贷款（DDTL）仍须满足提款条件。新一笔贷款另在推介，应在签约后单独计入。</p><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CFO 发言记录 ↗</a></div></li><li><div><h3>预期客户预付款及押金</h3><strong>约 90 亿美元</strong><small>2026-12-01 · 管理层预期</small></div><div><p>管理层预计未来数周收取。跟踪到账日期、合同负债和配套设备支出，避免把这笔钱既当融资又当新增营业收入。</p><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CFO 发言记录 ↗</a></div></li><li><div><h3>2027 年可重签 GPU</h3><strong>约 13 万张</strong><small>2026-12-01 · 管理层估算</small></div><div><p>观察到期设备有多少签下第二份合同、空档多长、实际租金多少。将重签收入与到期合同退出的收入一起算。</p><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CFO 发言记录 ↗</a></div></li></ul></section><section id="stock-crwv-updates"><h2>每日消息</h2><ol class="stock-events"><li><time datetime="2026-12-01">2026-12-01</time><div><h3>新一笔项目贷款开始推介，指示利差为 SOFR 加 325 个基点</h3><p>CFO 在 UBS 会议上说贷款于前一日开始推介，并估计仅履行既有订单时，2027 年母公司额外所需资本少于 50 亿美元。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　融资价格首次有了参照。少于 50 亿美元是基于预付款、项目融资和运营兑现的条件估算；最终贷款覆盖率比单看利差更能说明股东还要出多少钱。</p><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CFO 发言记录 ↗</a></div></li><li><time datetime="2026-11-12">2026-11-12</time><div><h3>提交第三季度 10-Q，可核对扩建期的现金流与债务</h3><p>公司提交截至 9 月 30 日的季度报告，列示现金流、融资义务和客户集中度。</p><p class="stock-impact"><b>对投资逻辑的影响</b>　用本期作基线，下一季对照建设支出、预付款、借款和现金余额的变化，观察订单转成现金的速度。</p><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">SEC · 三季度 10-Q ↗</a></div></li></ol></section></div>
+
+  </article><article id="stock-anthropic-essay" class="view content-page thesis-reader" data-parent="stocks">
+<a class="breadcrumb" href="#stock-anthropic">← Anthropic 个股跟踪</a>
+<div class="essay-meta">Anthropic · 投资逻辑　<time datetime="2026-12-02">2026 年 12 月 2 日</time></div>
+<h1>Claude 赚到的下一美元，从哪里来？</h1>
+<p>设想一位工程师让 Claude 写完原本需要半天的代码，团队觉得值，于是多买用量。隔壁的财务部也买了 Claude，却要花两个小时复核它处理的报表。这两笔采购在 Anthropic 当季都形成收入，到续约时，命运可能完全不同。看好 Anthropic，我押的是第一种结果会在越来越多的职业里重演；我最担心的是，高昂的估值已经预支了第二种结果也会成功。</p>
+<p>Ace 在 11 月 2 日的视频里从一美元芯片成本一路算到模型公司的收入。到第 43 分钟，他把问题留给了付账的人：客户花一美元买 token，自己究竟赚回多少？这是我认为整期最值得保留的追问。招股书已经能回答 Anthropic 怎样把用量变成收入，也提供了估算推理经济性的财务附注。至于终端回报和每代模型的回本速度，还得把财报、客户行为与独立研究拼在一起看。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=DNelcn0M6y8&amp;t=2588s">视频 43:08 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<h2>编程已经卖出了预算，下一步是卖给谁</h2>
+<p>2026 年前三个季度，Anthropic 确认收入依次为 47.31 亿、115.55 亿和 169.56 亿美元。三季度环比增长 46.7%，显著慢于二季度的 144.2%。即便排除基数的直观影响，两个季度新增收入也从 68.24 亿降到了 54.01 亿美元。另一面是 10 月 31 日的年化收入运行率已达 810 亿美元，较 9 月底增加 100 亿美元。两条曲线可以同时成立：季度收入加速与否要等整季结果，运行率只把近 28 天的消耗收入乘 13，再加月订阅费乘 12。把 810 亿记作今年收入，会高估已经实现的生意。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=DNelcn0M6y8&amp;t=1128s">视频 18:48 ↗</a></p>
+<p>我更看重增长的构成。去年 9 月，过去十二个月贡献至少 10 万美元收入的客户超过 950 家，今年同期已超过 11,900 家。贡献至少 100 万美元的超过 1,900 家，至少 1,000 万美元的约 250 家。三季度约 79% 的收入来自前五大客户之外，一季度这个比例约 64%，与此同时五个最大客户各自的季度收入都创新高。需求在拓宽，头部客户也在扩张。招股书所说的约 900% 净收入留存，是一年前同季有收入的合格客户如今贡献约九倍收入，剔除了三个固定价个人订阅档。它记录了这一批客户的极早期扩张，直接拿九倍往后复利会把预测做得失真。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<p>客户为什么能多花这么多钱？招股书给了一个少见的对照。三季度，不使用 Claude Code 的企业版用户平均月支出低于 75 美元，而使用 Claude Code 的企业版用户中，支出最高的 5% 平均约为前者的 20 倍。这个对照说明，一席软件能变成一个高频消耗的生产工具。样本一边是平均用户，另一边是重度用户，所以不能据此推算给任一员工装上 Claude Code 就能产生二十倍收入。更有说服力的是产品组合：年收入贡献达 10 万美元门槛的客户中，同时使用 Claude 平台和至少一种自家应用的比例，从 2025 年四季度约 30% 升到 2026 年三季度超过 50%。Anthropic 已经有机会既做企业的模型供应商，又直接知道员工拿模型做什么。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<h2>我更看好有复核标准的知识工作</h2>
+<p>编程有一个其他工作不一定有的优点：程序可以运行，测试可以重跑，失败之后能再试。我的第二增长曲线候选，是财务、法务和运营中同样能验收的重复工作。以财务对账为例，财务部门可以同时核对差异检出率、人工复核时长和月结耗时。有了这三个量，采购方才能判断明年该给它多少预算。Anthropic 已披露 Claude Cowork 可处理文件和跨应用任务，面向金融的产品可以接入数据源并进入 Excel 等既有工具。现在仍缺少按场景拆分的非编程收入、续约率和部门扩张数据。我把这些产品放进观察范围，尚未把它们按第二个 Claude Code 计入估值。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<p>独立证据给这份乐观加了一条约束。METR 在 2025 年让 16 位熟悉自己开源项目的开发者完成 246 项真实任务，随机决定哪些任务可以用当时的 AI 工具。在这个样本里，使用 AI 平均慢了 19%。2026 年 METR 又解释，新一轮受试者和任务出现选择偏差，很多开发者不愿在擅长使用 AI 的任务上禁用工具，使新数据难以估计当下的整体提速。两次研究合在一起，比一个平均提速百分比更有投资价值：检验新场景时，得保留那些最后没省时间的任务，还要把复核和返工一并计价。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR · 开发者随机实验 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://metr.org/blog/2026-02-24-uplift-update/">METR · 2026 年研究更新 ↗</a></p>
+<p>科研同样值得跟，但商业证据更早。Anthropic 在 10 月列出 20 家 AI for Science 合作基金会、机构及研究团体，并说明计划提供免费 Claude 额度。这证明产品进了真实工作流程。等到某个机构用完补贴，仍拿自己的预算采购，随后增加使用部门，我们才有证据判断谁是真正买方。我会优先追这样的采购与续约，即使它远没有发布会吸引眼球。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions">Anthropic · AI for Science 项目 ↗</a></p>
+<h2>视频里的 6.84 倍和 20.55 倍，分别赚到了什么？</h2>
+<p>视频在约 15 至 18 分钟提出，2026 年上半年每花一美元推理算力可产生约 6.8 美元收入。这笔账可以复算。Anthropic 把经营费用按性质列报，同时在财务附注按功能补列营业成本。公司原文是 “Substantially all of cost of revenue consists of compute and infrastructure costs associated with customer-serving workloads.” 这项成本绝大部分用于服务客户，也含少量人员和分摊费用。它是公开资料里接近推理成本的代理指标，分母仍有明确边界。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=DNelcn0M6y8&amp;t=940s">视频 15:40 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">SEC · 初版 S-1 半年财务附注 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_331">SEC · 按功能列报的费用附注 ↗</a></p>
+<figure class="essay-table"><table><caption>每 1 美元营业成本对应多少收入</caption><thead><tr><th scope="col">期间</th><th scope="col">收入<br>亿美元</th><th scope="col">营业成本<br>亿美元</th><th scope="col">收入 ÷ 成本<br>倍</th></tr></thead><tbody><tr><th scope="row">2025 上半年</th><td>11.63</td><td>10.19</td><td>1.14</td></tr><tr><th scope="row">2025 下半年</th><td>34.22</td><td>17.54</td><td>1.95</td></tr><tr><th scope="row">2026 上半年</th><td>162.86</td><td>23.80</td><td>6.84</td></tr><tr><th scope="row">2026 第三季度</th><td>169.56</td><td>24.32</td><td>6.97</td></tr></tbody></table><figcaption>收入与成本取自初版及最终招股书。2025 下半年用全年减上半年，2026 第三季度用前九个月减上半年。季度与半年各自按同期间收入和成本配对。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">SEC · 初版 S-1 半年财务附注 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_331">SEC · 按功能列报的费用附注 ↗</a></figcaption></figure>
+<p>2025 年下半年的收入和营业成本分别为 34.22 亿和 17.54 亿美元。到 2026 年上半年，分别增加 128.64 亿和 6.26 亿美元，增量相除恰好约为 20.55。已有设备利用率提高、原有客户扩大用量、模型组合与定价变化，都能抬高这个比值。Ace 在原片中也指出新增收入有一部分来自既有算力。如果把 20.55 当作下一批 GPU 的预期收益率，就等于假设过去所有变化都会被一张新订单复制。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=DNelcn0M6y8&amp;t=940s">视频 15:40 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">SEC · 初版 S-1 半年财务附注 ↗</a></p>
+<p>三季度新增披露让这个问题有了更好的答案。用最终招股书前九个月按功能列报的营业成本 48.12 亿美元，减去初版上半年 23.80 亿，三季度得到 24.32 亿。该季 169.56 亿收入除以 24.32 亿得到 6.97，略高于上半年的 6.84。换成覆盖训练、研究、内部用量等的全部算力及基础设施费用，二季度每美元费用带来约 2.08 美元收入，三季度降至 1.72。公司解释，当季新增算力中包含 50 亿美元短期安排，短约目前明显贵于可比长约。历史上服务客户的效率在改善，与公司为了抢容量暂时牺牲利润，确实可以发生在同一个季度。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">SEC · 初版 S-1 半年财务附注 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_331">SEC · 按功能列报的费用附注 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<p>这里也能修正视频的一个推断。上半年全部算力费用 89.45 亿，扣掉 23.80 亿营业成本，再除以 23.80 亿，大约是 2.76。这个剩余项混合了模型开发、研究、内部使用和分类差异。它无法精确回答「训练成本是推理成本的几倍」。同理，产业链里芯片公司的毛利率、数据中心某份租约的回款、模型公司的收入倍数，各有自己的期间、资产和成本口径；把三者相乘会得到一个很漂亮的数，却算不出任何一家公司的利润。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=DNelcn0M6y8&amp;t=2457s">视频 40:57 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">SEC · 初版 S-1 半年财务附注 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_331">SEC · 按功能列报的费用附注 ↗</a></p>
+<h2>模型换代比设备折旧快得多</h2>
+<p>招股书有一条比榜单名次更能刻画这门生意的数据。三季度超过 80% 的收入来自此前六个月内发布的模型版本。客户愿意迅速迁移，说明进步能够变现；同一事实也意味着，一代产品保持高收入的时间可能很短。上一代积累的数据、工具和研究成果会服务下一代，但公司没有披露逐代训练账单、收入和贡献利润，无法据此算出任一代已经回本。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<p>我会分三层核算。第一层看同一模型、相同输入输出组合下每百万 token 的实收收入，扣直接服务成本、缓存与重试影响，有多少贡献利润。第二层固定任务质量和延迟，用成功任务数除以机房耗电量，再乘每项任务贡献，得到每千瓦时创造多少美元。这里每瓦是功率概念，能与一段时间的收益对应的是千瓦时。第三层才是训练回报：累计一代模型在商业寿命内的贡献利润，覆盖可归属的训练研发投入需要几个月。Claude API 有公开标价，云厂商披露芯片部署规模，但合同折扣、真实功耗、利用率和代际成本分摊仍缺，谁给出精确 ROI，谁就需要拿出这些分母。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://platform.claude.com/docs/en/about-claude/pricing">Claude · API 价目与缓存计费 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">AWS · Trainium 公告 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_331">SEC · 按功能列报的费用附注 ↗</a></p>
+<p>Opus 5.5 是一个检验例子。公司说，它把客户做同类任务的成本相对 Opus 5 降低约 40%，来自降价和效率提升的共同作用，二者的贡献因任务而异。假如客户每项任务账单从 1 美元降到 0.60 美元，任务量至少要增长约 66.7%，公司收入才能持平。若成本降得比价格更快，贡献利润可以更早改善。下次看到模型降价，我首先想知道的是付费任务量增加了多少、账单省下的钱是否真的被拿去购买更多任务。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<h2>三家云既给 Claude 带来客户，也在分走价值</h2>
+<p>Anthropic 的优势是同时拥有前沿模型、开发者接口和用户每天打开的应用。弱点在于，进入企业的路有很大一段修在别人的地上。2025 年，通过云市场销售给客户的收入占公司收入约 47%，2026 年前九个月约 44%。按公司会计政策，云平台代收款，Anthropic 以主要责任人确认收入，再支付平台及相关费用。视频估算上半年分成约 35%，用的是合作伙伴费用增量和云渠道收入推算。不同伙伴、期间、销售方式的费用没有逐项对应，因此不能把 35% 当成每份云合同的固定费率。估算推理贡献后，再关注渠道费用，才能看到股东真正可能留下多少。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=DNelcn0M6y8&amp;t=1424s">视频 23:44 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<p>Google 能把 Gemini 放进 Gmail、Docs 等员工已在用的工具，企业再买 Claude，要看到额外效果。OpenAI 在自己的企业使用报告中披露，2025 年内 Projects、自定义 GPT 等结构化工作流使用量增长 19 倍。这是 OpenAI 客户样本，统计的是使用量，用来检验“企业工作流只有 Claude 能拿下”这个假设已经足够。Grok 的公开接口提供 X 搜索，它在实时信息密集型流程有一项具体优势。四家的竞争可以落到同一个问题：采购续约当天，同样可靠地交付一项任务，谁的总账单加上复核成本最低，谁已经成为员工默认打开的入口？我看好 Claude 在工程团队的竞争力，办公套件、通用助手和实时研究仍可能各有赢家。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://workspace.google.com/intl/en/solutions/ai/">Google · Workspace ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://openai.com/index/the-state-of-enterprise-ai-2025-report/">OpenAI · 企业 AI 使用研究 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://docs.grok.com/developers/models">xAI / Grok · 模型、工具与价格 ↗</a></p>
+<p>产业链还有个反直觉之处。AWS 在 12 月 1 日披露，Claude 已运行于逾 100 万颗 Trainium2 上，OpenAI 也承诺自 2027 年起使用 2 GW 的 Trainium 容量。前者是既有部署颗数，后者是未来容量承诺。Anthropic 能用多种芯片，有机会降低采购成本、缓解断供；当竞争对手也能买到同一代基础设施，这份优势能保留多久，就取决于软件调度、模型效率和客户关系。只追芯片数量容易把供应商的成功过早算进模型公司的利润。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">AWS · Trainium 公告 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a></p>
+<h2>现金风险来自两张到期日不同的合同</h2>
+<p>模型公司需要提前 12 至 18 个月采购大量长约算力，许多客户却能很快调整实际消耗。最终招股书把截至 9 月底及其后已签署的采购和租赁承诺合计列为约 9,009 亿美元，绝大部分与算力和基础设施相关。约 4,516 亿预计在 2030 年底前发生，约 707 亿在 2026 年 9 月末后十二个月内到期。这些是横跨多年的承诺，期限、附带条件和付款节奏各异。视频按若干具名合同金额合计约 6,370 亿，混合了上限、最低义务等口径，两种数字不能互相相加。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=DNelcn0M6y8&amp;t=2270s">视频 37:50 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_118">SEC · 流动性与合同义务 ↗</a></p>
+<p>SpaceX 的合同能把这种错位讲清楚。Anthropic 披露，相关协议延伸至 2029 年，金额合计最高 1,205 亿美元，容量全部交付后合计月费约 31 亿美元，公司当时预计在 2026 年 12 月交齐。两份协议的初始不可撤销期分别在 2027 年 1 月和 3 月结束，随后双方可提前 90 天通知终止。视频产业链演算中的 12.5 亿美元月租属于其选用的案例口径。如果要判断 Anthropic 下一季的费用，应核实哪部分容量已经验收、爬坡期费率采用多少、短期采购是否同步退出。长约上线既可能替掉昂贵短约，也可能与旧安排重叠，让同一季度暂时承担两笔费用。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=DNelcn0M6y8&amp;t=2457s">视频 40:57 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_118">SEC · 流动性与合同义务 ↗</a></p>
+<p>资金并非眼下唯一约束。公司前九个月经营现金净流入约 66 亿美元，去年同期净流出约 20 亿。11 月 IPO 交割时，公司本身公开售股取得约 916 亿美元毛款，同步私募约 260 亿美元，均为扣费前。它有能力提前锁定资源，也有能力在一个错误的需求预测上押得很大。创始人持有的 Class F 对一般股东表决事项拥有固定 50.1% 投票权，公众股东纠正过度投资的能力有限。创始人愿意牺牲短期利润追求模型进步，既解释了 Claude 今天的能力，也要求股东格外认真地看多年期承诺。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/news/ipo-close">Anthropic · IPO 交割公告 ↗</a></p>
+<h2>按今天的价格，需要相信多大的生意？</h2>
+<p>用 12 月 1 日常规时段收盘价 110.76 美元，乘以招股书列示的全额行使超额配售权后约 133.67 亿股，得到约 1.48 万亿美元的粗略股权市值。交割公告确认超额配售权已经全额行使。这是以发行时股数作的近似，尚未加上未来股权激励等稀释。相当于 10 月底 810 亿美元运行率的约 18.3 倍，分母采用短期用量年化，年末实际确认收入仍要等财报。经营表现很好与股票能获得好回报，是两个可以分开计算的问题。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/news/ipo-close">Anthropic · IPO 交割公告 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://finance.yahoo.com/quote/ANT/history/">ANT · 历史收盘 ↗</a></p>
+<p>做一笔逆推。假设五年内股份数不变、不分红，持有人要求年化 10% 的价格回报，五年后股权市值需到约 2.38 万亿美元。若届时市场给 30 倍市盈率，所需年度净利润约 795 亿美元。若净利率为 25%，对应年度收入约 3,180 亿美元；若只有 15%，则约需 5,300 亿美元。30 倍和两档利润率都是分析假设，目的在于看出哪个变量最贵：同样的模型能力和需求，只要长约负担、渠道费或降价让净利率少十个百分点，就要多做约 2,120 亿美元年收入才能支持同样的回报。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://finance.yahoo.com/quote/ANT/history/">ANT · 历史收盘 ↗</a></p>
+<p>我的判断是，Claude 已经证明前沿模型可以直接占用企业预算，也初步证明服务现有客户时能留下可观的收入与成本差额。今天的价格还需要我相信两件尚待验证的事：至少有一种编程之外的高频工作流会大规模续约；模型一代代换新、云平台持续收费之后，公司仍能把那份差额留给普通股股东。下一份财报里，我最想看到的是一次可以串起来的变化：财务或运营团队扩大付费用量，合格客户留存仍强，长约替下短约，确认收入和经营现金流同步提高。若只能看到新模型发得更快、年化用量创新高，而直接服务成本、渠道费用和采购承诺增长得更快，我会下调对每股回报的预期。 <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC · 最终招股书 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_331">SEC · 按功能列报的费用附注 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#i9c225587ed91426fa43b31f7895fd360_118">SEC · 流动性与合同义务 ↗</a></p>
+<a class="breadcrumb" href="#stock-anthropic-metrics">查看 Anthropic 后续经营指标 →</a>
+</article>
+<section class="view content-page" id="weekly"><h1>周报与仓位计划</h1><p class="deck">把操作条件提前写下来，下一期对照实际成交和判断偏差。</p>
+<div class="content-panel"><div class="block-title"><h2>本周仓位变动计划</h2><small>11 月 30 日 — 12 月 6 日</small></div><p>本周暂无已公开计划。</p>
+<details class="plan-editor"><summary>编辑本机草稿</summary><form id="plan"><label>准备调整的仓位<input name="allocation" placeholder="标的或板块、当前占比、目标占比"></label><label>什么条件下行动<input name="trigger" placeholder="记录可核验的价格、数据或事件"></label><label>什么变化会让计划失效<input name="cancel" placeholder="判断失效或放弃操作的条件"></label><label>执行后复盘<textarea name="review" placeholder="实际成交、偏离计划的原因"></textarea></label><div><button>保存本机草稿</button> <output id="saved" aria-live="polite"></output></div></form></details></div>
+<div class="content-panel"><h2>往期周报</h2><details open><summary><time>2026.04.06</time>　稳定币、预测市场与平台收入</summary><p>旧站第 12 期比较三种收入来源。关注 Robinhood 的交易收入能否扩展到更多品类、Coinbase 的订阅与服务能否缓冲交易波动，以及 Circle 的支付网络何时贡献收入。该期留下的是研究判断，具体仓位比例未披露。</p><a data-site-path="/weekly/weekly-12" hidden>阅读周报原文 →</a></details><details><summary><time>2026.03.09</time>　增长与利润能否同时维持？</summary><p>旧站第 8 期从 Robinhood 的收入增速与利润率出发，讨论加密交易活跃带来的周期性收入，以及订阅等收入的持续性。</p><a data-site-path="/weekly/weekly-8" hidden>阅读周报原文 →</a></details></div></section><section class="view content-page" id="portfolio"><h1>公开持仓</h1><p class="deck">按报表期查看持仓快照与逐笔成交。5 万美元挑战单独记账。</p>
+<div class="portfolio-nav"><a href="#positions">持仓快照</a><a href="#trades">全部交易单</a><a href="#challenge">5 万美元挑战</a></div>
+<section class="content-panel" id="positions"><h2>持仓快照</h2><div data-ledger="positions">尚未发布持仓快照。</div></section>
+<section class="content-panel" id="trades"><h2>全部交易单</h2><div data-ledger="trades">尚未发布逐笔成交。股票和期权按成交时间排列。</div></section>
+<section class="content-panel challenge" id="challenge"><div class="block-title"><h2>5 万美元挑战</h2><small>独立组合</small></div><p class="challenge-number">$50,000 <small>挑战起始本金</small></p><div data-ledger="challenge">挑战起始日、净值与成交记录待首次披露。</div></section>
+<details class="content-panel import"><summary>本机预览交易报表</summary><p>选择 IBKR Activity Statement 的 CSV，预览其中的期末持仓和成交明细。刷新后清除。挑战账户请单独选择对应报表。</p>
+<label>预览组合 <select id="book"><option value="main">主组合</option><option value="challenge">5 万美元挑战</option></select></label> <label>选择 CSV <input id="statement" type="file" accept=".csv,text/csv"></label><output id="import-status" aria-live="polite"></output></details></section></main>
+<footer class="wrap"><span>FinRead · 美股投资观察</span><a href="#home">返回首页 ↑</a></footer>
+<script id="series" type="application/json">[{"id":"pce-yoy","unit":"%","digits":1,"cadence":"月","reference":{"value":2,"label":"美联储长期目标 2%"},"series":[["2025-12",2.9],["2026-01",2.8],["2026-02",2.8],["2026-03",3.5],["2026-04",3.8],["2026-05",4.1],["2026-06",3.7],["2026-07",3.7],["2026-08",3.4],["2026-09",3.6],["2026-10",3.8]]},{"id":"pce-mom","unit":"%","digits":1,"cadence":"月","series":[["2025-12",0.4],["2026-01",0.3],["2026-02",0.4],["2026-03",0.7],["2026-04",0.4],["2026-05",0.4],["2026-06",-0.1],["2026-07",0.2],["2026-08",0.3],["2026-09",0.5],["2026-10",0.3]]},{"id":"core-pce-yoy","unit":"%","digits":1,"cadence":"月","series":[["2025-12",3],["2026-01",3.1],["2026-02",3],["2026-03",3.2],["2026-04",3.3],["2026-05",3.4],["2026-06",3.3],["2026-07",3.3],["2026-08",3],["2026-09",3.1],["2026-10",3.3]]},{"id":"core-pce-mom","unit":"%","digits":1,"cadence":"月","series":[["2025-12",0.4],["2026-01",0.4],["2026-02",0.4],["2026-03",0.3],["2026-04",0.2],["2026-05",0.3],["2026-06",0.1],["2026-07",0.2],["2026-08",0.2],["2026-09",0.3],["2026-10",0.3]]},{"id":"cpi-yoy","unit":"%","digits":2,"cadence":"月","series":[["2025-01",3.000483],["2025-02",2.821549],["2025-03",2.390725],["2025-04",2.311289],["2025-05",2.354897],["2025-06",2.669213],["2025-07",2.704902],["2025-08",2.916174],["2025-09",3.012677],["2025-11",2.735084],["2025-12",2.677081],["2026-01",2.386431],["2026-02",2.414113],["2026-03",3.25642],["2026-04",3.810845],["2026-05",4.248674],["2026-06",3.531425],["2026-07",3.364825],["2026-08",3.396548],["2026-09",3.737685]]},{"id":"cpi-mom","unit":"%","digits":2,"cadence":"月","series":[["2024-09",0.213334],["2024-10",0.28564],["2024-11",0.284193],["2024-12",0.339938],["2025-01",0.427262],["2025-02",0.225106],["2025-03",0.033158],["2025-04",0.161671],["2025-05",0.099281],["2025-06",0.254195],["2025-07",0.228351],["2025-08",0.348264],["2025-09",0.29509],["2025-12",0.297788],["2026-01",0.170843],["2026-02",0.267003],["2026-03",0.865144],["2026-04",0.640038],["2026-05",0.472914],["2026-06",-0.422482],["2026-07",0.073669],["2026-08",0.396018],["2026-09",0.648548],["2026-10",0.350285]]},{"id":"core-cpi-yoy","unit":"%","digits":2,"cadence":"月","series":[["2025-01",3.258371],["2025-02",3.117441],["2025-03",2.789446],["2025-04",2.779123],["2025-05",2.78694],["2025-06",2.934455],["2025-07",3.05939],["2025-08",3.110147],["2025-09",3.019224],["2025-11",2.633353],["2025-12",2.639384],["2026-01",2.50369],["2026-02",2.456557],["2026-03",2.595012],["2026-04",2.75018],["2026-05",2.850914],["2026-06",2.594072],["2026-07",2.478266],["2026-08",2.44598],["2026-09",2.564358]]},{"id":"core-cpi-mom","unit":"%","digits":2,"cadence":"月","series":[["2024-09",0.307115],["2024-10",0.311475],["2024-11",0.287818],["2024-12",0.186576],["2025-01",0.426593],["2025-02",0.254745],["2025-03",0.069132],["2025-04",0.23857],["2025-05",0.130488],["2025-06",0.234022],["2025-07",0.312521],["2025-08",0.309722],["2025-09",0.217774],["2025-12",0.2329],["2026-01",0.295045],["2026-02",0.21605],["2026-03",0.195795],["2026-04",0.376461],["2026-05",0.208095],["2026-06",-0.016661],["2026-07",0.215435],["2026-08",0.289796],["2026-09",0.334848],["2026-10",0.296256]]},{"id":"cpi-shelter","unit":"%","digits":2,"cadence":"月","series":[["2025-02",0.296402],["2025-03",0.205943],["2025-04",0.340347],["2025-05",0.258813],["2025-06",0.210573],["2025-07",0.228926],["2025-08",0.390449],["2025-09",0.207637],["2025-12",0.383377],["2026-01",0.219932],["2026-02",0.231536],["2026-03",0.266467],["2026-04",0.606741],["2026-05",0.317831],["2026-06",0.117524],["2026-07",0.138623],["2026-08",0.263811],["2026-09",0.390724],["2026-10",0.304695]]},{"id":"cpi-energy","unit":"%","digits":2,"cadence":"月","series":[["2025-02",-0.062351],["2025-03",-1.130821],["2025-04",-0.560404],["2025-05",-0.70887],["2025-06",0.428867],["2025-07",-0.617592],["2025-08",0.685465],["2025-09",1.433145],["2025-12",0.34288],["2026-01",-1.466263],["2026-02",0.634958],["2026-03",10.873411],["2026-04",3.808368],["2026-05",3.884004],["2026-06",-5.713754],["2026-07",-1.483604],["2026-08",2.096626],["2026-09",5.195735],["2026-10",0.699456]]},{"id":"treasury","unit":"%","digits":3,"cadence":"日","series":[["2026-09-04",4.784],["2026-09-08",4.806],["2026-09-09",4.837],["2026-09-10",4.944],["2026-09-11",4.975],["2026-09-14",4.961],["2026-09-15",4.996],["2026-09-16",5.006],["2026-09-17",4.947],["2026-09-18",4.998],["2026-09-21",4.963],["2026-09-22",4.968],["2026-09-23",5.114],["2026-09-24",5.162],["2026-09-25",5.184],["2026-09-28",5.24],["2026-09-29",5.255],["2026-09-30",5.293],["2026-10-01",5.237],["2026-10-02",5.277],["2026-10-05",5.311],["2026-10-06",5.269],["2026-10-07",5.277],["2026-10-08",5.231],["2026-10-09",5.244],["2026-10-12",5.24],["2026-10-13",5.217],["2026-10-14",5.19],["2026-10-15",5.089],["2026-10-16",5.098],["2026-10-19",5.136],["2026-10-20",5.117],["2026-10-21",5.146],["2026-10-22",4.953],["2026-10-23",4.988],["2026-10-26",4.986],["2026-10-27",4.993],["2026-10-28",5.045],["2026-10-29",4.989],["2026-10-30",4.929],["2026-11-02",4.894],["2026-11-03",4.952],["2026-11-04",4.894],["2026-11-05",4.837],["2026-11-06",4.859],["2026-11-09",4.864],["2026-11-10",4.983],["2026-11-11",4.998],["2026-11-12",5.103],["2026-11-13",5.154],["2026-11-16",5.121],["2026-11-17",5.103],["2026-11-18",5.066],["2026-11-19",5.052],["2026-11-20",4.912],["2026-11-23",4.918],["2026-11-24",4.904],["2026-11-25",4.848],["2026-11-27",4.936],["2026-11-30",4.923],["2026-12-01",5.054]]},{"id":"sofr","unit":"%","digits":2,"cadence":"日","series":[["2026-09-01",3.66],["2026-09-02",3.65],["2026-09-03",3.66],["2026-09-04",3.65],["2026-09-08",3.64],["2026-09-09",3.64],["2026-09-10",3.62],["2026-09-11",3.62],["2026-09-14",3.62],["2026-09-15",3.64],["2026-09-16",3.62],["2026-09-17",3.85],["2026-09-18",3.85],["2026-09-21",3.85],["2026-09-22",3.87],["2026-09-23",3.87],["2026-09-24",3.88],["2026-09-25",3.9],["2026-09-28",3.9],["2026-09-29",3.88],["2026-09-30",3.9],["2026-10-01",3.87],["2026-10-02",3.88],["2026-10-05",3.89],["2026-10-06",3.9],["2026-10-07",3.88],["2026-10-08",3.87],["2026-10-09",3.87],["2026-10-13",3.89],["2026-10-14",3.88],["2026-10-15",3.89],["2026-10-16",3.88],["2026-10-19",3.87],["2026-10-20",3.88],["2026-10-21",3.88],["2026-10-22",3.9],["2026-10-23",3.92],["2026-10-26",3.93],["2026-10-27",3.95],["2026-10-28",3.94],["2026-10-29",3.94],["2026-10-30",3.95],["2026-11-02",3.95],["2026-11-03",3.97],["2026-11-04",3.94],["2026-11-05",3.92],["2026-11-06",3.89],["2026-11-09",3.88],["2026-11-10",3.89],["2026-11-12",3.9],["2026-11-13",3.9],["2026-11-16",3.93],["2026-11-17",3.92],["2026-11-18",3.9],["2026-11-19",3.91],["2026-11-20",3.92],["2026-11-23",3.92],["2026-11-24",3.94],["2026-11-25",3.95],["2026-11-27",3.98],["2026-11-30",4.03]]},{"id":"oas","unit":" bp","digits":0,"cadence":"日","series":[["2026-09-01",265],["2026-09-02",266],["2026-09-03",265],["2026-09-04",268],["2026-09-07",268],["2026-09-08",267],["2026-09-09",271],["2026-09-10",270],["2026-09-11",265],["2026-09-14",271],["2026-09-15",276],["2026-09-16",270],["2026-09-17",270],["2026-09-18",268],["2026-09-21",266],["2026-09-22",268],["2026-09-23",273],["2026-09-24",280],["2026-09-25",293],["2026-09-28",302],["2026-09-29",308],["2026-09-30",312],["2026-10-01",324],["2026-10-02",310],["2026-10-05",312],["2026-10-06",303],["2026-10-07",309],["2026-10-08",315],["2026-10-09",311],["2026-10-12",311],["2026-10-13",316],["2026-10-14",325],["2026-10-15",323],["2026-10-16",331],["2026-10-19",329],["2026-10-20",333],["2026-10-21",327],["2026-10-22",340],["2026-10-23",338],["2026-10-26",330],["2026-10-27",318],["2026-10-28",314],["2026-10-29",326],["2026-10-30",344],["2026-11-02",343],["2026-11-03",340],["2026-11-04",332],["2026-11-05",348],["2026-11-06",342],["2026-11-09",334],["2026-11-10",330],["2026-11-11",330],["2026-11-12",320],["2026-11-13",323],["2026-11-16",334],["2026-11-17",343],["2026-11-18",347],["2026-11-19",352],["2026-11-20",376],["2026-11-23",363],["2026-11-24",372],["2026-11-25",377],["2026-11-26",377],["2026-11-27",368],["2026-11-30",360]]},{"id":"move","unit":" 点","digits":2,"cadence":"日","series":[["2026-09-02",79.71],["2026-09-03",74.68],["2026-09-04",73.1],["2026-09-08",76.14],["2026-09-09",76.74],["2026-09-10",82.09],["2026-09-11",82.21],["2026-09-14",83.9],["2026-09-15",83.71],["2026-09-16",80.73],["2026-09-17",76.22],["2026-09-18",80.64],["2026-09-21",81.2],["2026-09-22",78.56],["2026-09-23",95.45],["2026-09-24",104.58],["2026-09-25",96],["2026-09-28",101.82],["2026-09-29",106.6],["2026-09-30",110.45],["2026-10-01",108.13],["2026-10-02",107.29],["2026-10-05",113.6],["2026-10-06",105.2],["2026-10-07",102.56],["2026-10-08",100.7],["2026-10-09",98.47],["2026-10-13",101.09],["2026-10-14",99.06],["2026-10-15",102.49],["2026-10-16",101.1],["2026-10-19",101.3],["2026-10-20",101.7],["2026-10-21",95.94],["2026-10-22",106.84],["2026-10-23",103.31],["2026-10-26",102.19],["2026-10-27",97.87],["2026-10-28",94.55],["2026-10-29",93.54],["2026-10-30",100.2],["2026-11-02",100.36],["2026-11-03",99.97],["2026-11-04",93.88],["2026-11-05",97.92],["2026-11-06",92.77],["2026-11-09",85.98],["2026-11-10",92.43],["2026-11-12",98.43],["2026-11-13",98.79],["2026-11-16",101.28],["2026-11-17",101.88],["2026-11-18",98.15],["2026-11-19",96.04],["2026-11-20",106.31],["2026-11-23",100.91],["2026-11-24",98.84],["2026-11-25",97.54],["2026-11-27",95.3],["2026-11-30",94.37],["2026-12-01",90.55]]},{"id":"jobs","unit":"%","digits":1,"cadence":"月","series":[["2024-10",4.1],["2024-11",4.2],["2024-12",4.1],["2025-01",4],["2025-02",4.2],["2025-03",4.2],["2025-04",4.2],["2025-05",4.3],["2025-06",4.1],["2025-07",4.3],["2025-08",4.3],["2025-09",4.4],["2025-11",4.5],["2025-12",4.4],["2026-01",4.3],["2026-02",4.4],["2026-03",4.3],["2026-04",4.3],["2026-05",4.3],["2026-06",4.2],["2026-07",4.1],["2026-08",4.1],["2026-09",4.2],["2026-10",4.1]]},{"id":"dxy","unit":" 点","digits":2,"cadence":"日","series":[["2026-09-04",99.16],["2026-09-08",98.84],["2026-09-09",98.77],["2026-09-10",99.09],["2026-09-11",99.12],["2026-09-14",99.46],["2026-09-15",99.65],["2026-09-16",100.31],["2026-09-17",100.22],["2026-09-18",100.22],["2026-09-21",100.43],["2026-09-22",100.6],["2026-09-23",101.1],["2026-09-24",101.29],["2026-09-25",100.97],["2026-09-28",101.2],["2026-09-29",101.37],["2026-09-30",101.45],["2026-10-01",102.1],["2026-10-02",101.93],["2026-10-05",102.17],["2026-10-06",101.83],["2026-10-07",102.24],["2026-10-08",102.14],["2026-10-09",102.21],["2026-10-12",102.58],["2026-10-13",102.18],["2026-10-14",102.55],["2026-10-15",102],["2026-10-16",101.84],["2026-10-19",101.98],["2026-10-20",101.73],["2026-10-21",101.78],["2026-10-22",101.61],["2026-10-23",101.81],["2026-10-26",101.96],["2026-10-27",102.32],["2026-10-28",102.19],["2026-10-29",102.04],["2026-10-30",101.88],["2026-11-02",101.75],["2026-11-03",101.87],["2026-11-04",101.51],["2026-11-05",101.55],["2026-11-06",102.3],["2026-11-09",101.65],["2026-11-10",102.23],["2026-11-11",102.91],["2026-11-12",103.17],["2026-11-13",103.41],["2026-11-16",103.55],["2026-11-17",103.49],["2026-11-18",103.86],["2026-11-19",103.9],["2026-11-20",103.81],["2026-11-23",104.32],["2026-11-24",103.81],["2026-11-25",103.67],["2026-11-27",104.01],["2026-11-30",104.39],["2026-12-01",104.72]]},{"id":"wti","unit":"","prefix":"$","digits":2,"cadence":"日","series":[["2026-09-04",91.48],["2026-09-08",93.03],["2026-09-09",96.05],["2026-09-10",102.48],["2026-09-11",100.05],["2026-09-14",101.39],["2026-09-15",105.83],["2026-09-16",102.43],["2026-09-17",101.91],["2026-09-18",100.3],["2026-09-21",95.78],["2026-09-22",94.59],["2026-09-23",92.16],["2026-09-24",94.61],["2026-09-25",92.41],["2026-09-28",92.6],["2026-09-29",89.38],["2026-09-30",90.42],["2026-10-01",92.87],["2026-10-02",91.11],["2026-10-05",89.43],["2026-10-06",89.44],["2026-10-07",88.28],["2026-10-08",91.49],["2026-10-09",91.85],["2026-10-12",93.74],["2026-10-13",94.14],["2026-10-14",95.09],["2026-10-15",97.97],["2026-10-16",101.41],["2026-10-19",103.66],["2026-10-20",101.79],["2026-10-21",97.15],["2026-10-22",99.47],["2026-10-23",103.27],["2026-10-26",101.76],["2026-10-27",99.9],["2026-10-28",102.78],["2026-10-29",102],["2026-10-30",104.12],["2026-11-02",96.46],["2026-11-03",96.09],["2026-11-04",88.12],["2026-11-05",90.52],["2026-11-06",90.83],["2026-11-09",86.85],["2026-11-10",86.04],["2026-11-11",86.53],["2026-11-12",88.74],["2026-11-13",88.56],["2026-11-16",85.72],["2026-11-17",86.01],["2026-11-18",83.26],["2026-11-19",83.21],["2026-11-20",83.98],["2026-11-23",80.17],["2026-11-24",82.05],["2026-11-25",83.68],["2026-11-27",83.08],["2026-11-30",82.4],["2026-12-01",86.41]]},{"id":"h100","unit":" / 卡时","prefix":"$","digits":2,"cadence":"日","series":[["2026-11-02",2.94],["2026-11-03",2.96],["2026-11-04",2.96],["2026-11-05",2.97],["2026-11-06",2.99],["2026-11-07",3.04],["2026-11-08",3],["2026-11-09",3.01],["2026-11-10",3.06],["2026-11-11",3.06],["2026-11-12",3.06],["2026-11-13",3.1],["2026-11-14",3.13],["2026-11-15",3.1],["2026-11-16",3.08],["2026-11-17",3.07],["2026-11-18",3.01],["2026-11-19",3.11],["2026-11-20",3.08],["2026-11-21",3.09],["2026-11-22",3.1],["2026-11-23",3.09],["2026-11-24",3.1],["2026-11-25",3.08],["2026-11-26",3.07],["2026-11-27",3.07],["2026-11-28",3.07],["2026-11-29",3.08],["2026-11-30",3.04],["2026-12-01",3.1]]},{"id":"b200","unit":" / 卡时","prefix":"$","digits":2,"cadence":"日","series":[["2026-11-02",6.5],["2026-11-03",6.54],["2026-11-04",6.53],["2026-11-05",6.7],["2026-11-06",6.58],["2026-11-07",6.8],["2026-11-08",6.81],["2026-11-09",6.84],["2026-11-10",6.97],["2026-11-11",6.84],["2026-11-12",6.97],["2026-11-13",6.87],["2026-11-14",7.03],["2026-11-15",6.87],["2026-11-16",6.94],["2026-11-17",7.1],["2026-11-18",6.94],["2026-11-19",6.94],["2026-11-20",7.1],["2026-11-21",6.94],["2026-11-22",6.94],["2026-11-23",6.94],["2026-11-24",6.94],["2026-11-25",6.99],["2026-11-26",7.02],["2026-11-27",7.02],["2026-11-28",7.21],["2026-11-29",7.21],["2026-11-30",7.21],["2026-12-01",7.48]]},{"id":"router-tokens","unit":" 万亿","digits":2,"cadence":"日","series":[["2026-12-01",24.459]]},{"id":"chip-sales","unit":" 十亿美元","digits":1,"cadence":"月","series":[["2026-09",172.6]]},{"id":"cta-treasury","unit":" 张","digits":0,"cadence":"日","series":[["2026-12-01",-10097]]},{"id":"cta-brent","unit":" 张","digits":0,"cadence":"日","series":[["2026-12-01",2486]]},{"id":"foreign-equity-flows","unit":" 亿美元","digits":1,"cadence":"月","series":[["2025-01",-174.13],["2025-02",205.59],["2025-03",53.55],["2025-04",-168.02],["2025-05",1157.75],["2025-06",1635.79],["2025-07",-185.25],["2025-08",872.46],["2025-09",1280.58],["2025-10",602.27],["2025-11",945.18],["2025-12",1190.33],["2026-01",-91.09],["2026-02",227.27],["2026-03",98.38],["2026-04",1095.97],["2026-05",1346.2],["2026-06",1828.74],["2026-07",37.05],["2026-08",1499.28],["2026-09",667.9]]},{"id":"sp-cftc","unit":" 张","digits":0,"cadence":"周","series":[["2026-08-25",-315204],["2026-09-01",-317564],["2026-09-08",-341104],["2026-09-15",-293143],["2026-09-22",-375574],["2026-09-29",-372489],["2026-10-06",-415087],["2026-10-13",-408726],["2026-10-20",-371245],["2026-10-27",-400604],["2026-11-03",-372318],["2026-11-10",-303060],["2026-11-17",-234978],["2026-11-24",-232437]]},{"id":"cftc","unit":" 千张","digits":1,"cadence":"周","series":[["2026-08-25",-41.232],["2026-09-01",-14.092],["2026-09-08",-31.872],["2026-09-15",-6.387],["2026-09-22",-30.683],["2026-09-29",-24.723],["2026-10-06",-19.212],["2026-10-13",-11.593],["2026-10-20",0.95],["2026-10-27",2.301],["2026-11-03",10.073],["2026-11-10",13.967],["2026-11-17",-10.928],["2026-11-24",-8.937]]},{"id":"finra","unit":" 万亿美元","digits":3,"cadence":"月","series":[["2025-10",1.183654],["2025-11",1.214321],["2025-12",1.225597],["2026-01",1.279042],["2026-02",1.253192],["2026-03",1.220922],["2026-04",1.304281],["2026-05",1.415557],["2026-06",1.502072],["2026-07",1.417225],["2026-08",1.453832],["2026-09",1.480054],["2026-10",1.44836]]},{"id":"ofr","unit":"×","digits":2,"cadence":"季","series":[["2013-03-31",1.901567],["2013-06-30",1.916547],["2013-09-30",1.896822],["2013-12-31",1.821189],["2014-03-31",1.859521],["2014-06-30",1.844564],["2014-09-30",1.901582],["2014-12-31",1.848382],["2015-03-31",1.876591],["2015-06-30",1.848261],["2015-09-30",1.891082],["2015-12-31",1.833088],["2016-03-31",1.883976],["2016-06-30",1.918613],["2016-09-30",1.920117],["2016-12-31",1.905598],["2017-03-31",1.958452],["2017-06-30",1.958923],["2017-09-30",1.9692],["2017-12-31",1.932699],["2018-03-31",1.966828],["2018-06-30",2.001269],["2018-09-30",2.020094],["2018-12-31",2.090663],["2019-03-31",2.088547],["2019-06-30",2.12797],["2019-09-30",2.092342],["2019-12-31",2.08072],["2020-03-31",2.179944],["2020-06-30",1.994083],["2020-09-30",2.008534],["2020-12-31",1.987413],["2021-03-31",1.935527],["2021-06-30",1.948902],["2021-09-30",1.996159],["2021-12-31",1.990196],["2022-03-31",1.996615],["2022-06-30",2.044926],["2022-09-30",2.043248],["2022-12-31",2.071202],["2023-03-31",2.068299],["2023-06-30",2.143909],["2023-09-30",2.211403],["2023-12-31",2.324331],["2024-03-31",2.298377],["2024-06-30",2.33301],["2024-09-30",2.428938],["2024-12-31",2.434845],["2025-03-31",2.532762],["2025-06-30",2.598108],["2025-09-30",2.573266],["2025-12-31",2.596205],["2026-03-31",2.558871],["2026-06-30",2.515514]]},{"id":"vix","unit":" 点","digits":2,"cadence":"日","series":[["2026-09-08",15.72],["2026-09-09",16.46],["2026-09-10",17.84],["2026-09-11",15.84],["2026-09-14",17.1],["2026-09-15",17.2],["2026-09-16",17.71],["2026-09-17",15.44],["2026-09-18",14.81],["2026-09-21",14.87],["2026-09-22",14.21],["2026-09-23",15.18],["2026-09-24",15.67],["2026-09-25",14.87],["2026-09-28",16.07],["2026-09-29",16.04],["2026-09-30",16.34],["2026-10-01",16.39],["2026-10-02",15.31],["2026-10-05",15.52],["2026-10-06",15.01],["2026-10-07",15.08],["2026-10-08",15.41],["2026-10-09",14.84],["2026-10-12",15.21],["2026-10-13",15.27],["2026-10-14",16.87],["2026-10-15",16.46],["2026-10-16",19.99],["2026-10-19",18.44],["2026-10-20",17.31],["2026-10-21",16.68],["2026-10-22",19.03],["2026-10-23",19.45],["2026-10-26",18.39],["2026-10-27",17.52],["2026-10-28",16.91],["2026-10-29",17.2],["2026-10-30",19.42],["2026-11-02",21.15],["2026-11-03",20.83],["2026-11-04",16.61],["2026-11-05",28.18],["2026-11-06",25.64],["2026-11-09",19.92],["2026-11-10",19.46],["2026-11-11",17.49],["2026-11-12",18.7],["2026-11-13",19.3],["2026-11-16",22.91],["2026-11-17",25.46],["2026-11-18",24.56],["2026-11-19",28.44],["2026-11-20",35.89],["2026-11-23",26.62],["2026-11-24",26.36],["2026-11-25",28.29],["2026-11-26",26.8],["2026-11-27",23.81],["2026-11-30",21.96],["2026-12-01",19.26]]},{"id":"aaii","unit":"%","digits":1,"cadence":"周","series":[["2026-07-08",36.3],["2026-07-15",44.9],["2026-07-22",29.6],["2026-07-29",31],["2026-08-05",37],["2026-08-12",34.7],["2026-08-19",35.5],["2026-08-26",32.9],["2026-09-02",39.7],["2026-09-09",38],["2026-09-16",28.8],["2026-09-23",32.7],["2026-09-30",34.6],["2026-10-07",40.3],["2026-10-14",38.7],["2026-10-21",36.9],["2026-10-28",37.8],["2026-11-04",34.1],["2026-11-11",30.8],["2026-11-18",33.3],["2026-11-25",37.1]]},{"id":"aaii-spread","unit":" 个百分点","digits":1,"cadence":"周","reference":{"value":0,"label":"多空比例相等"},"series":[["2026-07-08",-0.9000000000000057],["2026-07-15",12],["2026-07-22",-12.699999999999996],["2026-07-29",-11.100000000000001],["2026-08-05",-1],["2026-08-12",-3.1999999999999957],["2026-08-19",-4.399999999999999],["2026-08-26",-11.5],["2026-09-02",2.1000000000000014],["2026-09-09",-1.2999999999999972],["2026-09-16",-24.499999999999996],["2026-09-23",-15.399999999999999],["2026-09-30",-11.899999999999999],["2026-10-07",1.2999999999999972],["2026-10-14",-2.8999999999999986],["2026-10-21",-8.899999999999999],["2026-10-28",-3.6000000000000014],["2026-11-04",-14.299999999999997],["2026-11-11",-20.599999999999998],["2026-11-18",-8.900000000000006],["2026-11-25",-8.299999999999997]]},{"id":"fear-greed","unit":" / 100","digits":1,"cadence":"日","series":[["2026-07-29",25.557],["2026-07-30",38.114],["2026-07-31",39.571],["2026-08-03",46.143],["2026-08-04",58.971],["2026-08-05",60.229],["2026-08-06",59.686],["2026-08-07",65.143],["2026-08-10",64.371],["2026-08-11",60.086],["2026-08-12",61.686],["2026-08-13",66.114],["2026-08-14",64.314],["2026-08-17",59.143],["2026-08-18",54.629],["2026-08-19",56.629],["2026-08-20",51.371],["2026-08-21",54.657],["2026-08-24",54.971],["2026-08-25",59.6],["2026-08-26",53.943],["2026-08-27",57.314],["2026-08-28",53.743],["2026-08-31",49.2],["2026-09-01",44.857],["2026-09-02",46.057],["2026-09-03",47.514],["2026-09-04",45.229],["2026-09-08",39.143],["2026-09-09",38.2],["2026-09-10",31.914],["2026-09-11",33.114],["2026-09-14",32.086],["2026-09-15",29.257],["2026-09-16",27.029],["2026-09-17",29.457],["2026-09-18",28.486],["2026-09-21",33.943],["2026-09-22",35.229],["2026-09-23",33.657],["2026-09-24",34.514],["2026-09-25",36.914],["2026-09-28",32.4],["2026-09-29",31.057],["2026-09-30",30.314],["2026-10-01",29.229],["2026-10-02",38.2],["2026-10-05",43.086],["2026-10-06",47.029],["2026-10-07",44.714],["2026-10-08",39.171],["2026-10-09",43.514],["2026-10-12",45.229],["2026-10-13",45.6],["2026-10-14",28.786],["2026-10-15",32],["2026-10-16",18.214],["2026-10-19",19.514],["2026-10-20",28.743],["2026-10-21",30.257],["2026-10-22",19.986],["2026-10-23",16.686],["2026-10-26",29.829],["2026-10-27",32.886],["2026-10-28",34.4],["2026-10-29",30.767],["2026-10-30",26.319],["2026-11-02",19.392],["2026-11-03",23.543],["2026-11-04",34.171],["2026-11-05",19.991],["2026-11-06",24.353],["2026-11-09",31.514],["2026-11-10",37.371],["2026-11-11",35.943],["2026-11-12",40.343],["2026-11-13",37.371],["2026-11-16",31.067],["2026-11-17",25.951],["2026-11-18",29.886],["2026-11-19",15.868],["2026-11-20",18.587],["2026-11-23",14.881],["2026-11-24",10.961],["2026-11-25",20.914],["2026-11-26",21.343],["2026-11-27",29.457],["2026-11-30",30.029],["2026-12-01",30.8],["2026-12-02",30.8]]}]</script>
+<script>const chartTheme = getComputedStyle(document.documentElement);
+const chartColor = token => chartTheme.getPropertyValue(token).trim();
+const chartPalette = {
+  labels: chartColor('--muted'),
+  grid: chartColor('--rule'),
+  line: chartColor('--chart-line'),
+  reference: chartColor('--accent'),
+  cursor: chartColor('--chart-guide'),
+};
+function dateNumber(date) {
+  return Date.parse(date.length === 7 ? date+'-01' : date);
+}
+function maxGap(item) {
+  if (item.cadence==='月') return 45;
+  if (item.cadence==='季') return 110;
+  if (item.cadence==='周') return 10;
+  if (item.cadence==='日') return 6;
+  return 0;
+}
+const dayMs = 86400000;
+function initCanvas(canvas) {
+  const {width,height} = canvas.getBoundingClientRect();
+  if (!width || !height) return null;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width*dpr);
+  canvas.height = Math.round(height*dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+  return {ctx,width,height};
+}
+function drawSeries(canvas, item, rows, index = null, spark = false) {
+  const sizing = initCanvas(canvas);
+  if (!sizing) return null;
+  const {ctx,width,height} = sizing;
+  const left = spark ? 2 : 53;
+  const right = width-(spark?2:9), top = spark?3:12, bottom = height-(spark?3:21);
+  const values = rows.map(row=>row[1]);
+  const reference = spark ? null : item.reference;
+  if (reference) values.push(reference.value);
+  const times = rows.map(row=>dateNumber(row[0]));
+  const span = Math.max(times.at(-1)-times[0],1);
+  const lo = Math.min(...values), hi = Math.max(...values), pad = (hi-lo || Math.abs(lo)*.03 || 1)*.16;
+  const x = i => left + (times[i]-times[0])/span*(right-left);
+  const y = v => bottom-(v-lo+pad)/(hi-lo+2*pad)*(bottom-top);
+  if (!spark) {
+    ctx.font = '11px ' + chartTheme.getPropertyValue('--sans');
+    ctx.fillStyle = chartPalette.labels;
+    ctx.strokeStyle = chartPalette.grid;
+    for (let i=0; i<4; i++) {
+      const v = lo-pad+i*(hi-lo+2*pad)/3;
+      const lineY = y(v);
+      ctx.beginPath();
+      ctx.moveTo(left,lineY);
+      ctx.lineTo(right,lineY);
+      ctx.stroke();
+      const suffix = item.unit==='%'?'%':'';
+      ctx.fillText(fmt(v,Math.abs(v)>=100?0:2)+suffix,2,lineY+3);
+    }
+    ctx.fillText(rows[0][0],left,height-4);
+    ctx.textAlign = 'right';
+    ctx.fillText(rows.at(-1)[0],right,height-4);
+    ctx.textAlign = 'left';
+  }
+  ctx.strokeStyle = chartPalette.line;
+  ctx.fillStyle = chartPalette.line;
+  ctx.lineWidth = spark?1.22:1.8;
+  ctx.beginPath();
+  rows.forEach((row,i)=>{
+    if (i===0 || times[i]-times[i-1]>maxGap(item)*dayMs) ctx.moveTo(x(i),y(row[1]));
+    else ctx.lineTo(x(i),y(row[1]));
+  });
+  ctx.stroke();
+  if (reference) {
+    const lineY = y(reference.value);
+    ctx.save();
+    ctx.strokeStyle = chartPalette.reference;
+    ctx.fillStyle = chartPalette.reference;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();
+    ctx.moveTo(left,lineY);
+    ctx.lineTo(right,lineY);
+    ctx.stroke();
+    ctx.textAlign = 'right';
+    ctx.fillText(reference.label,right-2,lineY-4);
+    ctx.restore();
+  }
+  for (const i of item.cadence==='不定期'?rows.map((_,i)=>i):[rows.length-1]) {
+    ctx.beginPath();
+    ctx.arc(x(i),y(rows[i][1]),spark?1.8:3,0,2*Math.PI);
+    ctx.fill();
+  }
+  if (index !== null) {
+    ctx.strokeStyle = chartPalette.cursor;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x(index),top);
+    ctx.lineTo(x(index),bottom);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x(index),y(rows[index][1]),3,0,2*Math.PI);
+    ctx.fill();
+  }
+  return rows.map((_,i)=>x(i));
+}
+
+const fmt = (n, digits) => n.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const metrics = JSON.parse(document.querySelector('#series').textContent);
+for (const item of metrics) {
+  if (item.series.length < 2) continue;
+  const row = document.getElementById(item.id);
+  const spark = row.querySelector('.spark');
+  const chart = row.querySelector('.chart');
+  const range = row.querySelector('select');
+  const output = row.querySelector('output');
+  const windowSize = Number(row.dataset.window);
+  let position = null;
+  let points = [];
+  function refresh() {
+    if (!row.open) return;
+    const series = item.series.slice(-Number(range?.value ?? windowSize));
+    points = drawSeries(chart,item,series,position) ?? [];
+    const [date,value] = series[position ?? series.length - 1];
+    output.textContent = date + ' · ' + (item.prefix ?? '') + fmt(value,item.digits) + item.unit;
+  }
+  new ResizeObserver(()=>drawSeries(spark,item,item.series.slice(-windowSize),null,true)).observe(spark);
+  new ResizeObserver(refresh).observe(chart);
+  row.addEventListener('toggle',refresh);
+  range?.addEventListener('change',()=>{ position=null; refresh(); });
+  chart.onpointermove = event => {
+    if (!points.length) return;
+    const x = event.clientX - chart.getBoundingClientRect().left;
+    position = points.reduce((best,px,i)=>Math.abs(px-x)<Math.abs(points[best]-x)?i:best,0);
+    refresh();
+  };
+  chart.onpointerleave = ()=>{ position=null; refresh(); };
+  chart.onkeydown = event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key) || !points.length) return;
+    event.preventDefault();
+    position=Math.max(0,Math.min(points.length-1,(position??points.length-1)+(event.key==='ArrowLeft'?-1:1)));
+    refresh();
+  };
+}
+
+if (window.matchMedia('(max-width: 720px)').matches) {
+  for (const contents of document.querySelectorAll('.contents details')) contents.open = false;
+}
+
+function navigate() {
+  const target = document.getElementById(location.hash.slice(1)) ?? document.getElementById('home');
+  const view = target.closest('.view') ?? document.getElementById('home');
+  for (const page of document.querySelectorAll('.view')) page.hidden = page !== view;
+  for (const link of document.querySelectorAll('.bar nav a')) {
+    if (link.hash === '#' + (view.dataset.parent ?? view.id)) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = (view.querySelector('h1')?.textContent ?? '美股投资观察') + ' · FinRead';
+  const selectedMarket = target.closest('.market-panel')?.id ?? 'flows';
+  for (const panel of document.querySelectorAll('.market-panel')) panel.hidden = panel.id !== selectedMarket;
+  for (const link of document.querySelectorAll('.market-nav a')) {
+    if (link.hash === '#' + selectedMarket) link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  }
+  if (target.matches('.metric')) target.open = true;
+  if (view === target || !location.hash) window.scrollTo(0,0);
+  else if (target.matches('.market-panel')) document.querySelector('.market-nav').scrollIntoView({block:'start'});
+  else target.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',navigate);
+navigate();
+
+const plan = document.getElementById('plan');
+const planKey = 'finread:plan:2026-11-30';
+const saved = document.getElementById('saved');
+try {
+  const draft = JSON.parse(localStorage.getItem(planKey) ?? '{}');
+  for (const field of plan.elements) if (field.name && typeof draft[field.name] === 'string') field.value = draft[field.name];
+} catch { saved.textContent = '浏览器暂时无法读取本机草稿。'; }
+plan.onsubmit = event => {
+  event.preventDefault();
+  try {
+    localStorage.setItem(planKey,JSON.stringify(Object.fromEntries(new FormData(plan))));
+    saved.textContent = '已保存在本机';
+  } catch { saved.textContent = '浏览器未允许本机存储。'; }
+};
+
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  for (const link of document.querySelectorAll('[data-site-path]')) {
+    link.href = link.dataset.sitePath;
+    link.hidden = false;
+  }
+}
+</script><script>// Activity Statements repeat a header for each section and asset class.
+function csvRows(text) {
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  text = text.replace(/^\uFEFF/, '');
+  for (let i=0; i<text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') {
+      if (quoted && text[i+1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (ch === ',' && !quoted) {
+      row.push(field); field = '';
+    } else if ((ch === '\n' || ch === '\r') && !quoted) {
+      if (ch === '\r' && text[i+1] === '\n') i++;
+      row.push(field); rows.push(row); row = []; field = '';
+    } else field += ch;
+  }
+  if (quoted) throw new Error('CSV 引号不完整，请检查报表文件。');
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+function readStatement(text) {
+  const headers = new Map(), trades = [], positions = [];
+  for (const [section, type, ...cells] of csvRows(text)) {
+    const trade = ['Trades','交易','交易明细'].includes(section);
+    if (!trade && !['Open Positions','未平仓持仓','未平仓头寸','未平仓持仓汇总'].includes(section)) continue;
+    if (['Header','表头','标题'].includes(type)) { headers.set(section,cells); continue; }
+    if (!['Data','数据'].includes(type) || !headers.has(section)) continue;
+    const names = headers.get(section);
+    const get = (...aliases) => {
+      for (const alias of aliases) {
+        const index = names.indexOf(alias);
+        if (index >= 0) return cells[index] ?? '';
+      }
+      return '';
+    };
+    const symbol = get('Symbol','代码','交易代码','标的代码');
+    const quantity = get('Quantity','数量');
+    if (!symbol || !quantity) continue;
+    const category = get('Asset Category','资产类别','资产分类');
+    const currency = get('Currency','货币','币种');
+    const level = get('DataDiscriminator','数据鉴别器','数据判别符');
+    if (trade) {
+      if (level && !['Order','Trade','Execution','委托单','订单','交易','成交'].includes(level)) continue;
+      const date = get('Date/Time','日期/时间','日期／时间','日期/时间（交易所）');
+      if (!date) continue;
+      trades.push([date,symbol,category,quantity,get('T. Price','Trade Price','交易价格','成交价格'),currency]);
+    } else {
+      if (['Lot','Tax Lot','批次'].includes(level)) continue;
+      positions.push([symbol,category,quantity,get('Close Price','收盘价','收盘价格'),get('Value','价值','市值'),currency]);
+    }
+  }
+  trades.sort((a,b)=>b[0].localeCompare(a[0]));
+  return { trades, positions };
+}
+function ledgerTable(columns, rows) {
+  const wrap = document.createElement('div');
+  wrap.className = 'ledger';
+  const table = document.createElement('table');
+  wrap.append(table);
+  const titleRow = table.createTHead().insertRow();
+  for (const name of columns) {
+    const th = document.createElement('th'); th.scope='col'; th.textContent=name; titleRow.append(th);
+  }
+  const body = table.createTBody();
+  for (const values of rows) {
+    const tr = body.insertRow();
+    for (const value of values) tr.insertCell().textContent = value || '—';
+  }
+  return wrap;
+}
+const tradeColumns = ['成交时间（报表时区）','标的／合约','类别','数量（带方向）','成交价','币种'];
+const positionColumns = ['标的／合约','类别','期末数量','期末价格','期末市值','币种'];
+const statusLine = document.getElementById('import-status');
+const filePicker = document.getElementById('statement');
+let importVersion = 0;
+filePicker.onchange = async () => {
+  const file = filePicker.files[0];
+  if (!file) return;
+  const book = document.getElementById('book').value;
+  const version = ++importVersion;
+  try {
+    const {trades, positions} = readStatement(await file.text());
+    if (version !== importVersion) return;
+    if (!trades.length && !positions.length) throw new Error('未识别到持仓或成交行，请选择包含 Trades 或 Open Positions 的 IBKR 活动报表 CSV。');
+    const groups = [['positions','期末持仓',positionColumns,positions],['trades','交易单',tradeColumns,trades]];
+    if (book === 'challenge') {
+      const area = document.querySelector('[data-ledger="challenge"]');
+      area.replaceChildren();
+      for (const [,name,columns,rows] of groups) {
+        const caption = document.createElement('b');
+        caption.textContent = '本机预览 · '+name+'（'+rows.length+'）';
+        area.append(caption,ledgerTable(columns,rows));
+      }
+    } else {
+      for (const [id,name,columns,rows] of groups) {
+        const area = document.querySelector('[data-ledger="'+id+'"]');
+        area.replaceChildren(document.createTextNode('本机预览 · '+name+'（'+rows.length+'）'),ledgerTable(columns,rows));
+      }
+    }
+    statusLine.textContent = '已在本机读取'+(book==='challenge'?'挑战组合':'主组合')+'的 '+positions.length+' 条持仓、'+trades.length+' 条成交。';
+  } catch (error) {
+    if (version === importVersion) statusLine.textContent = error.message;
+  } finally { if (version === importVersion) filePicker.value = ''; }
+};
+</script></body></html>

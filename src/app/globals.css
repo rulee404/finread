@@ -5,21 +5,21 @@
  * so we bridge through --finread-* so html.light actually updates colors.
  */
 :root {
-  --finread-bg: #080a0f;
-  --finread-surface: #11141c;
-  --finread-surface2: #181d28;
+  --finread-bg: #161519;
+  --finread-surface: #211f24;
+  --finread-surface2: #2b282e;
   --finread-border: rgba(255, 255, 255, 0.07);
-  --finread-gold: #c9a227;
-  --finread-gold-dim: rgba(201, 162, 39, 0.12);
+  --finread-gold: #f59db0;
+  --finread-gold-dim: rgba(245, 157, 176, 0.12);
   --finread-accent-blue: #3b82f6;
   --finread-accent-green: #22c55e;
   --finread-accent-red: #ef4444;
   --finread-accent-cyan: #06b6d4;
   --finread-accent-purple: #8b5cf6;
-  --finread-text: #d4d8e3;
-  --finread-muted: #7c8396;
-  --finread-white: #f0f2f7;
-  --finread-ink: #f0f2f7;
+  --finread-text: #e2dfe3;
+  --finread-muted: #aaa5ad;
+  --finread-white: #f7f5f7;
+  --finread-ink: #f7f5f7;
   --finread-wash-hover: rgba(255, 255, 255, 0.06);
   --finread-wash-row: rgba(255, 255, 255, 0.03);
   --finread-theme-ai: #818cf8;
@@ -28,28 +28,28 @@
   --finread-theme-defi: #34d399;
   --finread-theme-defi-dim: rgba(52, 211, 153, 0.1);
   --finread-theme-defi-glow: rgba(52, 211, 153, 0.25);
-  --finread-theme-space: #f59e0b;
-  --finread-theme-space-dim: rgba(245, 158, 11, 0.1);
-  --finread-theme-space-glow: rgba(245, 158, 11, 0.25);
+  --finread-theme-space: #f5a8b8;
+  --finread-theme-space-dim: rgba(245, 168, 184, 0.1);
+  --finread-theme-space-glow: rgba(245, 168, 184, 0.25);
 }
 
 html.light {
   color-scheme: light;
-  --finread-bg: #e4e7ee;
+  --finread-bg: #f7f7f8;
   --finread-surface: #ffffff;
-  --finread-surface2: #eef1f6;
+  --finread-surface2: #f1f0f2;
   --finread-border: rgba(8, 12, 22, 0.12);
-  --finread-gold: #8a6a0a;
-  --finread-gold-dim: rgba(138, 106, 10, 0.14);
+  --finread-gold: #961e39;
+  --finread-gold-dim: rgba(150, 30, 57, 0.14);
   --finread-accent-blue: #1d4ed8;
   --finread-accent-green: #15803d;
   --finread-accent-red: #b91c1c;
   --finread-accent-cyan: #0e7490;
   --finread-accent-purple: #6d28d9;
-  --finread-text: #1c2433;
-  --finread-muted: #4b5568;
+  --finread-text: #29282d;
+  --finread-muted: #605e66;
   --finread-white: #ffffff;
-  --finread-ink: #0a0e16;
+  --finread-ink: #202024;
   --finread-wash-hover: rgba(0, 0, 0, 0.06);
   --finread-wash-row: rgba(0, 0, 0, 0.035);
   --finread-theme-ai: #4338ca;
@@ -58,9 +58,9 @@ html.light {
   --finread-theme-defi: #047857;
   --finread-theme-defi-dim: rgba(4, 120, 87, 0.12);
   --finread-theme-defi-glow: rgba(4, 120, 87, 0.18);
-  --finread-theme-space: #b45309;
-  --finread-theme-space-dim: rgba(180, 83, 9, 0.14);
-  --finread-theme-space-glow: rgba(180, 83, 9, 0.22);
+  --finread-theme-space: #9a2c46;
+  --finread-theme-space-dim: rgba(154, 44, 70, 0.14);
+  --finread-theme-space-glow: rgba(154, 44, 70, 0.22);
 }
 
 @theme inline {
@@ -92,8 +92,8 @@ html.light {
   --color-theme-space-dim: var(--finread-theme-space-dim);
   --color-theme-space-glow: var(--finread-theme-space-glow);
 
-  --font-sans: "system-ui", "-apple-system", "Segoe UI", sans-serif;
-  --font-mono: "SF Mono", "Menlo", ui-monospace, monospace;
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", "Menlo", ui-monospace, monospace;
 }
 
 body {
@@ -103,12 +103,12 @@ body {
 }
 
 ::selection {
-  background: rgba(201, 162, 39, 0.3);
+  background: rgba(245, 157, 176, 0.3);
   color: var(--color-ink);
 }
 
 html.light ::selection {
-  background: rgba(201, 162, 39, 0.35);
+  background: rgba(150, 30, 57, 0.18);
   color: var(--color-ink);
 }
 

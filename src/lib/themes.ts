@@ -88,7 +88,7 @@ export const themes: Record<ThemeId, ThemeConfig> = {
     subtitle: "太空经济",
     color: "var(--color-theme-space)",
     colorDim: "var(--color-theme-space-dim)",
-    gradient: "linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%)",
+    gradient: "linear-gradient(135deg, #bd516c 0%, #a13250 50%, #7d253d 100%)",
     heroLine: "人类文明的第三增长曲线",
     thesis:
       "SpaceX 将发射成本压至历史低点，卫星互联网 + 在轨经济正在开启。太空经济从「政府项目」变成「商业市场」。发射、卫星通信、遥感数据是最快变现的赛道，在轨制造和深空开采是更远的 10 年愿景。",

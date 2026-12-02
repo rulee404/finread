@@ -75,7 +75,7 @@ export default function TipJar({ articleTitle }: { articleTitle?: string }) {
           </p>
           <button
             onClick={() => setState("picking")}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gold/30 bg-gold-dim px-6 py-2.5 text-sm font-semibold text-gold transition-all hover:bg-gold/20 hover:shadow-[0_0_20px_rgba(201,162,39,.15)]"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gold/30 bg-gold-dim px-6 py-2.5 text-sm font-semibold text-gold transition-all hover:bg-gold/20 hover:shadow-[0_0_20px_var(--finread-gold-dim)]"
           >
             <span className="text-base">☕</span>
             打赏一下
@@ -95,7 +95,7 @@ export default function TipJar({ articleTitle }: { articleTitle?: string }) {
               <button
                 key={p.amount}
                 onClick={() => handlePick(p)}
-                className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-surface p-4 transition-all hover:border-gold/30 hover:bg-gold-dim/30 hover:shadow-[0_0_16px_rgba(201,162,39,.1)]"
+                className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-surface p-4 transition-all hover:border-gold/30 hover:bg-gold-dim/30 hover:shadow-[0_0_16px_var(--finread-gold-dim)]"
               >
                 <span className="text-2xl transition-transform group-hover:scale-110">
                   {p.emoji}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 export default function AuthButton() {
   const [email, setEmail] = useState<string | null>(null);
@@ -11,6 +11,7 @@ export default function AuthButton() {
   const router = useRouter();
 
   useEffect(() => {
+    if (!isSupabaseConfigured()) return;
     const supabase = createClient();
     supabase.auth.getUser().then(({ data }) => {
       setEmail(data.user?.email ?? null);
@@ -32,6 +33,8 @@ export default function AuthButton() {
     setEmail(null);
     router.refresh();
   }
+
+  if (!isSupabaseConfigured()) return null;
 
   if (loading) {
     return (

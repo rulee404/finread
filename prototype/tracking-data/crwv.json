@@ -1,0 +1,135 @@
+{
+  "name": "CoreWeave",
+  "listing": "Nasdaq · CRWV",
+  "sector": "GPU 云与数据中心",
+  "reviewed": "2026-12-02",
+  "question": "2027 年建设高峰里，长期订单能否支撑项目融资，并留下股东现金回报？",
+  "thesis": "客户签长约后，预付款与项目贷款可以先覆盖部分设备和建设资金。机房按时通电、客户验收并开始付费，合同才逐步变成偿债现金。首份合同结束后，旧 GPU 若能迅速续租，设备便有机会在同一笔前期投入上再赚一轮。",
+  "counter": "如果交付或预付款推迟，利息和设备款仍会到期。即使订单增长，更低的项目贷款覆盖率、更高的利差或旧卡空置都可能迫使母公司增发，摊薄每股回报。",
+  "next": "优先看下一笔 DDTL 的最终金额、贷款覆盖率、提款条件和首笔提款，再核对客户预付款到账及下季投运容量。旧 GPU 的重签价格、租期和空置天数决定第二份合同的价值。",
+  "sources": {
+    "q3": [
+      "CoreWeave · Q3 电话会文字记录",
+      "https://stockanalysis.com/stocks/crwv/transcripts/730325-q3-2026/"
+    ],
+    "filing": [
+      "SEC · 三季度 10-Q",
+      "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
+    ],
+    "ubs": [
+      "UBS 会议 · CFO 发言记录",
+      "https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/"
+    ],
+    "apollo": [
+      "Apollo · SpaceX 同业融资",
+      "https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671"
+    ],
+    "aws": [
+      "AWS · Trainium 与模型厂商部署",
+      "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+    ],
+    "market": [
+      "CRWV · 历史收盘",
+      "https://finance.yahoo.com/quote/CRWV/history/"
+    ],
+    "qqq": [
+      "QQQ · 历史收盘",
+      "https://finance.yahoo.com/quote/QQQ/history/"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "已投运容量",
+      "value": "超过 1.7 GW",
+      "period": "2026 Q3 末",
+      "read": "公司在三季度电话会另报已签约电力 4.6 GW。已投运容量反映交付进度；实际计费规模还取决于客户验收和合同起算日。",
+      "source": "q3"
+    },
+    {
+      "label": "在手收入合同",
+      "value": "约 1,330 亿美元",
+      "period": "2026 Q3 末",
+      "read": "Revenue backlog 是跨期合同指标。按季与确认收入、应收款和经营现金流对照，识别交付或回款延迟。",
+      "source": "q3"
+    },
+    {
+      "label": "季度资本开支",
+      "value": "145 亿美元",
+      "period": "2026 Q3",
+      "read": "按公司电话会 CapEx 口径。设备融资、应付款会影响现金支付时点，估算资金缺口时需与现金流量表对账。",
+      "source": "q3"
+    },
+    {
+      "label": "已融资可提款项目额度",
+      "value": "约 50 亿美元",
+      "period": "2026-12-01 · 管理层口径",
+      "read": "已安排的延迟提款贷款（DDTL）仍须满足提款条件。新一笔贷款另在推介，应在签约后单独计入。",
+      "source": "ubs"
+    },
+    {
+      "label": "预期客户预付款及押金",
+      "value": "约 90 亿美元",
+      "period": "2026-12-01 · 管理层预期",
+      "read": "管理层预计未来数周收取。跟踪到账日期、合同负债和配套设备支出，避免把这笔钱既当融资又当新增营业收入。",
+      "source": "ubs"
+    },
+    {
+      "label": "2027 年可重签 GPU",
+      "value": "约 13 万张",
+      "period": "2026-12-01 · 管理层估算",
+      "read": "观察到期设备有多少签下第二份合同、空档多长、实际租金多少。将重签收入与到期合同退出的收入一起算。",
+      "source": "ubs"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-01",
+      "title": "新一笔项目贷款开始推介，指示利差为 SOFR 加 325 个基点",
+      "fact": "CFO 在 UBS 会议上说贷款于前一日开始推介，并估计仅履行既有订单时，2027 年母公司额外所需资本少于 50 亿美元。",
+      "impact": "融资价格首次有了参照。少于 50 亿美元是基于预付款、项目融资和运营兑现的条件估算；最终贷款覆盖率比单看利差更能说明股东还要出多少钱。",
+      "source": "ubs"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "提交第三季度 10-Q，可核对扩建期的现金流与债务",
+      "fact": "公司提交截至 9 月 30 日的季度报告，列示现金流、融资义务和客户集中度。",
+      "impact": "用本期作基线，下一季对照建设支出、预付款、借款和现金余额的变化，观察订单转成现金的速度。",
+      "source": "filing"
+    }
+  ],
+  "signals": [
+    {
+      "date": "2026-12-01",
+      "kind": "交易情绪",
+      "title": "CRWV +6.40%，相对 QQQ +4.60 个百分点",
+      "body": "12 月 1 日美股常规时段收盘较前收盘，QQQ 同期 +1.80%。同日 CFO 在 UBS 会议介绍了贷款推介进度。价格和事件发生在同一天，尚不能据此锁定上涨原因。",
+      "watch": "再看下一次同行公告或公司披露后，相对表现是否延续。",
+      "sources": [
+        "market",
+        "qqq"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "同行与客户",
+      "title": "云厂商自研芯片既争夺推理负载，也可能释放 GPU",
+      "body": "AWS 披露 Anthropic 已使用逾百万颗 Trainium2，OpenAI 对 Trainium 也有未来容量承诺。",
+      "watch": "看 CRWV 客户是否改变 NVIDIA 集群的签约量、续租价格或预付节奏。仅凭替代芯片的部署数量，无法推断 CoreWeave 已流失订单。",
+      "sources": [
+        "aws",
+        "filing"
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "kind": "融资叙事",
+      "title": "同行拿到设备租赁资金，CRWV 的项目贷款还要逐单看",
+      "body": "Apollo 和高盛为 SpaceX 的 GPU 设备租赁安排票据定价，说明大型算力资产有外部融资渠道。两家公司的担保、租期与融资结构不同。",
+      "watch": "等 CRWV 本次 DDTL 签约，对照覆盖率、最终利差、提款条件和母公司追索条款。",
+      "sources": [
+        "apollo",
+        "ubs"
+      ]
+    }
+  ]
+}

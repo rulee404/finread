@@ -1,0 +1,256 @@
+{
+  "name": "SpaceX",
+  "listing": "Nasdaq · SPCX",
+  "sector": "卫星通信、航天与算力",
+  "reviewed": "2026-12-02",
+  "question": "SpaceX 能否更快、更便宜地交付大型 AI 集群，并把机房转成持续收款的资产？",
+  "thesis": "当前最看重地面 AI 数据中心的大规模扩张。需求强只是起点。要让股东从扩张中获益，SpaceX 必须用有优势的成本建成机房，找到愿意长期付费的客户，再让融资、设备交付和收款的时间对得上。",
+  "counter": "若同口径项目看不到成本优势，大客户缩量或行使解约权，或机房延期而租金照付，规模越大，现金流缺口可能越大。",
+  "next": "先跟 12 月 9 日亚利桑那州 Cochise 县许可听证，再看 Anthropic 对 12 月容量交付的确认，以及融资租赁何时起租。",
+  "sources": {
+    "q3": [
+      "SpaceX · Q3 业绩公告",
+      "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf"
+    ],
+    "financing": [
+      "Apollo · GPU 融资定价公告",
+      "https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671"
+    ],
+    "nvidia": [
+      "NVIDIA · 与 SpaceX 联合开发平台",
+      "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
+    ],
+    "call": [
+      "SpaceX · Q3 电话会发言记录",
+      "https://stockanalysis.com/stocks/spcx/transcripts/723936-q3-2026/"
+    ],
+    "pod": [
+      "硅谷101 · 数据中心与算力信用市场",
+      "https://sv101.fireside.fm/274"
+    ],
+    "ant": [
+      "Anthropic · SEC 招股书中的容量协议",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    ],
+    "google": [
+      "SpaceX · SEC 披露的 Google 协议",
+      "https://www.sec.gov/Archives/edgar/data/1181412/000162828026041150/spacexagreementfwp.htm"
+    ],
+    "ag": [
+      "亚利桑那州总检察长 · 延期请求",
+      "https://www.azag.gov/press-release/attorney-general-mayes-urges-cochise-county-delay-vote-proposed-spacex-data-center"
+    ],
+    "permit": [
+      "Cochise 县 · SU26-22 项目与听证",
+      "https://www.cochise.az.gov/1014/Data-Centers"
+    ],
+    "county": [
+      "Cochise 县 · 12 月 1 日表决结果",
+      "https://www.cochise.az.gov/m/newsflash/Home/Detail/461"
+    ],
+    "post": [
+      "X · @XFreeze 原帖",
+      "https://x.com/XFreeze/status/2126568578468241714"
+    ],
+    "interest": [
+      "X · @elonmusk 回应",
+      "https://x.com/elonmusk/status/2126569877221621795"
+    ],
+    "rent": [
+      "X · @elonmusk 谈整块集群租价",
+      "https://x.com/elonmusk/status/2126572259896623544"
+    ],
+    "market": [
+      "SPCX · 历史收盘",
+      "https://finance.yahoo.com/quote/SPCX/history/"
+    ],
+    "qqq": [
+      "QQQ · 历史收盘",
+      "https://finance.yahoo.com/quote/QQQ/history/"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "已安装的铭牌算力容量",
+      "value": "1.7 GW",
+      "period": "2026 Q3 末 · Q2 为 1.4 GW",
+      "read": "单季增加 0.3 GW。下一道关口是能稳定运行的容量，再到客户验收与计费。公司该项披露没有列出实际计费 GW。",
+      "source": "q3"
+    },
+    {
+      "label": "下一年度新增算力目标",
+      "value": "10 GW",
+      "period": "2027 年 · CEO 在 Q3 电话会的判断",
+      "read": "规模指年内新增量。跟踪项目实际通电、机房可用和合同验收，尤其注意管理层对 online 的口径。",
+      "source": "call"
+    },
+    {
+      "label": "AI 分部资本开支",
+      "value": "164.44 亿美元",
+      "period": "2026 Q3 · SI Capex",
+      "read": "上季为 158.28 亿美元。分部包含多种业务，跨季付款和 GPU 采购也影响数值，无法据此反推单个机房每 MW 的造价。",
+      "source": "q3"
+    },
+    {
+      "label": "AI 解决方案及基础设施收入",
+      "value": "70.22 亿美元",
+      "period": "2026 Q3 · 上季 21.94 亿",
+      "read": "包括云服务以及软件等，分部同期并入 Cursor。这条数字用来跟踪商业化方向，独立数据中心的收入与利润仍需等拆分。",
+      "source": "q3"
+    },
+    {
+      "label": "Anthropic 满额交付月费",
+      "value": "约 31 亿美元",
+      "period": "客户招股书 · 预计 2026 年 12 月交齐",
+      "read": "爬坡期另计，全部交付后才适用该月费。两份协议的初始不可撤销期分别到 2027 年 1 月和 3 月，此后可提前 90 天通知终止。",
+      "source": "ant"
+    },
+    {
+      "label": "Google 合同月费",
+      "value": "9.2 亿美元",
+      "period": "SEC 合同 · 足额交付条件",
+      "read": "对应约 11 万张 NVIDIA GPU 等资源。交付不足可能按比例降费或终止。2026 年底后双方均可提前 90 天通知解约。",
+      "source": "google"
+    },
+    {
+      "label": "GPU 设备融资定价",
+      "value": "约 440 亿美元",
+      "period": "2026-11-20 · Apollo 与高盛",
+      "read": "优先及次级票据支持设备租赁。票据定价、承租设备交付和公司现金到账属于不同事项。跟踪交付与起租节奏。",
+      "source": "financing"
+    },
+    {
+      "label": "经营现金流减资本开支",
+      "value": "−349.72 亿美元",
+      "period": "2026 年前九个月 · 简算",
+      "read": "经营现金流 130.97 亿减资本开支 480.69 亿。该缺口需要现金储备或融资覆盖，融资安排与投资收益要分开看。",
+      "source": "q3"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-01",
+      "title": "Cochise 县通过对州总检察长的回函，许可仍待听证",
+      "fact": "县监事会通过回函，规划与分区委员会将审理 SU26-22 特别使用许可。",
+      "impact": "地方争议已有可核对的程序节点，许可证结果和建设排期仍待公布。",
+      "source": "county"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "NVIDIA 与 SpaceX 公布轨道计算平台",
+      "fact": "两家公司联合设计 Kyber Galaxy。每套连接 72 颗 Rubin GPU 和 36 颗 Vera CPU。",
+      "impact": "硬件方案更具体了。商业化判断还需要发射、在轨可靠性、付费客户与单位成本数据。",
+      "source": "nvidia"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "约 440 亿美元 GPU 设备融资完成定价",
+      "fact": "Apollo 与高盛公布优先及次级票据定价，资金用途包括为 SpaceX 购置地面算力设备。",
+      "impact": "设备有了更明确的融资路径。观察设备交付、起租与客户计费是否同步，定价金额应与到账资金分开记。",
+      "source": "financing"
+    },
+    {
+      "date": "2026-11-28",
+      "title": "马斯克回应 Google 增租意向",
+      "fact": "马斯克在 X 回应用户，称 Google 表达过兴趣。",
+      "impact": "已签合同与意向分别记录。出现客户侧确认或新协议后再调整收入预期。",
+      "source": "interest"
+    }
+  ],
+  "thesisDate": "2026-12-02",
+  "pillars": [
+    {
+      "title": "建设成本究竟低多少",
+      "body": "成本远低于同行，是投资判断中最需要验证的假设。马斯克公开强调资本效率，已披露资料仍缺少同口径的项目决算。",
+      "watch": "比较同地区、同代 GPU、同等级供电和冷却的已交付项目。分别算仅机房和含设备的每 MW 投资，同时记录租赁负债。",
+      "sources": [
+        "call",
+        "q3"
+      ]
+    },
+    {
+      "title": "强需求能否带来更多独立客户",
+      "body": "行业嘉宾对算力供需的观察，与 Google、Anthropic 签下的协议互相印证。公开可辨认的大客户集中在少数几家。集团内部 Grok、Cursor 用量与外部租赁的收入质量不同。",
+      "watch": "看第三个具名大客户、老客户续约、实际计费和最低采购约束。若增量一直靠同一买方，还要评估买方的自建与多云选择。",
+      "sources": [
+        "pod",
+        "google",
+        "ant"
+      ]
+    },
+    {
+      "title": "融资条款给股东留下多少回报",
+      "body": "GPU 设备租赁已能调动大额资金。若起租早于客户验收，或承诺租期长于客户锁定期，剩余风险可能由 SpaceX 承担。",
+      "watch": "按季对照集团现金、经营现金流、客户预付、设备租赁与新增债股融资。记录谁担保、何时付款、能否追索和潜在稀释。",
+      "sources": [
+        "financing",
+        "q3",
+        "ant"
+      ]
+    },
+    {
+      "title": "建设速度能否穿过最后一公里",
+      "body": "马斯克在 Q3 电话会判断 2027 年可新增 10 GW 算力。检验它要逐站看到许可、实际接电、设备入场、整群联调和客户验收。",
+      "watch": "按季度记录新增铭牌 MW 与已验收、已计费 MW。用目标日期对照实际进度，将供电、许可和客户侧验证造成的延期分别记录。",
+      "sources": [
+        "call",
+        "q3",
+        "permit"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "date": "2026-12-01",
+      "kind": "政治与许可",
+      "title": "马斯克与民主党人士的分歧，已出现可追踪的许可节点",
+      "body": "民主党籍州总检察长 Kris Mayes 因用水、电网等问题要求推迟投票。县监事会 12 月 1 日批准回函，现场对该行动有支持和反对发言。项目仍待审。",
+      "watch": "跟 12 月 9 日当地听证的表决、附加条件和项目排期。个别官员的行动与民主党全国立场分开记录。",
+      "sources": [
+        "ag",
+        "county",
+        "permit"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "交易情绪",
+      "title": "SPCX −0.30%，相对 QQQ −2.11 个百分点",
+      "body": "12 月 1 日美股常规时段收盘较前收盘，QQQ 同期 +1.80%。当天相对走势偏弱。仅凭价格不足以判断投资者是在交易政治消息、融资还是其他因素。",
+      "watch": "再看下一次同行公告或公司披露后，相对表现是否延续。",
+      "sources": [
+        "market",
+        "qqq"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "X 讨论",
+      "title": "Google 可能追加租用，距离新增订单还有一步",
+      "body": "@XFreeze 推测 Google 最终租用量可能超过 Anthropic。马斯克回复称 Google 表达过增租兴趣，谁会买得更多仍不确定。",
+      "watch": "看 Google 或 SpaceX 是否披露增量 GPU、期限及起租日。目前能核对的是原合同和当事人的公开回复。",
+      "sources": [
+        "post",
+        "interest",
+        "google"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "行业叙事",
+      "title": "大训练集群与零散 GPU 的租价可能分化",
+      "body": "马斯克称，大规模高带宽集群租价上涨，约 5,000 张 GPU 以下的小集群租价下跌，SpaceX 平均租价上升。这是管理层所见。",
+      "watch": "找同代 GPU、同地理区域、整群规模和相近租期的已成交合同或客户交叉披露。",
+      "sources": [
+        "rent",
+        "pod"
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-12-02",
+      "note": "本版将地面 AI 数据中心列为首要驱动。上版以 Starlink 订阅与 AI 业务共同覆盖资本开支为主线。"
+    }
+  ]
+}

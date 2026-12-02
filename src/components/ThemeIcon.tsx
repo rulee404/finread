@@ -276,7 +276,7 @@ function SpaceIcon({ size }: { size: number }) {
           cx={s.x}
           cy={s.y}
           r="1"
-          fill="#f59e0b"
+          fill="#bd516c"
           opacity="0.3"
           style={{
             animation: `space-star 3s ease-in-out ${s.d}s infinite`,
@@ -290,7 +290,7 @@ function SpaceIcon({ size }: { size: number }) {
         cy="42"
         rx="26"
         ry="10"
-        stroke="#f59e0b"
+        stroke="#bd516c"
         strokeWidth="0.6"
         opacity="0.15"
         transform="rotate(-20 40 42)"
@@ -302,7 +302,7 @@ function SpaceIcon({ size }: { size: number }) {
         cy="42"
         rx="22"
         ry="8"
-        stroke="#fbbf24"
+        stroke="#e58ba1"
         strokeWidth="0.5"
         opacity="0.1"
         transform="rotate(15 40 42)"
@@ -319,7 +319,7 @@ function SpaceIcon({ size }: { size: number }) {
           repeatCount="indefinite"
         />
       </circle>
-      <circle cx="40" cy="42" r="14" stroke="#f59e0b" strokeWidth="0.8" opacity="0.2">
+      <circle cx="40" cy="42" r="14" stroke="#bd516c" strokeWidth="0.8" opacity="0.2">
         <animate
           attributeName="r"
           values="14;16;14"
@@ -340,7 +340,7 @@ function SpaceIcon({ size }: { size: number }) {
           {/* Rocket body */}
           <path
             d="M0,-6 L2,-2 L2,3 L0,5 L-2,3 L-2,-2 Z"
-            fill="#fbbf24"
+            fill="#e58ba1"
             opacity="0.9"
           />
           {/* Flame */}
@@ -360,7 +360,7 @@ function SpaceIcon({ size }: { size: number }) {
 
       {/* Small moon */}
       <g style={{ transformOrigin: "40px 42px", animation: "space-orbit 12s linear reverse infinite" }}>
-        <circle cx="62" cy="42" r="3" fill="#d97706" opacity="0.5">
+        <circle cx="62" cy="42" r="3" fill="#a13250" opacity="0.5">
           <animate
             attributeName="opacity"
             values="0.3;0.6;0.3"
@@ -372,8 +372,8 @@ function SpaceIcon({ size }: { size: number }) {
 
       <defs>
         <radialGradient id="space-planet-grad" cx="40%" cy="35%">
-          <stop offset="0%" stopColor="#fbbf24" />
-          <stop offset="100%" stopColor="#b45309" />
+          <stop offset="0%" stopColor="#e58ba1" />
+          <stop offset="100%" stopColor="#7d253d" />
         </radialGradient>
       </defs>
     </svg>

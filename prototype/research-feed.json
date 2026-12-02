@@ -1,0 +1,152 @@
+{
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "ms",
+      "name": "摩根士丹利",
+      "focus": "美股盈利修正、机构仓位与科技资本开支",
+      "url": "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market",
+      "englishName": "Morgan Stanley"
+    },
+    {
+      "id": "bofa",
+      "name": "美银全球研究",
+      "focus": "信用市场、资金流及基金经理调查的公开披露",
+      "url": "https://business.bofa.com/en-us/content/market-strategies-insights.html",
+      "englishName": "BofA Global Research"
+    },
+    {
+      "id": "nomura",
+      "name": "野村",
+      "focus": "亚洲半导体供需、日元与跨资产交易",
+      "url": "https://www.nomuraconnects.com/articles/",
+      "englishName": "Nomura"
+    },
+    {
+      "id": "psh",
+      "name": "潘兴广场",
+      "focus": "Bill Ackman 管理体系下上市基金 PSH 的投资逻辑、组合披露与净值",
+      "url": "https://pershingsquareholdings.com/company-reports/letters-to-shareholders/",
+      "englishName": "Pershing Square Holdings"
+    },
+    {
+      "id": "ubs",
+      "name": "瑞银",
+      "focus": "全球财富管理首席投资办公室的跨资产观点和情景假设",
+      "url": "https://www.ubs.com/global/en/wealth-management/insights/chief-investment-office/market-insights.html",
+      "englishName": "UBS"
+    },
+    {
+      "id": "gs",
+      "name": "高盛",
+      "focus": "盈利、AI 投资和股票策略。主经纪商多空敞口另查原始报告",
+      "url": "https://www.goldmansachs.com/insights",
+      "englishName": "Goldman Sachs"
+    }
+  ],
+  "items": [
+    {
+      "source": "bofa",
+      "date": "2026-12-01",
+      "title": "美银预计 2027 年标普 500 盈利增长 14%，看好部分 AI 债券",
+      "note": "其年末指数目标为 7,800 点。美银的基准预测假设 AI 投资持续，信用团队把 AI 相关债券列为值得重新评估的机会。套用到数据中心运营商，还要比较各自的利差、交付与回款。",
+      "kind": "美银发布稿 · PR Newswire 分发",
+      "url": "https://www.prnewswire.com/news-releases/bofa-global-research-sees-steady-global-economic-growth-in-2027-boosted-by-continued-strong-ai-capex-302954207.html",
+      "reader": {
+        "slug": "bofa-2027-outlook",
+        "title": "2027 年标普 500 每股盈利预计增长 14%",
+        "intro": "美银把持续的 AI 投资列入基准情景，给出标普 500 年末 7,800 点的目标。十组问答展开了团队对利率、信用和大宗商品的判断。",
+        "originalTitle": "BofA Global Research Sees Steady Global Economic Growth in 2027, Boosted by Continued Strong AI Capex",
+        "byline": "美银全球研究团队 · Candace Browning 等",
+        "edition": "公开发布稿正文全译",
+        "scope": "美银署名发布稿的研究正文及全部十组问答，另附发布机构介绍。",
+        "topic": "宏观与信用",
+        "epsForecast": 14
+      }
+    },
+    {
+      "source": "ms",
+      "date": "2026-11-30",
+      "title": "Mike Wilson 认为，仓位和盈利预期已经反映了相当大的悲观情绪",
+      "note": "据 Wilson 的估算，市场一度隐含 2027 年盈利下降约 6%，其团队预测增长 14%。他称对冲基金净杠杆接近历史低位，讲话未披露可复算的敞口数值与样本。",
+      "kind": "策略师讲话 · 官网逐字稿",
+      "url": "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/stock-market-caution-to-conviction-play-offense-mike-wilson",
+      "reader": {
+        "slug": "ms-market-conviction",
+        "title": "卖压减轻，Mike Wilson 判断美股已见阶段低点",
+        "intro": "Mike Wilson 解释了他如何区分第一次反弹和低点回测，以及什么样的盈利预期让他愿意承担风险。",
+        "originalTitle": "From Market Caution to Conviction",
+        "byline": "Mike Wilson · 首席投资官兼首席美国股票策略师",
+        "edition": "公开讲话全文译",
+        "scope": "据 Thoughts on the Market 官网当期逐字稿翻译，保留演讲者第一人称。",
+        "topic": "美股策略"
+      }
+    },
+    {
+      "source": "gs",
+      "date": "2026-11-19",
+      "title": "高盛预计标普 500 盈利增长 11%，关注折旧开始侵蚀 AI 投资的利润贡献",
+      "note": "美国股票策略师 Ben Snider 估算，AI 资本开支贡献了 2026 年标普每股盈利增量的约一半。随着开支增速放缓、折旧累积，他预计这股推动力将在 2027 年减弱。",
+      "kind": "高盛研究 · 官网摘要",
+      "url": "https://www.goldmansachs.com/insights/articles/us-stocks-predicted-to-extend-historic-rally-as-gains-moderate",
+      "reader": {
+        "slug": "gs-earnings-outlook",
+        "title": "折旧成本上升，2027 年标普 500 盈利增速料放缓至 11%",
+        "intro": "AI 投资贡献了今年标普每股盈利增量的约一半。高盛测算，下一步要看供给增加、利润率和折旧如何改变这个数字。",
+        "originalTitle": "US Stocks Are Predicted to Extend Their Historic Rally as Gains Moderate",
+        "byline": "高盛执行办公室 · 据首席美国股票策略师 Ben Snider 团队研究",
+        "edition": "官网解读正文全译",
+        "scope": "译自高盛执行办公室对策略研究的公开解读，涵盖全部正文和情景测算。",
+        "topic": "盈利与估值",
+        "epsForecast": 11
+      }
+    },
+    {
+      "source": "ubs",
+      "date": "2026-11-18",
+      "title": "瑞银列出检验 AI 投资回报的三个信号",
+      "note": "全球财富管理 CIO 在年度展望中关注云收入能否继续增长、企业部署是否达预期，以及客户是否增加 AI 支出。若算力投资持续快于回报，供应商的现金流和定价能力值得复核。",
+      "kind": "瑞银署名报告 · 核读公开转载 PDF",
+      "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20261118-ubs-year-ahead-2027.html",
+      "copy": "https://theideafarm.com/wp-content/uploads/2026/11/ubs-year-ahead-2027-sustaining-resilience.pdf"
+    },
+    {
+      "source": "nomura",
+      "date": "2026-11-13",
+      "title": "野村观察到，AI 芯片的产能竞争已经传导到亚洲消费电子价格",
+      "note": "按野村的统计，亚洲消费电子价格 9 月同比上涨 5.8%。它把部分涨价归因于存储产能转向 AI，提示跟踪电脑、手机等终端能否承受更贵的零部件。5.8% 对应消费电子这一分项。",
+      "kind": "野村研究 · 官网原文",
+      "url": "https://www.nomuraconnects.com/focused-thinking-posts/chipflation-asias-new-inflation-wildcard/",
+      "reader": {
+        "slug": "nomura-chipflation",
+        "title": "AI 挤占存储产能，亚洲电脑涨价快于手机",
+        "intro": "同一轮芯片短缺，韩国电脑价格同比涨了 27.4%，手机涨了 8.3%。野村从物料成本、库存和采购合同解释这个差距。",
+        "originalTitle": "Chipflation: Asia’s New Inflation Wildcard",
+        "byline": "Sonal Varma、Si Ying Toh · 亚洲经济研究",
+        "edition": "官网解读正文全译",
+        "scope": "译自 Nomura Connects 公开文章，覆盖研究要点及正文。原图表和底层研究入口见英文原文。",
+        "topic": "半导体与通胀"
+      }
+    },
+    {
+      "source": "psh",
+      "date": "2026-11-02",
+      "title": "Ackman 的基金追问，云厂商花出去的钱何时变成回报",
+      "note": "PSH 三季度组合信汇总微软、Meta、亚马逊和 Alphabet 指引，估算四家公司 2026 年总资本开支约为 7,400 亿美元，并引用当时的市场共识，预计 2027 年超过 1 万亿美元。口径包含四家公司全部资本开支。",
+      "kind": "PSH 投资者信 · 官方 PDF",
+      "url": "https://assets.pershingsquareholdings.com/wp-content/uploads/2026/11/03160731/PSH-Portfolio-Summary-1.pdf"
+    }
+  ],
+  "furtherReading": [
+    {
+      "name": "SemiAnalysis",
+      "focus": "GPU 集群、网络和算力成本，部分深度研究需要订阅。",
+      "url": "https://semianalysis.com/"
+    },
+    {
+      "name": "橡树资本 · Howard Marks 备忘录",
+      "focus": "信用周期、融资条件与风险定价。",
+      "url": "https://www.oaktreecapital.com/insights/memos"
+    }
+  ]
+}

@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dashboard": "node prototype/build.mjs",
+    "predev": "npm run dashboard",
+    "prebuild": "npm run dashboard"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",

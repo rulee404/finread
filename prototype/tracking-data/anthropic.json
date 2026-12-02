@@ -1,0 +1,274 @@
+{
+  "name": "Anthropic",
+  "listing": "Nasdaq · ANT",
+  "sector": "企业 AI 与模型服务",
+  "reviewed": "2026-12-02",
+  "question": "Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？",
+  "thesis": "Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。",
+  "counter": "若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。",
+  "next": "下一份财报看新增收入金额、老客户扩张和算力费用率。下一次模型更新后，用同一批真实任务复测成功率、延迟、重试次数和每项成功任务的成本。",
+  "sources": {
+    "prospectus": [
+      "SEC · 最终招股书",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    ],
+    "ipo": [
+      "Anthropic · IPO 交割公告",
+      "https://www.anthropic.com/news/ipo-close"
+    ],
+    "aws": [
+      "AWS · Trainium 公告",
+      "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+    ],
+    "pricing": [
+      "Claude · API 价目与缓存计费",
+      "https://platform.claude.com/docs/en/about-claude/pricing"
+    ],
+    "science": [
+      "Anthropic · AI for Science 项目",
+      "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions"
+    ],
+    "google": [
+      "Google · Workspace 中的 Gemini",
+      "https://workspace.google.com/solutions/ai/"
+    ],
+    "openai": [
+      "OpenAI · 企业 AI 使用研究",
+      "https://openai.com/index/the-state-of-enterprise-ai-2025-report/"
+    ],
+    "grok": [
+      "xAI / Grok · 模型、工具与价格",
+      "https://docs.grok.com/developers/models"
+    ],
+    "market": [
+      "ANT · 历史收盘",
+      "https://finance.yahoo.com/quote/ANT/history/"
+    ],
+    "qqq": [
+      "QQQ · 历史收盘",
+      "https://finance.yahoo.com/quote/QQQ/history/"
+    ],
+    "cache": [
+      "Requesty · 开发者账单样本",
+      "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+    ],
+    "discussion": [
+      "Hacker News · 原帖与讨论",
+      "https://news.ycombinator.com/item?id=50717029"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "季度确认收入",
+      "value": "169.56 亿美元",
+      "period": "2026 Q3 · 公司披露",
+      "read": "Q1 为 47.31 亿，Q2 为 115.55 亿美元。Q2 环比 +144.2%，Q3 为 +46.7%。较高基数解释了部分减速，不过两个季度的绝对新增收入也从 68.24 亿降至 54.01 亿美元。",
+      "source": "prospectus"
+    },
+    {
+      "label": "净收入留存率",
+      "value": "约 900%",
+      "period": "截至 2026-09-30 · 公司定义",
+      "read": "一年前同季有收入的合格客户，本季收入约为当时的九倍。按季度收入同比比较，排除 Pro、Max、Ultra 固定价个人订阅。这个口径尚不能分辨编程和非编程分别贡献多少。",
+      "source": "prospectus"
+    },
+    {
+      "label": "开放式工程任务成功率",
+      "value": "约 90%",
+      "period": "2026 年 9 月 · 公司内部评测",
+      "read": "公司在缺少明确规格、需工程师判断的内部任务上，九个月提升约 50 个百分点。后续看固定任务集上的独立复测，再看同样改善能否在非编程客户处重复。",
+      "source": "prospectus"
+    },
+    {
+      "label": "算力及基础设施费用",
+      "value": "98.63 亿美元",
+      "period": "2026 Q3 · 收入占比 58.2%",
+      "read": "Q2 为 55.58 亿美元，占收入 48.1%。这项费用合计训练、推理等支出，费用率上升约 10.1 个百分点。下一季看临时高价算力和长期容量交付情况。",
+      "source": "prospectus"
+    },
+    {
+      "label": "同类任务的客户成本",
+      "value": "约下降 40%",
+      "period": "Opus 5.5 相对 Opus 5 · 公司测算",
+      "read": "公司将下降归因于定价与效率共同变化。若首次成功率改善，同样工作也可能需要更少 token。这个数字衡量客户支出，公司实际节省多少另待披露。",
+      "source": "prospectus"
+    },
+    {
+      "label": "经调整经营利润率",
+      "value": "14.53%",
+      "period": "2026 Q3",
+      "read": "Q2 为 19.34%。Q3 GAAP 经营亏损 5.67 亿美元。两种口径一起观察，避免漏掉非现金费用与股权稀释。",
+      "source": "prospectus"
+    },
+    {
+      "label": "公司取得的发行毛款",
+      "value": "约 1,176 亿美元",
+      "period": "2026-11-20 · 交割",
+      "read": "公司公开发行部分约 916 亿美元，另有 260 亿美元同步私募，均为扣费前金额。跟踪这笔资金能覆盖多少未来算力付款。",
+      "source": "ipo"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-01",
+      "title": "AWS 披露 Claude 已运行在逾 100 万颗 Trainium2 上",
+      "fact": "AWS 在发布面向推理的新芯片时披露了既有部署规模。",
+      "impact": "已有大规模替代硬件路径。判断利润率能否改善，要等同类工作负载的单位成本或公司财报体现。",
+      "source": "aws"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "IPO 与同步私募完成交割",
+      "fact": "公司以每股 83 美元完成公开发行，七家产业伙伴以同价认购 Class N 股。",
+      "impact": "算力扩张获得资金缓冲。接下来要看融资带来的容量、收入和现金回报能否抵消稀释。",
+      "source": "ipo"
+    },
+    {
+      "date": "2026-10-28",
+      "title": "科研扩展项目提供非编程场景的观察样本",
+      "fact": "Anthropic 公布 20 家参与方，并为研究者提供免费使用额度。",
+      "impact": "从机构预算、续约与实际付费分辨试用和商业采用。",
+      "source": "science"
+    }
+  ],
+  "thesisDate": "2026-12-02",
+  "pillars": [
+    {
+      "title": "收入增长的下一站",
+      "body": "编程已经证明有人愿意为完成工作付费。Q2、Q3 分别新增 68.24 亿和 54.01 亿美元季度收入。下一段增长可能来自编程继续渗透，也可能来自 Cowork 在知识工作中的重复使用。",
+      "watch": "看同一客户是否从研发扩展到财务、运营等部门，有没有付费续约、扩席或持续 API 消耗。科研等新场景先核对免费额度与付费预算。",
+      "sources": [
+        "prospectus",
+        "science"
+      ]
+    },
+    {
+      "title": "每一代模型能留下多少利润",
+      "body": "模型越快换代，收回训练成本的时间可能越短。推理越便宜也有两种去向：公司留作利润，或通过降价传给客户。后者需要足够多的新任务才能补回差额。",
+      "watch": "按模型代际看有效售价、直接推理成本、利用率和付费寿命。上一代留在低价层继续服务、或研究成果被下一代复用，都会改变回收期。",
+      "sources": [
+        "prospectus",
+        "pricing"
+      ]
+    }
+  ],
+  "economics": [
+    {
+      "title": "每百万 token 的贡献利润",
+      "body": "用同一模型、相同输入输出比例下的实收收入，减去服务这些 token 的直接推理成本。订阅收入应按实际用量分摊，并考虑批处理、缓存、折扣和重试。",
+      "watch": "目前可查 API 标价；逐模型实收均价和服务成本缺少配套披露。",
+      "sources": [
+        "pricing",
+        "prospectus"
+      ]
+    },
+    {
+      "title": "每瓦能做多少有价值的工作",
+      "body": "固定模型质量和延迟，测成功任务数 ÷ 机房用电量（次/kWh）。再乘每项成功任务的贡献利润，得到美元/kWh。每瓦吞吐量用 token/s/W 表示，机房功耗要含冷却。",
+      "watch": "同一任务同时记输入、输出与重试。芯片标称功率、签约 GW 和云厂商性能宣传均不足以算出 Anthropic 的实际每度电回报。",
+      "sources": [
+        "aws",
+        "prospectus"
+      ]
+    },
+    {
+      "title": "训练投资何时回本",
+      "body": "逐代累计推理贡献利润，首次覆盖可归属训练及研发投入时达到盈亏平衡。生命周期 ROI 可按（累计贡献利润 − 可归属训练投入）÷ 可归属训练投入估算。",
+      "watch": "待核对单代训练支出、上线到迁移的时间、老模型留存及跨代共用成本。当前公开数据不足以给出可信的百分比。",
+      "sources": [
+        "prospectus"
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "title": "Anthropic · 从开发工具切入",
+      "body": "Claude Code 是获得高强度使用的入口，Claude 又可通过多家云厂商触达企业。",
+      "watch": "能否从工程团队扩到其他付费部门，并在云渠道费用后保留利润。",
+      "sources": [
+        "prospectus"
+      ]
+    },
+    {
+      "title": "Google · 从已有办公席位切入",
+      "body": "Gemini 可以直接进入 Gmail、Docs 等既有工作流程；Google 同时拥有云与 TPU。",
+      "watch": "当 AI 随办公产品提供时，客户是否仍愿为独立 Claude 产品再付一份钱。",
+      "sources": [
+        "google",
+        "prospectus"
+      ]
+    },
+    {
+      "title": "OpenAI · 从通用助手切入",
+      "body": "ChatGPT 的个人入口与企业产品相通。OpenAI 的企业使用研究披露了可重复工作流的使用增长。",
+      "watch": "比较双方在同一企业流程的付费留存、每项成功任务成本和分发渠道。厂商自报用量的分母可能不同。",
+      "sources": [
+        "openai"
+      ]
+    },
+    {
+      "title": "xAI / Grok · 从实时信息切入",
+      "body": "Grok 可用 X 搜索获取实时讨论，也可通过 API 向开发者提供服务。",
+      "watch": "实时信息优势能否转成研究、客服等企业任务的长期订单，再观察竞争是否压低行业售价。",
+      "sources": [
+        "grok"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "date": "2026-12-01",
+      "kind": "开发者情绪",
+      "title": "编程用户开始比较暂停工作后的账单",
+      "body": "Requesty 用自身路由样本研究缓存失效后的额外付费。Hacker News 讨论中，有人关心不同配置的缓存时长，也有人质疑单一渠道样本的代表性。",
+      "watch": "观察独立团队能否复现，以及客户是否因此更换默认模型。该讨论只能说明开发者关注使用成本。",
+      "sources": [
+        "cache",
+        "discussion",
+        "pricing"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "交易情绪",
+      "title": "ANT +4.05%，相对 QQQ +2.25 个百分点",
+      "body": "12 月 1 日美股常规时段收盘较前收盘，QQQ 同期 +1.80%。市场当天给予 ANT 更强的价格表现，单日涨幅无法归因于模型发布或芯片消息。",
+      "watch": "再看下一次同行公告或公司披露后，相对表现是否延续。",
+      "sources": [
+        "market",
+        "qqq"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "行业叙事",
+      "title": "自研芯片既帮助 Claude，也帮助竞争对手",
+      "body": "AWS 披露 Claude 已运行在逾 100 万颗 Trainium2 上，OpenAI 也承诺自 2027 年起使用 2 GW Trainium 容量。一个是部署颗数，一个是未来容量。",
+      "watch": "同类任务的真实成本下降后，看降价幅度、毛利改善和用量增长分别落到谁身上。",
+      "sources": [
+        "aws"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "kind": "应用叙事",
+      "title": "科研已有机构尝试，付费转化尚待验证",
+      "body": "Anthropic 扩大 AI for Science，列出 20 家基金会、机构和研究团体。该计划包含免费 Claude 额度，现有证据支持真实应用探索。",
+      "watch": "留意机构披露独立采购预算、重复用量或续约，才有依据上调这一场景的收入预期。",
+      "sources": [
+        "science"
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-12-02",
+      "note": "本版把增长拆为编程与下一种高频工作流，并把模型全生命周期的算力回报列为第二条主线。"
+    }
+  ],
+  "rivalsIntro": "四家的优势落在不同环节。当前我更看好 Claude 把工程团队的高频使用转成企业预算。若办公代理成为下一个大市场，Google 的办公席位与 OpenAI 的通用入口就更值得重估。Grok 的机会在实时信息密集的任务。谁能赢下一份续约，要看相同质量和延迟下的总账单、实际成功率，以及客户换模型有多难。",
+  "essay": {
+    "id": "stock-anthropic-essay",
+    "title": "Claude 赚到的下一美元，从哪里来？"
+  }
+}
