@@ -76,7 +76,7 @@ export const groups = [
       [['2026-09',172.6]],[['SIA／WSTS · 9 月全球销售','https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/']],
       '以十亿美元计。WSTS 汇总的全球销售采用三个月移动平均，SIA 于 11 月 3 日发布。9 月较 8 月增长 7.9%。该口径涵盖全行业。',{cadence:'月',unit:' 十亿美元',digits:1}),
   ]},
-  { id:'cta-holdings', section:'flows', title:'CTA 管理期货策略 · 已披露仓位', metrics:[
+  { id:'cta-holdings', section:'flows', title:'跨资产基金持仓 · Simplify 管理期货 ETF', metrics:[
     metric('cta-treasury','10 年期美债期货','Simplify 管理期货 ETF（CTA）持有的 2027 年 3 月美债期货空头。',
       [[ctaDate,-10097]],[simplify],'持仓表合约 TYH7。负号为空头，按合约张数记录。反映这一只基金收盘时的仓位，不能外推到全市场 CTA。',{unit:' 张',digits:0}),
     metric('cta-brent','布伦特原油期货','同一只 CTA 基金持有的 2027 年 2 月布伦特原油期货多头。',

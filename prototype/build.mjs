@@ -65,6 +65,29 @@ function feature(id, label, context) {
   return `<a class="feature" href="#${id}"><span>${escape(label)}</span><strong>${escape(valueOf(item))}</strong><small>${asOf(item)} · ${escape(context)}</small></a>`;
 }
 const sections = [['flows','资金面与市场情绪'],['ai','AI 产业链'],['macro','宏观经济']];
+const cta = JSON.parse(read('./cta-watch.json'));
+function ctaSource([label, url]) {
+  if (new URL(url).protocol !== 'https:') throw new Error('CTA 来源网址无效');
+  return `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>`;
+}
+function ctaBoard() {
+  const { readings, scenario, fund } = cta;
+  const cards = readings.map(item => `<div><h4>${escape(item.label)}</h4><strong>${escape(item.value)}</strong>
+    <small>${escape(item.date)} · ${escape(item.dateType)}</small><p>${escape(item.note)}</p>${ctaSource(item.source)}</div>`).join('');
+  const cases = scenario.cases.map(([path, flow]) => `<div><dt>${escape(path)}</dt><dd>${escape(flow)}</dd></div>`).join('');
+  const amount = usd => (usd > 0 ? '+' : '') + number(usd / 10000, 1);
+  const rows = fund.positions.map(([name, ticker, contracts, usd]) => `<tr><th scope="row">${escape(name)} <small>${escape(ticker)}</small></th><td>${contracts > 0 ? '+' : ''}${contracts}</td><td>${amount(usd)}</td></tr>`).join('');
+  const total = fund.positions.reduce((sum, position) => sum + position[3], 0);
+  return `<section class="board cta-watch" id="cta-equity"><h3>趋势跟踪 CTA · 股票仓位与潜在买卖</h3>
+    <p class="board-note">趋势策略随价格信号调整股指期货仓位。即使仍在净做空，回补也会带来买盘。资料核对至 ${escape(cta.checked)}。</p>
+    <div class="cta-readings">${cards}</div>
+    <details class="quote-method"><summary>交易台情景 · ${escape(scenario.period)}（历史）</summary>
+    <p>${escape(scenario.note)}</p><dl class="cta-cases" aria-label="历史一周资金流估算，美元">${cases}</dl>${ctaSource(scenario.source)}</details>
+    <details class="quote-method"><summary>管理期货基金实盘 · FMF · ${escape(fund.date)}</summary>
+    <p>First Trust 披露的五笔美国股指期货名义敞口合计 ${amount(total)} 万美元。正数为多头，负数为空头。统计范围仅限该基金这五笔合约。</p>
+    <table><thead><tr><th scope="col">指数与合约</th><th scope="col">张数</th><th scope="col">名义敞口（万美元）</th></tr></thead><tbody>${rows}</tbody></table>${ctaSource(fund.source)}</details></section>`;
+}
+
 function gpuComparison() {
   const rows = gpuQuotes.map(quote => {
     const bPrice = '$' + number(quote.b200,2);
@@ -83,7 +106,7 @@ function section([id,title]) {
     + (group.id === 'cta-holdings' ? '<p class="board-note">下列仓位选自 Simplify 管理期货 ETF（CTA）的基金持仓表，方向和张数均可核对。</p>' : '')
     + '<div class="colheads metric-grid" aria-hidden="true"><span>指标</span><span>简要解释</span><span>最新读数</span><span>较前值</span><span>近期趋势</span><span>统计期</span></div>'
     + group.metrics.map(entry).join('\n') + '</div>').join('\n');
-  return '<section class="market-panel" id="' + id + '" aria-labelledby="' + id + '-title"><h2 id="' + id + '-title">' + title + '</h2>' + (id === 'ai' ? gpuComparison() : '') + boards + '</section>';
+  return '<section class="market-panel" id="' + id + '" aria-labelledby="' + id + '-title"><h2 id="' + id + '-title">' + title + '</h2>' + (id === 'flows' ? ctaBoard() : id === 'ai' ? gpuComparison() : '') + boards + '</section>';
 }
 for (const item of all) {
   if (!item.summary?.trim() || !item.more?.trim() || !item.series.length || !item.sources.length) throw new Error('指标缺少已核读数、说明或来源 ' + item.id);
@@ -99,7 +122,7 @@ const html = `<!doctype html>
 <main class="wrap"><div class="view" id="home"><div class="intro"><h1>美股投资观察</h1><p>数据快照 <time datetime="2026-12-02">2026.12.02</time> · 北京时间</p></div>
 ${homeEditorial}<div class="market-head" id="market"><h2>市场指标</h2></div>
 <div class="features" aria-label="重点指标">
-${feature('sp-cftc','标普 500 期货 · 杠杆基金净仓','CFTC 周度持仓')}
+<a class="feature" href="#cta-equity"><span>${escape(cta.readings[0].label)}</span><strong>${escape(cta.readings[0].value)}</strong><small>${escape(cta.readings[0].date)} · CTA 模型触发日</small></a>
 ${feature('fear-greed','市场情绪 · 恐惧与贪婪','CNN · 恐惧')}
 ${feature('core-cpi-mom','通胀 · 核心 CPI 环比','BLS · 季调')}
 <a class="feature" href="#gpu-prices"><span>算力 · H100 成交基准</span><strong>$${number(gpuQuotes[0].h100,2)} <em>/ 卡时</em></strong><small>${gpuQuotes[0].date} · Ornn</small></a>

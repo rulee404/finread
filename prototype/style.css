@@ -393,3 +393,18 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .essay-table tr>:first-child { text-align:left }
 .essay-table thead { background:var(--shade) }
 .essay-table figcaption { margin-top:7px; color:var(--muted); font-size:12px }
+
+.cta-readings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:0 17px 16px }
+.cta-readings>div { border-top:2px solid var(--ink); padding-top:9px }
+.cta-watch h4 { margin:0; font-size:14px }
+.cta-readings strong { display:block; font-size:25px; color:var(--wine) }
+.cta-readings small,.cta-watch th small { color:var(--muted); font-weight:400 }
+.cta-readings p { margin:5px 0; line-height:1.75 }
+.cta-watch a { font-size:12px }
+.cta-cases { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:9px 0 }
+.cta-cases>div { padding:8px; background:var(--shade) }
+.cta-cases dd { margin:0; font-weight:650 }
+.cta-watch table { width:100%; min-width:0; border-collapse:collapse; margin:8px 0 }
+.cta-watch th,.cta-watch td { padding:6px; border-bottom:1px solid var(--rule); text-align:right }
+.cta-watch tr>:first-child { text-align:left }
+@media(max-width:720px){.cta-readings { grid-template-columns:1fr; padding-inline:12px }.cta-watch th small { display:block }}

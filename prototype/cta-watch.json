@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-02",
+  "readings": [
+    {
+      "label": "野村 · 标普 500 趋势信号",
+      "value": "空转多",
+      "date": "2026-11-23",
+      "dateType": "触发日",
+      "note": "标普收盘重回 7,043 点上方，野村 12 个月趋势模型转多。模型估计当次触发对应标普期货约 161 亿美元、纳指期货约 24 亿美元买盘。该点位适用于当次模型。",
+      "source": ["智通财经转述野村 · 11 月 24 日", "https://longbridge.com/en/news/306563985"]
+    },
+    {
+      "label": "瑞银 · 全球股票净敞口",
+      "value": "约 −18%",
+      "date": "2026-12-02",
+      "dateType": "转述日",
+      "note": "RIA 引述瑞银称，趋势 CTA 全球股票配置降到年内低位。公开转述未列模型统计日、百分比分母或美国分项；文中 46% 和低波动下逾 1,000 亿美元的潜在买盘属于波动率控制基金。",
+      "source": ["RIA 署名评论 · 瑞银估算", "https://realinvestmentadvice.com/resources/blog/warren-buffett-1930-2026/"]
+    }
+  ],
+  "scenario": {
+    "period": "2026 年 11 月 23 日当周",
+    "note": "高盛交易台当时估计趋势 CTA 的美国股票仓位约净空 190 亿美元。下表是当周股票买卖情景，公开报道未交代各情景涨跌幅及资金流地域拆分。该预测窗口已结束。",
+    "cases": [["上涨", "卖出 286 亿"], ["横盘", "卖出 658 亿"], ["下跌", "卖出 806 亿"]],
+    "source": ["11 月 23 日公开报道及来源", "https://ceoeconomy.com/article/goldman-cta-selling-hedge-fund-leverage-nov-2026"]
+  },
+  "fund": {
+    "date": "2026-12-01",
+    "source": ["First Trust · 基金持仓表", "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMF"],
+    "positions": [["标普 500", "ESZ6", -12, -4449150], ["纳斯达克 100", "NQZ6", 5, 2756325], ["道琼斯工业指数", "DMZ6", 8, 2039200], ["标普中盘 400", "FAZ6", -18, -6585300], ["罗素 2000", "RTYZ6", -54, -7481970]]
+  }
+}
