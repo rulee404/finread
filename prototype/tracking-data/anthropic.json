@@ -2,7 +2,7 @@
   "name": "Anthropic",
   "listing": "Nasdaq · ANT",
   "sector": "企业 AI 与模型服务",
-  "reviewed": "2026-12-02",
+  "reviewed": "2026-12-03",
   "question": "Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？",
   "thesis": "Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。",
   "counter": "若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。",
@@ -55,6 +55,26 @@
     "discussion": [
       "Hacker News · 原帖与讨论",
       "https://news.ycombinator.com/item?id=50717029"
+    ],
+    "awsfactories": [
+      "AWS · 客户机房中的 Claude 与 OpenAI",
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+    ],
+    "awsagents": [
+      "AWS · Claude Managed Agents 预览与收费",
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"
+    ],
+    "awsant": [
+      "AWS · Claude 本地部署与具名客户意向",
+      "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"
+    ],
+    "googlelive": [
+      "Google · Gemini 4 Live 与翻译发布",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    ],
+    "openaiusage": [
+      "OpenAI · 企业前沿模型使用研究",
+      "https://openai.com/index/the-demand-for-frontier-intelligence"
     ]
   },
   "metrics": [
@@ -109,6 +129,20 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-01",
+      "title": "Claude Managed Agents 在 14 个 AWS 区域预览",
+      "fact": "AWS 原始公告列出 14 个区域，并说明该服务不另收费，客户支付所用 Claude 模型和 AWS 资源费用。本条为 12 月 3 日补录。",
+      "impact": "Agent 编排费与模型消费分开。基础设施用量可能增加，仍要核实优惠后实际消耗、任务成功率与贡献利润。",
+      "source": "awsagents"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Claude 经 AWS AI Factories 进入客户自有机房",
+      "fact": "AWS 宣布通过 Bedrock 在客户机房提供 Claude；客户提供空间和电力，AWS 部署并运营基础设施。Akbank、Forlex 与 Petrobras 表达了应用或探索意向，尚无该公告可确认的合同金额。",
+      "impact": "受监管企业多了一条部署路径。需要从意向走到付费上线、续约和同质量任务成本，再判断新增收入与利润。",
+      "source": "awsant"
+    },
     {
       "date": "2026-12-01",
       "title": "AWS 披露 Claude 已运行在逾 100 万颗 Trainium2 上",
@@ -216,6 +250,18 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-02",
+      "kind": "竞争与分发",
+      "title": "语音与企业流程成为下一轮付费竞争入口",
+      "body": "Google 发布 Gemini 4 Live 与翻译模型，开发者端可预览，企业 API 仍为即将提供。OpenAI 的企业样本显示 4 月 20 日至 11 月 22 日人均周前沿模型请求增至 3.5 倍，总请求增至 1.4 倍。后者是厂商自报使用量。",
+      "watch": "用相同成功率、延迟和任务集比较 Claude 与同行的总成本；观察非编程企业的实付扩容和续约，不能把竞品用量增长直接当作 Claude 流失。",
+      "sources": [
+        "googlelive",
+        "openaiusage",
+        "awsant"
+      ]
+    },
     {
       "date": "2026-12-01",
       "kind": "开发者情绪",

@@ -2,7 +2,7 @@
   "name": "CoreWeave",
   "listing": "Nasdaq · CRWV",
   "sector": "GPU 云与数据中心",
-  "reviewed": "2026-12-02",
+  "reviewed": "2026-12-03",
   "question": "2027 年建设高峰里，长期订单能否支撑项目融资，并留下股东现金回报？",
   "thesis": "客户签长约后，预付款与项目贷款可以先覆盖部分设备和建设资金。机房按时通电、客户验收并开始付费，合同才逐步变成偿债现金。首份合同结束后，旧 GPU 若能迅速续租，设备便有机会在同一笔前期投入上再赚一轮。",
   "counter": "如果交付或预付款推迟，利息和设备款仍会到期。即使订单增长，更低的项目贷款覆盖率、更高的利差或旧卡空置都可能迫使母公司增发，摊薄每股回报。",
@@ -35,6 +35,18 @@
     "qqq": [
       "QQQ · 历史收盘",
       "https://finance.yahoo.com/quote/QQQ/history/"
+    ],
+    "loanbook": [
+      "Bloomberg · 项目贷款认购进展（匿名知情人士）",
+      "https://www.bloomberg.com/news/articles/2026-12-02/coreweave-speeds-4-3-billion-loan-sale-as-orders-top-8-billion"
+    ],
+    "qureight": [
+      "CoreWeave · Qureight 医疗影像客户公告",
+      "https://www.coreweave.com/news/coreweave-to-power-qureights-chest-imaging-foundation-model-for-lung-and-heart-disease-research"
+    ],
+    "awsfactories": [
+      "AWS · 模型进入客户机房",
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
     ]
   },
   "metrics": [
@@ -84,6 +96,20 @@
   "updates": [
     {
       "date": "2026-12-01",
+      "title": "Qureight 选择 CoreWeave 训练 3D 胸部影像基础模型",
+      "fact": "CoreWeave 的具名客户公告称 Qureight 选择其云平台及 NVIDIA H100 支持肺部和心脏疾病影像模型开发。未披露合同额、GPU 数量、期限或已确认收入。本条为 12 月 3 日补录。",
+      "impact": "客户类型扩展到医疗影像，有助于检验客户多元化与旧卡用途；金额缺失，不能据此上调集团收入预测。",
+      "source": "qureight"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "媒体称 43 亿美元项目贷款认购逾 80 亿，尚待最终成交",
+      "fact": "Bloomberg 署名报道援引匿名知情人士称，43 亿美元芯片抵押融资认购超过 80 亿美元，收簿提前五小时至 12 月 3 日美东中午。当前可核原文尚未确认最终签约、定价及提款。",
+      "impact": "订单簿支持这笔项目的融资可得性；认购意向、签约额度和可用现金仍是不同节点。继续核对贷款覆盖率、母公司追索权和首笔提款。",
+      "source": "loanbook"
+    },
+    {
+      "date": "2026-12-01",
       "title": "新一笔项目贷款开始推介，指示利差为 SOFR 加 325 个基点",
       "fact": "CFO 在 UBS 会议上说贷款于前一日开始推介，并估计仅履行既有订单时，2027 年母公司额外所需资本少于 50 亿美元。",
       "impact": "融资价格首次有了参照。少于 50 亿美元是基于预付款、项目融资和运营兑现的条件估算；最终贷款覆盖率比单看利差更能说明股东还要出多少钱。",
@@ -98,6 +124,28 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-02",
+      "kind": "同行与客户",
+      "title": "客户机房也能运行闭源模型，GPU 云需要比较完整服务成本",
+      "body": "AWS 宣布 Claude 与 OpenAI 模型可经 AI Factories 在客户自己的机房推理，客户提供空间和电力，AWS 负责部署运营。公告未披露对 CoreWeave 合同的调整。",
+      "watch": "关注客户采购的增量负载、续租与预付款；在同地区、同模型和同质量下比较网络、运维及资金成本。",
+      "sources": [
+        "awsfactories",
+        "filing"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "风险与管理层口径",
+      "title": "NVIDIA 可中断容量安排已结束，CFO 称当前无容量兜底",
+      "body": "12 月 1 日 UBS 会议文字记录中，CFO 称 2025 年与 NVIDIA 签署的 60 亿美元可中断容量合同已 fully interrupted，相关容量已重新分配其他客户，当前没有 NVIDIA 数据中心容量 backstop。本次未核会议原声，作为管理层转录补录。",
+      "watch": "已重新分配不等于违约或失去同额收入。核对后续客户披露、到期容量占用率和融资文件，检验风险是否由真实付费客户承担。",
+      "sources": [
+        "ubs",
+        "filing"
+      ]
+    },
     {
       "date": "2026-12-01",
       "kind": "交易情绪",
