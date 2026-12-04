@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "sources": [
     {
       "id": "ms",
@@ -45,6 +45,22 @@
     }
   ],
   "items": [
+    {
+      "source": "gs",
+      "date": "2026-12-03",
+      "title": "高盛预计印度盈利增速升至 15%，提出低 AI 暴露市场的分散化情景",
+      "note": "据 Amorita Goel、Sunil Koul 团队研究，MSCI India 盈利预计从 2026 年增长 11% 升至 2027、2028 年各 15%；NIFTY 50 年末 2027 目标 28,500，基点为 11 月 27 日的 25,607。其逻辑依赖内需及外资回流、北亚 AI 盈利增速放缓；油价及可能加息是反证，前瞻市盈率基准情景预计收缩 2–3%。均为机构预测，不是已实现回报。",
+      "kind": "高盛执行办公室 · 官网研究解读",
+      "url": "https://www.goldmansachs.com/insights/articles/why-indian-stocks-may-help-diversify-global-portfolios-in-2027"
+    },
+    {
+      "source": "ms",
+      "date": "2026-12-02",
+      "title": "摩根士丹利：芯片许可约束从销售延伸到远程算力使用，须区分已出台规则与拟议立法",
+      "note": "公共政策研究主管 Ariana Salvatore 认为，更严格许可可能推迟芯片部署，电力和许可已齐备的数据中心相对稀缺。Federal Register 官方记录确认远程访问临时最终规则于 11 月 19 日生效，涉及向 D:5 国家及澳门总部公司供应大量算力的境外机房，并列出推荐系统等豁免。她讨论的 Remote Access Security Act、MATCH Act 和海外机房税仍是不同概率的未来路径。12 月 2 日 10:00 美东讲话为本次补核，非本日新法规。",
+      "kind": "策略师讲话 · 官网逐字稿",
+      "url": "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/us-china-tech-controls-ai-chips-ariana-salvatore"
+    },
     {
       "source": "bofa",
       "date": "2026-12-01",

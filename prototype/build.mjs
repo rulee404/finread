@@ -119,7 +119,7 @@ const html = `<!doctype html>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(read('../public/favicon.svg'))}">
 <style>${read('./style.css')}</style></head>
 <body id="top"><header><div class="wrap bar"><a class="brand" href="#home">Fin<span>Read</span></a><nav aria-label="站点导航"><a href="#home">首页</a><a href="#daily">每日动态</a><a href="#research">研报站</a><a href="#stocks">个股跟踪</a><a href="#weekly">周报与计划</a><a href="#portfolio">公开持仓</a></nav></div></header>
-<main class="wrap"><div class="view" id="home"><div class="intro"><h1>美股投资观察</h1><p>数据快照 <time datetime="2026-12-03">2026.12.03</time> · 北京时间</p></div>
+<main class="wrap"><div class="view" id="home"><div class="intro"><h1>美股投资观察</h1><p>数据快照 <time datetime="2026-12-04">2026.12.04</time> · 北京时间</p></div>
 ${homeEditorial}<div class="market-head" id="market"><h2>市场指标</h2></div>
 <div class="features" aria-label="重点指标">
 <a class="feature" href="#cta-equity"><span>${escape(cta.readings[0].label)}</span><strong>${escape(cta.readings[0].value)}</strong><small>${escape(cta.readings[0].date)} · CTA 模型触发日</small></a>

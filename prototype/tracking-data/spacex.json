@@ -2,7 +2,7 @@
   "name": "SpaceX",
   "listing": "Nasdaq · SPCX",
   "sector": "卫星通信、航天与算力",
-  "reviewed": "2026-12-03",
+  "reviewed": "2026-12-04",
   "question": "SpaceX 能否更快、更便宜地交付大型 AI 集群，并把机房转成持续收款的资产？",
   "thesis": "当前最看重地面 AI 数据中心的大规模扩张。需求强只是起点。要让股东从扩张中获益，SpaceX 必须用有优势的成本建成机房，找到愿意长期付费的客户，再让融资、设备交付和收款的时间对得上。",
   "counter": "若同口径项目看不到成本优势，大客户缩量或行使解约权，或机房延期而租金照付，规模越大，现金流缺口可能越大。",
@@ -71,6 +71,18 @@
     "googlecampus": [
       "Google · 乔治亚州新机房投资",
       "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/"
+    ],
+    "mergertalks": [
+      "Reuters · 董事长谈合并进展（正式分发）",
+      "https://www.unionleader.com/news/nation-world/update-2-tesla-spacex-yet-to-agree-on-mega-merger-306e2bd5"
+    ],
+    "openaigrok": [
+      "Reuters · Grok Build保留模型供应（正式分发）",
+      "https://www.channelnewsasia.com/business/openai-reverses-plan-cut-spacex-owned-grok-build-access-its-models-6600696"
+    ],
+    "grokbuild": [
+      "SpaceXSI · Grok Build官方产品页",
+      "https://grok.com/build"
     ]
   },
   "metrics": [
@@ -132,6 +144,20 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-02",
+      "title": "Grok Build与OpenAI达成继续提供模型的新协议",
+      "fact": "Reuters于12月3日正式分发称双方12月2日宣布新协议，保留原Cursor平台的OpenAI模型并扩大Astra使用，新增输出用途保障，财务条款未披露。",
+      "impact": "缓解模型供应中断风险，有利于开发者选择；平台收入、自有Grok模型使用与OpenAI模型采购成本分别核对。",
+      "source": "openaigrok"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Tesla董事长称合并谈判有进展，尚未达成协议",
+      "fact": "Reuters正式分发报道Denholm在12月3日股东会称双方特别委员会及顾问谈判有进展，但尚未达协议，也不保证能达成。换股比例和最终条款未披露。",
+      "impact": "把圣诞节前宣布的媒体时间目标与正式协议分开。下一核对换股比、稀释、独立委员会和股东审批，不能提前计入协同利润。",
+      "source": "mergertalks"
+    },
     {
       "date": "2026-12-01",
       "title": "Cochise 县通过对州总检察长的回函，许可仍待听证",
@@ -204,6 +230,27 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-04",
+      "kind": "审批与工期",
+      "title": "Cochise staff建议附13项条件批准，表决仍待听证",
+      "body": "本次取得县政府新增staff findings：建议附13项条件批准SU26-22，但尚无正式决定，不保证供电，也不授权立即施工。页面未列精确更新日，12月4日为本次核对日期，首次发布时间未知。",
+      "watch": "12月9日14:00亚利桑那当地／北京时间12月10日05:00听证，核表决、最终条件、接网、施工及客户验收。",
+      "sources": [
+        "permit"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "交易情绪",
+      "title": "SPCX −0.81%，相对 QQQ −1.69 个百分点",
+      "body": "12月3日美股完整正盘收盘较前收盘，SPCX收于138.74美元，QQQ同期+0.89%。同口径正盘量比0.65。价格和相对表现来自Longbridge只读正盘序列，并以公开历史行情交叉核对；单日涨跌不证明资金净流向或具体新闻因果。",
+      "watch": "将下一次已核经营披露与同日相对表现、同口径量能一起比较；不把盘后报价或不同交易日涨跌混入。",
+      "sources": [
+        "market",
+        "qqq"
+      ]
+    },
     {
       "date": "2026-12-02",
       "kind": "客户与供给",
