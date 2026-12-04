@@ -12,6 +12,10 @@
       "SpaceX · Q3 业绩公告",
       "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf"
     ],
+    "q3filing": [
+      "SpaceX · SEC Q3 10-Q",
+      "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+    ],
     "financing": [
       "Apollo · GPU 融资定价公告",
       "https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671"
@@ -141,6 +145,29 @@
       "period": "2026 年前九个月 · 简算",
       "read": "经营现金流 130.97 亿减资本开支 480.69 亿。该缺口需要现金储备或融资覆盖，融资安排与投资收益要分开看。",
       "source": "q3"
+    }
+  ],
+  "monetization": [
+    {
+      "label": "超级智能分部收入",
+      "value": "75.60 亿美元",
+      "period": "2026 Q3 · 环比约 +195%",
+      "read": "增长来自云服务覆盖完整季度、新合同、Cursor 并表以及 Grok 与 X 订阅增加。分部还包含广告收入。",
+      "source": "q3filing"
+    },
+    {
+      "label": "Cursor 并表收入",
+      "value": "6.08 亿美元",
+      "period": "2026 年 8 月中旬交割至 9 月末",
+      "read": "从并购交割日起计入合并收入，已包含在超级智能分部收入中。",
+      "source": "q3filing"
+    },
+    {
+      "label": "Grok 独立收入",
+      "value": "未单列",
+      "period": "2026 Q3 · SEC 10-Q",
+      "read": "公司披露 Grok 与 X 的订阅收入增加。跟踪 Grok 的单独收入、API 付费用量和订阅转化，有助于衡量模型商业化进展。",
+      "source": "q3filing"
     }
   ],
   "updates": [

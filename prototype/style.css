@@ -379,6 +379,22 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 }
 
 .stock-section-intro { max-width:76ch; margin:4px 0 14px; line-height:1.8 }
+.ramp-company { margin:18px 0 0 }
+.ramp-company h3 { font-size:16px; margin-bottom:4px }
+.ramp-table { width:100%; border-collapse:collapse; background:var(--paper); font-size:14px }
+.ramp-table caption { text-align:left; padding-bottom:6px; color:var(--muted); font-size:12px }
+.ramp-table th,.ramp-table td { padding:8px 12px; border-block-end:1px solid var(--rule); text-align:left; vertical-align:middle }
+.ramp-table thead { background:var(--shade); font-size:12px }
+.ramp-values { display:flex; flex-wrap:wrap; gap:0 5px }
+.ramp-values span { white-space:nowrap }
+.ramp-missing,.ramp-note { color:var(--muted); font-size:12px }
+.ramp-note { max-width:88ch; margin-top:8px }
+.ramp-links { display:flex; gap:4px 14px; flex-wrap:wrap; margin-top:8px; font-size:12px }
+@media(max-width:720px){
+  .ramp-table { font-size:12px }
+  .ramp-table th,.ramp-table td { padding:6px }
+  .stock-section .stock-metrics strong { font-size:16px }
+}
 .stock-essay-link { display:inline-block; margin:12px 0 0; font-weight:650; border-bottom:1px solid var(--accent) }
 .thesis-reader { max-width:790px; margin:30px auto 60px; padding:0 clamp(0px,2vw,24px) }
 .thesis-reader .essay-meta { margin:22px 0 8px; color:var(--wine); font-size:13px }

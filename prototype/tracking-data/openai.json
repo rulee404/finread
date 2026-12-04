@@ -1,0 +1,93 @@
+{
+  "name": "OpenAI",
+  "listing": "未上市 · 公司观察",
+  "sector": "ChatGPT、企业 AI 与模型 API",
+  "reviewed": "2026-12-04",
+  "question": "ChatGPT 的用户规模能否持续转化为订阅、企业和 API 收入？",
+  "thesis": "ChatGPT 已验证消费者付费需求。企业版、开发者 API 和广告让同一套模型进入更多预算。增长能否持续，要看客户在编程、办公等任务上是否反复付费，以及算力成本增长能否低于收入增长。",
+  "counter": "若年化收入停滞，企业客户转向账单更低的模型，或付费用量增长主要靠折扣支撑，新增收入对算力支出的覆盖就会减弱。",
+  "next": "跟踪 Q4 确认收入、12 月末年化收入、企业续约与扩单、免费用户广告贡献，以及每项成功任务的收费和成本。",
+  "sources": {
+    "historical": ["Financial Times · 过往财务数据报道", "https://www.ft.com/content/e15b0d7e-ff6b-4f16-ba7a-4068feddb828"],
+    "firstHalf": ["WSJ · Q2 收入报道", "https://www.wsj.com/tech/ai/openais-second-quarter-sales-show-tepid-growth-compared-with-anthropic-5cb42998"],
+    "interview": ["Yahoo Finance · CFO 采访", "https://finance.yahoo.com/video/openai-cfo-q3-was-a-blockbuster-quarter-as-revenue-jumped-50-223012490.html"],
+    "cfo": ["OpenAI · CFO 年化收入回顾", "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/"],
+    "november": ["WSJ · 12 月 4 日报道", "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56"]
+  },
+  "metrics": [
+    {
+      "label": "季度收入",
+      "value": "约 100 亿美元",
+      "period": "2026 Q3 · CFO 采访",
+      "read": "环比约增 50%。CFO 称企业业务环比翻倍，消费者业务约增 20%。",
+      "source": "interview"
+    },
+    {
+      "label": "年化收入",
+      "value": "约 500 亿美元",
+      "period": "2026-11 末 · 媒体报道",
+      "read": "与 CFO 透露的 9 月末年化收入大致持平。11 月读数和内部预期的差距来自媒体援引知情人士。",
+      "source": "november"
+    }
+  ],
+  "monetization": [
+    {
+      "label": "历史全年收入",
+      "value": "37 亿 → 约 131 亿美元",
+      "period": "2024 → 2025 · 媒体查阅财务资料",
+      "read": "对应各年度确认的收入。后续可用公开招股书核对。",
+      "source": "historical"
+    },
+    {
+      "label": "上半年季度收入",
+      "value": "57 亿 → 67 亿美元",
+      "period": "2026 Q1 → Q2 · 媒体报道",
+      "read": "季度实际收入。Q2 比 Q1 增长约 18%。",
+      "source": "firstHalf"
+    },
+    {
+      "label": "第三季度收入",
+      "value": "约 100 亿美元",
+      "period": "2026 Q3 · CFO 采访",
+      "read": "企业业务环比约翻倍，消费者业务约增长 20%。",
+      "source": "interview"
+    },
+    {
+      "label": "历史年化收入",
+      "value": "20 亿 → 60 亿 → 超 200 亿美元",
+      "period": "2023 → 2024 → 2025 · 公司披露",
+      "read": "年化运行率以当时的经营速度推算，和对应年份的累计实际收入分别列示。",
+      "source": "cfo"
+    },
+    {
+      "label": "近两次年化收入",
+      "value": "均约 500 亿美元",
+      "period": "2026-09 末 → 11 月末",
+      "read": "9 月基数见 CFO 采访。11 月读数及相对第四季度内部预期低近 20% 的说法来自 WSJ 报道，比较口径为当时的年化收入与内部预期。",
+      "source": "november"
+    },
+    {
+      "label": "ChatGPT 广告年化收入",
+      "value": "约 30 亿美元",
+      "period": "截至 2026-12-04 报道",
+      "read": "WSJ 转述公司给出的广告业务年化读数。",
+      "source": "november"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-04",
+      "title": "11 月末年化收入低于内部第四季度预期",
+      "fact": "WSJ 援引知情人士称，11 月末年化收入约 500 亿美元，低于第四季度内部预期近 20%。",
+      "impact": "重点核对 12 月末年化收入与 Q4 实际确认收入，再看企业业务增长能否持续。",
+      "source": "november"
+    },
+    {
+      "date": "2026-11-10",
+      "title": "CFO 披露 Q3 企业业务环比翻倍",
+      "fact": "CFO 在采访中表示，第三季度末年化收入接近 500 亿美元，企业业务销售环比约翻倍。",
+      "impact": "编程和企业代理带来新的付费场景。后续观察同一批企业客户的续约和支出。",
+      "source": "interview"
+    }
+  ]
+}

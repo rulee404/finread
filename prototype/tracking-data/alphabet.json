@@ -1,0 +1,75 @@
+{
+  "name": "Alphabet / Google",
+  "listing": "Nasdaq · GOOGL / GOOG",
+  "sector": "Google Cloud、Gemini、搜索与广告",
+  "reviewed": "2026-12-04",
+  "question": "Gemini 能否扩大云与订阅收入，同时维持搜索广告的赚钱能力？",
+  "thesis": "Alphabet 能通过 Gemini API、云基础设施、TPU、订阅和搜索广告变现。云业务率先体现 AI 需求。股东回报还取决于 AI 搜索的单次查询收入，以及云毛利能否覆盖持续增加的基础设施投入。",
+  "counter": "若 AI Mode 查询占比上升而变现率改善缓慢，或第三方算力和新增折旧持续压低云利润率，AI 使用量增长对利润和现金流的拉动可能减弱。",
+  "next": "逐季跟踪云 AI 收入、TPU 系统销售、Gemini Enterprise 扩单、AI Mode 单次查询变现，以及资本开支后的自由现金流。",
+  "sources": {
+    "q3": ["Alphabet · 2026 Q3 财报会", "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/"]
+  },
+  "metrics": [
+    {
+      "label": "Google Cloud 季度收入",
+      "value": "307 亿美元",
+      "period": "2026 Q3 · 同比 +103%",
+      "read": "AI 基础设施、AI 解决方案、核心云服务与 TPU 系统共同贡献。公司尚未单列 Gemini 模型销售收入。",
+      "source": "q3"
+    },
+    {
+      "label": "Gemini App 月活",
+      "value": "10 亿",
+      "period": "2026 Q3 财报会 · 管理层口径",
+      "read": "衡量产品触达。下一步对照付费转化和 Gemini Enterprise 客户扩张。",
+      "source": "q3"
+    }
+  ],
+  "monetization": [
+    {
+      "label": "Google Cloud 收入",
+      "value": "约 152 亿 → 307 亿美元",
+      "period": "2025 Q3 → 2026 Q3 · 公司披露",
+      "read": "覆盖 AI 和非 AI 云业务。公司尚未单列 Gemini 模型收入。",
+      "source": "q3"
+    },
+    {
+      "label": "云 AI 收入",
+      "value": "数百亿美元量级",
+      "period": "2026 年前三季度 · 财报会",
+      "read": "管理层披露的是云 AI 的收入量级，包含 AI 基础设施和解决方案。",
+      "source": "q3"
+    },
+    {
+      "label": "Gemini Enterprise 既有客户支出",
+      "value": "至上年同期 4 倍以上",
+      "period": "2026 Q3 财报会 · 上年同期已使用的客户",
+      "read": "衡量这批客户在 Google Cloud 的支出扩张。",
+      "source": "q3"
+    },
+    {
+      "label": "Gemini App 月活",
+      "value": "10 亿",
+      "period": "2026 Q3 财报会 · 公司披露",
+      "read": "衡量用户触达。付费转化率和单用户收入需另行跟踪。",
+      "source": "q3"
+    },
+    {
+      "label": "AI Mode 查询变现",
+      "value": "低于传统搜索",
+      "period": "2026 Q3 财报会 · 管理层说明",
+      "read": "管理层将查询结构变化和 AI Mode 较低的当前变现水平列为搜索增长的影响因素。",
+      "source": "q3"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-10-28",
+      "title": "Google Cloud 收入翻倍，AI Mode 查询增长",
+      "fact": "Alphabet 报告 Google Cloud 收入 307 亿美元，同比增长 103%。管理层同时表示，AI Mode 的变现水平仍低于传统搜索。",
+      "impact": "云 AI 收入和搜索单次查询变现分别决定新增收入与现有利润的变化。",
+      "source": "q3"
+    }
+  ]
+}
