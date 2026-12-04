@@ -1,6 +1,27 @@
+import { readFileSync } from 'node:fs';
 import { dailyCompanyWatch } from './tracking.mjs';
 import { researchHomeLead } from './research.mjs';
 export { researchPage } from './research.mjs';
+
+const dailyIssue = {
+  id: 'daily-2026-12-04',
+  date: '2026-12-04',
+  title: 'OpenAI 年化收入低于预期，AI 用量还能换来多少收入？',
+  summary: '从企业 Token 账单、四家模型公司的收入与 2027 年增长情景，推演算力租赁如何转成现金回报。',
+};
+const dailyIssueBody = readFileSync(new URL('./daily-reports/ai-monetization-2026-12-04.html', import.meta.url), 'utf8');
+const dailyIssueDate = `<time datetime="${dailyIssue.date}">${dailyIssue.date}</time>`;
+const dailyIssueReader = `<article class="view reader-page" id="${dailyIssue.id}" data-parent="daily">
+  <a class="breadcrumb" href="#daily">← 日报</a>
+  <div class="reader-heading"><div class="publication-meta">${dailyIssueDate}<span>FinRead · AI 产业链</span></div>
+    <h1>${dailyIssue.title}</h1>
+    <p>OpenAI 11 月末年化收入低于内部预期。同期 Ramp 企业样本的模型用量增加，支出却下降。四家公司的披露提供了理解这种分化的线索。</p>
+  </div>
+  <div class="journal-text daily-story">${dailyIssueBody}
+    <div class="reader-end"><a href="#daily">返回日报 ↑</a><a href="#ramp-token-watch">查看模型指标 →</a></div>
+  </div>
+</article>`;
+
 const news = [
   ['12.03','融资','CoreWeave 贷款指示利差下调 25 个基点','彭博署名分发稿称，43 亿美元拟议贷款利差从基准加 325 降至加 300 个基点，认购超过 100 亿美元。最终文件、可提款条件和实际现金仍需分别核验。','stock-crwv-updates'],
   ['12.03','航天','Tesla 与 SpaceX 仍未达成合并协议','Tesla 董事长在股东会上称谈判取得进展，但不能保证达成。换股比例、少数股东利益与治理条款仍待披露。','stock-spacex-updates'],
@@ -14,11 +35,16 @@ const news = [
   ['11.30','信用','美国高收益债利差回到 360 个基点','前一个观测值为 368 个基点。低评级企业相对美债的利息补偿收窄了 8 个基点。','oas'],
   ['11.25','情绪','AAII 调查里，看空者仍多于看多者','37.1% 的受访者看涨，45.4% 看跌，差距为 8.3 个百分点。调查问的是未来六个月。','aaii-spread'],
 ];
-function timeline(compact) {
-  return '<ol class="timeline">' + news.slice(0,compact?3:news.length).map(([date,tag,title,body,id])=>'<li><time>'+date+'</time><div><small>'+tag+'</small><a class="news-title" href="#'+id+'">'+title+'</a>'+(compact?'':'<p>'+body+'</p><a class="text-link" href="#'+id+'">看趋势与来源 →</a>')+'</div></li>').join('') + '</ol>';
+function timeline() {
+  const items = news.map(([date,tag,title,body,id]) => `<li><time>${date}</time><div>
+    <small>${tag}</small><a class="news-title" href="#${id}">${title}</a>
+    <p>${body}</p><a class="text-link" href="#${id}">看趋势与来源 →</a>
+  </div></li>`);
+  return `<ol class="timeline">${items.join('')}</ol>`;
 }
 export const homeEditorial = `<div class="editorial-grid">${researchHomeLead}
-<aside class="digest"><div class="block-title"><h2>每日动态</h2><a href="#daily">全部动态 →</a></div>${timeline(true)}</aside></div>
+<aside class="digest"><div class="block-title"><h2>日报</h2><a href="#daily">全部日报 →</a></div>
+<ol class="timeline"><li><time datetime="${dailyIssue.date}">${dailyIssue.date.slice(5).replace('-', '.')}</time><div><small>AI 产业链</small><a class="news-title" href="#${dailyIssue.id}">${dailyIssue.title}</a></div></li></ol></aside></div>
 <div class="home-shortcuts"><a href="#weekly"><strong>本周仓位计划</strong><span>调仓条件与上周复盘 →</span></a><a href="#portfolio"><strong>公开持仓</strong><span>持仓快照与逐笔成交 →</span></a><a href="#challenge"><strong>5 万美元挑战</strong><span>独立组合与交易记录 →</span></a></div>`;
 const enterpriseEarnings = `<section class="content-panel" id="enterprise-earnings"><h2>12 月 2 日 · 企业 AI 的收入与现金检验</h2>
 <p><b>Snowflake FY2027 第三季度</b>：产品收入 16.817 亿美元，同比增长 45%；净收入留存率从上季 126% 升至 129%。全年产品收入指引从 60.70 亿上调到 62.32 亿美元。经营现金流 1.701 亿减现金资本支出 0.043 亿，简单自由现金流约 1.658 亿美元；公司调整后口径为 1.818 亿美元。GAAP 营业利润率为 −12.9%，调整后为 16.6%。<a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm" target="_blank" rel="noopener noreferrer">SEC 业绩公告 ↗</a></p>
@@ -28,7 +54,17 @@ const dec03Evidence = `<section class="content-panel" id="dec03-public-evidence"
 <p><b>Cloudflare</b>把全面后量子密码迁移从 2029 年提前到 2027 年，计划 2027 年第一季度发行后量子 MTC 证书；公司称目前 73% 的浏览器连接已使用后量子加密。升级继续免费，尚无新增合同金额或收入指引。<a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener noreferrer">公司原文 ↗</a></p>
 <p>12 月 2 日 ONCD、NSA 与 CISA 联合声明称，近期先进 AI 研究影响部分现用密码的安全性；当前评估不构成即时、广泛威胁。声明未公开足以独立复现的技术细节，不能将风险升级解读为密码已经普遍破解。<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" target="_blank" rel="noopener noreferrer">政府原文 ↗</a></p>
 <p><b>11 月 ISM 服务业</b>从 54.5 升至 55.8，新订单从 55.9 升至 61.9，就业从 51.4 降至 48.9，价格指数由 73.0 降至 68.5 但仍表示上涨。光纤、存储、变压器等仍列短缺；行业问卷不能直接归为某家公司的新增订单。<a href="https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html" target="_blank" rel="noopener noreferrer">ISM 署名原始分发稿 ↗</a></p></section>`;
-export const dailyPage = '<section class="view content-page" id="daily"><h1>每日动态</h1><p class="deck">按观测日回看市场变化，每条动态都可以追到数据来源。</p><div class="content-panel"><h2>2026 年 11 月 — 12 月</h2>'+timeline(false)+'</div>'+dec03Evidence+enterpriseEarnings+dailyCompanyWatch+'</section>';
+export const dailyPage = `<section class="view content-page" id="daily">
+  <h1>日报</h1>
+  <article class="content-panel daily-feature">
+    <div class="publication-meta">${dailyIssueDate}<span>AI 产业链</span></div>
+    <h2><a href="#${dailyIssue.id}">${dailyIssue.title}</a></h2>
+    <p>${dailyIssue.summary}</p>
+    <a class="text-link" href="#${dailyIssue.id}">阅读全文 →</a>
+  </article>
+  <div class="content-panel"><h2>往期市场简讯</h2>${timeline()}</div>
+  ${dec03Evidence}${enterpriseEarnings}${dailyCompanyWatch}
+</section>${dailyIssueReader}`;
 export const weeklyPage = `<section class="view content-page" id="weekly"><h1>周报与仓位计划</h1><p class="deck">把操作条件提前写下来，下一期对照实际成交和判断偏差。</p>
 <div class="content-panel"><div class="block-title"><h2>本周仓位变动计划</h2><small>11 月 30 日 — 12 月 6 日</small></div><p>本周暂无已公开计划。</p>
 <details class="plan-editor"><summary>编辑本机草稿</summary><form id="plan"><label>准备调整的仓位<input name="allocation" placeholder="标的或板块、当前占比、目标占比"></label><label>什么条件下行动<input name="trigger" placeholder="记录可核验的价格、数据或事件"></label><label>什么变化会让计划失效<input name="cancel" placeholder="判断失效或放弃操作的条件"></label><label>执行后复盘<textarea name="review" placeholder="实际成交、偏离计划的原因"></textarea></label><div><button>保存本机草稿</button> <output id="saved" aria-live="polite"></output></div></form></details></div>
