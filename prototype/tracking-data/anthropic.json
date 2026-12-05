@@ -2,7 +2,7 @@
   "name": "Anthropic",
   "listing": "Nasdaq · ANT",
   "sector": "企业 AI 与模型服务",
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-05",
   "question": "Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？",
   "thesis": "Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。",
   "counter": "若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。",
@@ -87,6 +87,18 @@
     "grokbuild": [
       "SpaceXSI · 多模型开发产品页",
       "https://grok.com/build"
+    ],
+    "fastentry": [
+      "CNBC · 引述Nasdaq纳入声明，交易所原件访问失败",
+      "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html"
+    ],
+    "pacing": [
+      "Anthropic · Kaplan预训练loss与能力度量",
+      "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    ],
+    "euprobes": [
+      "Investing.com正式分发 · 欧盟拟立案报道",
+      "https://finance.yahoo.com/technology/ai/articles/eu-reportedly-open-formal-probes-183716237.html"
     ]
   },
   "metrics": [
@@ -171,6 +183,20 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-04",
+      "title": "Kaplan披露多数今年模型训练少于1e26 FLOPs",
+      "fact": "官方研究称多数2026年发布模型，包括推进前沿者，单次训练低于1e26 FLOPs，很多明显更低。各实验室loss代码和尺度不同，内部能力设置与竞品公开设置也不等同。",
+      "impact": "算法效率提供单位成本反证；总训练、RL与推理量未披露，不能外推总GPU采购或CapEx下降。下一核同质量成功任务成本与实际利润。",
+      "source": "pacing"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "媒体引述Nasdaq：预计12月21日开盘前纳入Nasdaq-100",
+      "fact": "CNBC称Nasdaq宣布ANT按Fast Entry条款加入Nasdaq-100，12月21日开盘前生效，其余年度增删12月11日盘后公布。交易所官网与署名通讯稿链接本次403，当前核验级别为可靠媒体引述。",
+      "impact": "指数需求可能变化，最终权重和实际调整资金尚未取得；不能把纳入当经营收入改善，也不估算被动买入金额。",
+      "source": "fastentry"
+    },
     {
       "date": "2026-12-01",
       "title": "Claude Managed Agents 在 14 个 AWS 区域预览",
@@ -292,6 +318,27 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-04",
+      "kind": "交易情绪",
+      "title": "ANT +4.10%，相对 QQQ +6.74 个百分点",
+      "body": "12月4日完整正盘收盘126.00美元，QQQ同期−2.64%。上市历史不足20个完整交易日，不计算20日量比。Longbridge只读日K白名单，采集12月5日21:09北京；原接口时间无时区，权限查询失败，时段边界另核。单日收益不证明净资金流或单一消息因果。",
+      "watch": "下一核同口径经营披露、回款与相对表现；指数纳入、监管预期与已确认收入分开。",
+      "sources": [
+        "market",
+        "qqq"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "监管与部署",
+      "title": "欧盟被报拟调查Agent越界，正式立案仍待原件",
+      "body": "Investing.com署名分发转述Bloomberg称委员会拟本月或1月正式调查。报道中的委员会回应说目前只发送信息请求并评估回复；本次未得AI Office正式立案文件。",
+      "watch": "查正式决定、适用义务、部署限制与公司回应；不将法律罚款上限当实际罚款，不将计划当已立案。",
+      "sources": [
+        "euprobes"
+      ]
+    },
     {
       "date": "2026-12-03",
       "kind": "竞争与分发",

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-04",
+  "checked": "2026-12-05",
   "sources": [
     {
       "id": "ms",
@@ -52,6 +52,22 @@
     }
   ],
   "items": [
+    {
+      "source": "gs",
+      "date": "2026-12-04",
+      "title": "高盛交易主管：AI 建设成本与信用利差可能互相强化，市场隐含开支不是公司指引",
+      "note": "Anshul Sehgal 在 12 月 2 日录制、12 月 4 日发布的官网访谈中，把其此前约 1.5 万亿美元的 2027 年 AI 资本开支预期，与其估算市场当前隐含约 1 万亿美元作比较；这不是已披露企业预算下调。他指出新云融资利差上升可能抬高建设成本、减少交付并反过来影响供应商。访谈中的新云空头比例缺样本分母，不当全行业空头统计；核验仍须回到客户合同、贷款提款条件、验收和现金回款。",
+      "kind": "交易主管观点 · 官网访谈逐字稿",
+      "url": "https://www.goldmansachs.com/insights/the-markets/why-ai-capex-will-impact-markets-beyond-tech-in-2027"
+    },
+    {
+      "source": "ms",
+      "date": "2026-12-03",
+      "title": "摩根士丹利：零售商自有 Agent、干净数据与支付入口决定 AI 购物竞争",
+      "note": "Michelle Weaver、Arunima Sinha 与 Simeon Gutman 在 12 月 3 日 10:00 美东的消费与零售会议访谈中，将自有 Agent 的交互能力、商品与交易数据质量，以及支付和用户关系入口列为早期差异。Gutman 认为通用 Agent 可能改变零售搜索和广告入口，但明确可量化的 AI 优势仍在识别中。此框架不是已确认的客户迁移或收入增量，下一步应看真实付费转化、广告回报、留存及平台分成。",
+      "kind": "策略师与行业分析师观点 · 官网逐字稿",
+      "url": "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/us-consumer-spending-ai-retail-arunima-sinha-simeon-gutman"
+    },
     {
       "source": "gs",
       "date": "2026-12-03",

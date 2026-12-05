@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-05",
   "readings": [
     {
       "label": "野村 · 标普 500 趋势信号",
@@ -7,7 +7,10 @@
       "date": "2026-11-23",
       "dateType": "触发日",
       "note": "标普收盘重回 7,043 点上方，野村 12 个月趋势模型转多。模型估计当次触发对应标普期货约 161 亿美元、纳指期货约 24 亿美元买盘。该点位适用于当次模型。",
-      "source": ["智通财经转述野村 · 11 月 24 日", "https://longbridge.com/en/news/306563985"]
+      "source": [
+        "智通财经转述野村 · 11 月 24 日",
+        "https://longbridge.com/en/news/306563985"
+      ]
     },
     {
       "label": "瑞银 · 全球股票净敞口",
@@ -15,18 +18,136 @@
       "date": "2026-12-02",
       "dateType": "转述日",
       "note": "RIA 引述瑞银称，趋势 CTA 全球股票配置降到年内低位。公开转述未列模型统计日、百分比分母或美国分项；文中 46% 和低波动下逾 1,000 亿美元的潜在买盘属于波动率控制基金。",
-      "source": ["RIA 署名评论 · 瑞银估算", "https://realinvestmentadvice.com/resources/blog/warren-buffett-1930-2026/"]
+      "source": [
+        "RIA 署名评论 · 瑞银估算",
+        "https://realinvestmentadvice.com/resources/blog/warren-buffett-1930-2026/"
+      ]
+    },
+    {
+      "label": "高盛 · 全球股票 CTA 模型净敞口",
+      "value": "约 −650 亿美元",
+      "date": "",
+      "dateType": "统计日未知 · 12/4公开转述",
+      "note": "Stephen Innes 12 月 4 日署名评论引述 Brian Garrett 的估算；原始客户报告未取得，统计日未披露。该模型覆盖全球股票趋势 CTA，不能与波动率控制、风险平价或非交易商期货头寸相加当作全市场杠杆。所述温和上涨情景的一周 640 亿美元、一个月 1,520 亿美元潜在买盘为另一版条件模型，不能和下列 11 月 30 日表格拼接或当成交。",
+      "source": [
+        "Stephen Innes · 署名评论，原始客户报告未得",
+        "https://thedarksideoftheboom.substack.com/p/the-bank-models-say-the-machines"
+      ]
     }
   ],
   "scenario": {
-    "period": "2026 年 11 月 23 日当周",
-    "note": "高盛交易台当时估计趋势 CTA 的美国股票仓位约净空 190 亿美元。下表是当周股票买卖情景，公开报道未交代各情景涨跌幅及资金流地域拆分。该预测窗口已结束。",
-    "cases": [["上涨", "卖出 286 亿"], ["横盘", "卖出 658 亿"], ["下跌", "卖出 806 亿"]],
-    "source": ["11 月 23 日公开报道及来源", "https://ceoeconomy.com/article/goldman-cta-selling-hedge-fund-leverage-nov-2026"]
+    "period": "2026 年 11 月 30 日统计 · 未来一周",
+    "note": "12 月 4 日 Stephen Innes 公开转载的 Goldman Sachs FICC & Equity Division Futures Strats Group 图表，原始客户报告尚未取得。图中全球股票 CTA 一周上涨定义为 +2 个标准差、下跌为 −2.5 个标准差；下表金额由百万美元换算为亿美元。统计早于 12 月 4 日市场下跌，不代表本日模型或实际订单。一个月的横盘 / 上涨 / 下跌估算分别为买入 241.84 / 1,425.62 / 卖出 341.13 亿美元；不与另一版 Garrett 模型混合。",
+    "cases": [
+      [
+        "上涨 +2σ",
+        "买入 154.85 亿"
+      ],
+      [
+        "横盘",
+        "卖出 91.70 亿"
+      ],
+      [
+        "下跌 −2.5σ",
+        "卖出 291.13 亿"
+      ]
+    ],
+    "source": [
+      "Stephen Innes · 核对公开转载原图，统计 11/30",
+      "https://thedarksideoftheboom.substack.com/p/the-bank-models-say-the-machines"
+    ]
   },
   "fund": {
-    "date": "2026-12-01",
-    "source": ["First Trust · 基金持仓表", "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMF"],
-    "positions": [["标普 500", "ESZ6", -12, -4449150], ["纳斯达克 100", "NQZ6", 5, 2756325], ["道琼斯工业指数", "DMZ6", 8, 2039200], ["标普中盘 400", "FAZ6", -18, -6585300], ["罗素 2000", "RTYZ6", -54, -7481970]]
-  }
+    "date": "2026-12-04",
+    "source": [
+      "First Trust · 基金持仓表；纳指与罗素合约本期未列示",
+      "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMF"
+    ],
+    "positions": [
+      [
+        "标普 500",
+        "ESZ6",
+        1,
+        365250
+      ],
+      [
+        "道琼斯工业指数",
+        "DMZ6",
+        -11,
+        -2794495
+      ],
+      [
+        "标普中盘 400",
+        "FAZ6",
+        -18,
+        -6628500
+      ]
+    ],
+    "note": "仅列最新官方表中出现的美国股指期货。NQZ6 与 RTYZ6 不再列示，未把缺失填为零。相对 12 月 1 日，ES 从 −12 张转为 +1，Dow 从 +8 转为 −11，中盘仍为 −18；无法仅凭两个截面判断具体交易时间。"
+  },
+  "scenarioHistory": [
+    {
+      "period": "2026 年 11 月 23 日当周",
+      "note": "高盛交易台当时估计趋势 CTA 的美国股票仓位约净空 190 亿美元。下表是当周股票买卖情景，公开报道未交代各情景涨跌幅及资金流地域拆分。该预测窗口已结束。",
+      "cases": [
+        [
+          "上涨",
+          "卖出 286 亿"
+        ],
+        [
+          "横盘",
+          "卖出 658 亿"
+        ],
+        [
+          "下跌",
+          "卖出 806 亿"
+        ]
+      ],
+      "source": [
+        "11 月 23 日公开报道及来源",
+        "https://ceoeconomy.com/article/goldman-cta-selling-hedge-fund-leverage-nov-2026"
+      ]
+    }
+  ],
+  "fundHistory": [
+    {
+      "date": "2026-12-01",
+      "source": [
+        "First Trust · 基金持仓表",
+        "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMF"
+      ],
+      "positions": [
+        [
+          "标普 500",
+          "ESZ6",
+          -12,
+          -4449150
+        ],
+        [
+          "纳斯达克 100",
+          "NQZ6",
+          5,
+          2756325
+        ],
+        [
+          "道琼斯工业指数",
+          "DMZ6",
+          8,
+          2039200
+        ],
+        [
+          "标普中盘 400",
+          "FAZ6",
+          -18,
+          -6585300
+        ],
+        [
+          "罗素 2000",
+          "RTYZ6",
+          -54,
+          -7481970
+        ]
+      ]
+    }
+  ]
 }

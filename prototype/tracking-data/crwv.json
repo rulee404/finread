@@ -2,7 +2,7 @@
   "name": "CoreWeave",
   "listing": "Nasdaq · CRWV",
   "sector": "GPU 云与数据中心",
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-05",
   "question": "新机房能多快开始收费？收入和经营现金流何时能覆盖资本支出？",
   "thesis": "2027 年最重要的是建设速度，尤其是从通电到客户验收、起租和回款的间隔。基准模型预计全年收入在 2028 年超过现金资本支出、2029 年超过管理层口径 CapEx，经营现金流在 2030 年才覆盖现金资本支出。最后一个拐点还取决于旧 GPU 续租和新建支出回落。",
   "counter": "如果交付或预付款推迟，利息和设备款仍会到期。项目贷款覆盖率下降、旧卡空置或新建支出持续高企，都会延长对外部融资的依赖。",
@@ -79,48 +79,129 @@
     "loancost": [
       "Bloomberg · 12月3日贷款条款更新（正式分发）",
       "https://finance.yahoo.com/technology/ai/articles/coreweave-cuts-4-3-billion-192309013.html"
+    ],
+    "openaimiss": [
+      "CNBC · OpenAI内部年化目标报道与公司回应",
+      "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+    ],
+    "nvdaNT": [
+      "SEC · NVIDIA控制缺陷与10-Q延期",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
     ]
   },
   "capitalCoverage": {
     "date": "2026-12-04",
     "summary": "基准情景下，2028 年收入超过现金资本支出，2029 年超过管理层口径 CapEx，2030 年经营现金流才覆盖现金资本支出。",
     "historical": [
-      { "period": "2025 全年实绩", "revenue": 51.31, "reportedCapex": 149, "cashCapex": 103.09, "operatingCash": 30.58, "sources": ["annual", "quarterly"] },
-      { "period": "2026 Q3 单季实绩", "revenue": 36.6, "reportedCapex": 145.1, "cashCapex": 94.41, "operatingCash": 19.75, "sources": ["q3", "q2filing", "filing"] },
-      { "period": "2026 前三季实绩", "revenue": 83.1, "reportedCapex": 306.5, "cashCapex": 235.58, "operatingCash": 56.38, "sources": ["filing", "quarterly"] },
-      { "period": "2026 全年指引", "revenue": "130–133", "reportedCapex": "370–390", "sources": ["earnings"] }
+      {
+        "period": "2025 全年实绩",
+        "revenue": 51.31,
+        "reportedCapex": 149,
+        "cashCapex": 103.09,
+        "operatingCash": 30.58,
+        "sources": [
+          "annual",
+          "quarterly"
+        ]
+      },
+      {
+        "period": "2026 Q3 单季实绩",
+        "revenue": 36.6,
+        "reportedCapex": 145.1,
+        "cashCapex": 94.41,
+        "operatingCash": 19.75,
+        "sources": [
+          "q3",
+          "q2filing",
+          "filing"
+        ]
+      },
+      {
+        "period": "2026 前三季实绩",
+        "revenue": 83.1,
+        "reportedCapex": 306.5,
+        "cashCapex": 235.58,
+        "operatingCash": 56.38,
+        "sources": [
+          "filing",
+          "quarterly"
+        ]
+      },
+      {
+        "period": "2026 全年指引",
+        "revenue": "130–133",
+        "reportedCapex": "370–390",
+        "sources": [
+          "earnings"
+        ]
+      }
     ],
     "forecast": [
-      { "period": "2027", "revenue": 270, "reportedCapex": 380, "cashCapex": 320, "operatingCash": 110 },
-      { "period": "2028", "revenue": 390, "reportedCapex": 400, "cashCapex": 340, "operatingCash": 170 },
-      { "period": "2029", "revenue": 510, "reportedCapex": 360, "cashCapex": 310, "operatingCash": 240 },
-      { "period": "2030", "revenue": 610, "reportedCapex": 320, "cashCapex": 270, "operatingCash": 310 }
+      {
+        "period": "2027",
+        "revenue": 270,
+        "reportedCapex": 380,
+        "cashCapex": 320,
+        "operatingCash": 110
+      },
+      {
+        "period": "2028",
+        "revenue": 390,
+        "reportedCapex": 400,
+        "cashCapex": 340,
+        "operatingCash": 170
+      },
+      {
+        "period": "2029",
+        "revenue": 510,
+        "reportedCapex": 360,
+        "cashCapex": 310,
+        "operatingCash": 240
+      },
+      {
+        "period": "2030",
+        "revenue": 610,
+        "reportedCapex": 320,
+        "cashCapex": 270,
+        "operatingCash": 310
+      }
     ],
     "notes": [
       "现金资本支出取现金流量表的物业和设备购置支出，含资本化内部软件。管理层 CapEx 纳入融资租赁取得的资产，并调整在建工程变动。单季现金数据由两期累计披露相减，差额用未四舍五入的数值计算。",
       "基准模型假设调整后 EBITDA 利润率约 62%–65%，现金利息约从 2027 年的 48 亿增加至 2030 年的 64 亿。预测使用常态经营现金流，平滑大额预付款和押金的到账波动。表中现金流差额未扣债务本金、融资租赁本金和合资项目出资。",
       "提前情景：若 2029 年现金资本支出降到约 240 亿，经营现金流有望当年打平。延后情景：若 2030 年现金资本支出仍为 350 亿，基准经营现金流下差额约为 −40 亿，拐点可能延至 2031 年或以后。"
     ],
-    "sources": ["q3", "earnings", "filing"]
+    "sources": [
+      "q3",
+      "earnings",
+      "filing"
+    ]
   },
   "projects": [
     {
       "title": "Dalton 4 · 佐治亚州",
       "body": "评级文件预计 GPU 在 2026 年 11 月至 2027 年 4 月分三批安装。首间机房可交付日期较原计划晚约一个月，DBRS 预计首批安装和测试仍可在合同的 30 天宽限期内完成。约 43 亿美元拟议贷款对应该项目 GPU，交割后资金进入托管，按条件释放。",
       "watch": "核对每批设备安装、测试和 Meta 验收日期，首个计费日，以及托管资金实际释放金额。超出宽限期时关注收入扣减和额外股本需求。",
-      "sources": ["dalton", "loancost"]
+      "sources": [
+        "dalton",
+        "loancost"
+      ]
     },
     {
       "title": "Polaris Forge 1 · 北达科他州",
       "body": "Applied Digital 披露 CoreWeave 合约对应 400 MW 关键 IT 负载，前两栋合计 250 MW 已可服务，剩余 150 MW 在建，计划于 2027 年上半年交付。",
       "watch": "核对剩余 150 MW 的分批交付、GPU 上架和起租情况。单列园区交付容量与 CoreWeave 实际计费容量。",
-      "sources": ["polaris"]
+      "sources": [
+        "polaris"
+      ]
     },
     {
       "title": "Helios · 得克萨斯州",
       "body": "Galaxy 披露，CoreWeave 二、三期合计租用新增 393 MW 关键 IT 负载，对应 600 MW 园区供电容量，预计从 2027 年二季度开始分批交付。",
       "watch": "核对二期首批机房实际交付日、后续批次容量和计费日。按批次更新收入预测。",
-      "sources": ["helios"]
+      "sources": [
+        "helios"
+      ]
     }
   ],
   "metrics": [
@@ -240,6 +321,29 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-04",
+      "kind": "交易情绪",
+      "title": "CRWV -12.23%，相对 QQQ -9.59 个百分点",
+      "body": "12月4日完整正盘收盘47.94美元，QQQ同期−2.64%。同接口正盘量比0.74。Longbridge只读日K白名单，采集12月5日21:09北京；原接口时间无时区，权限查询失败，时段边界另核。单日收益不证明净资金流或单一消息因果。",
+      "watch": "下一核同口径经营披露、回款与相对表现；指数纳入、监管预期与已确认收入分开。",
+      "sources": [
+        "market",
+        "qqq"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "客户与风险",
+      "title": "OpenAI年化目标报道要求重核客户付款与融资兑现",
+      "body": "CNBC转述WSJ称OpenAI11月底自定义年化收入约500亿美元，较内部Q4目标低近20%，与9月底近乎相同；OpenAI回应Q3企业run-rate翻倍及消费变现趋势强。年化不是季度确认收入，报道不证明CRWV合同取消或逾期。",
+      "watch": "核客户预付款实际到账、验收计费、应收账期及最终项目贷款提款；保留不同信息来源与现金口径。",
+      "sources": [
+        "openaimiss",
+        "filing",
+        "ubs"
+      ]
+    },
     {
       "date": "2026-12-03",
       "kind": "融资与信用",

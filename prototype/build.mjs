@@ -84,7 +84,8 @@ function ctaBoard() {
     <details class="quote-method"><summary>交易台情景 · ${escape(scenario.period)}（历史）</summary>
     <p>${escape(scenario.note)}</p><dl class="cta-cases" aria-label="历史一周资金流估算，美元">${cases}</dl>${ctaSource(scenario.source)}</details>
     <details class="quote-method"><summary>管理期货基金实盘 · FMF · ${escape(fund.date)}</summary>
-    <p>First Trust 披露的五笔美国股指期货名义敞口合计 ${amount(total)} 万美元。正数为多头，负数为空头。统计范围仅限该基金这五笔合约。</p>
+    <p>First Trust 披露的 ${fund.positions.length} 笔美国股指期货名义敞口合计 ${amount(total)} 万美元。正数为多头，负数为空头。统计范围仅限该基金当日表内列示的合约；未列示项目不按零持仓处理。</p>
+    ${fund.note ? `<p>${escape(fund.note)}</p>` : ''}
     <table><thead><tr><th scope="col">指数与合约</th><th scope="col">张数</th><th scope="col">名义敞口（万美元）</th></tr></thead><tbody>${rows}</tbody></table>${ctaSource(fund.source)}</details></section>`;
 }
 
