@@ -2,7 +2,7 @@
   "name": "Anthropic",
   "listing": "Nasdaq · ANT",
   "sector": "企业 AI 与模型服务",
-  "reviewed": "2026-12-05",
+  "reviewed": "2026-12-06",
   "question": "Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？",
   "thesis": "Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。",
   "counter": "若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。",
@@ -99,6 +99,26 @@
     "euprobes": [
       "Investing.com正式分发 · 欧盟拟立案报道",
       "https://finance.yahoo.com/technology/ai/articles/eu-reportedly-open-formal-probes-183716237.html"
+    ],
+    "cryptography5": [
+      "Anthropic · 12/5联合密码声明",
+      "https://www.anthropic.com/news/joint-statement-cryptography"
+    ],
+    "cryptoGovernment2": [
+      "CISA/ONCD/NSA · 12/2政府联合声明",
+      "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+    ],
+    "cryptoMert5": [
+      "X · Mert对信息失真的质疑，有限样本",
+      "https://x.com/mert/status/2129269243908931695"
+    ],
+    "odeinterview": [
+      "Latent Space · Ode CTO与工程师12/4访谈及自动转录",
+      "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/"
+    ],
+    "odeofficial": [
+      "Ode · 与Anthropic合作的原始公告，旧背景",
+      "https://www.ode.com/blog/announcing-ode-with-anthropic"
     ]
   },
   "metrics": [
@@ -183,6 +203,13 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-05",
+      "title": "联合声明将自家密码迁移目标提前至2027上半年",
+      "fact": "Anthropic与OpenAI称在测试未发布模型时分别发现部分互联网密码的底层数学弱点，已向政府报告；NIST后量子标准不受影响、并非公众即时威胁。两家将自身迁移从数年后提前至2027上半年，关键系统更早。12月6日核对；首次公开时点未独立确认，不称12月6日新发布。",
+      "impact": "新增安全工程与模型访问防护的可验证里程碑。方法和攻击成本未公开、缺独立复现，不由能力声明推收入或总体算力需求。下一核迁移验收、客户成本与续约。",
+      "source": "cryptography5"
+    },
     {
       "date": "2026-12-04",
       "title": "Kaplan披露多数今年模型训练少于1e26 FLOPs",
@@ -318,6 +345,29 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-05",
+      "kind": "安全与披露",
+      "title": "迁移加速有明确目标，技术细节仍受限",
+      "body": "厂商称发现材料访问收紧、商业与内部模型增加防护。CISA12月2日原件仍称没有即时广泛威胁。公开回复中Mert质疑传闻经转述被放大；本次仅取官方两帖与可见回复，不能代表全网，也不将同一联合声明当两份独立复现。",
+      "watch": "核标准方与独立研究结论、迁移达标和实际安全采购；不将市场热度直接计为订单。",
+      "sources": [
+        "cryptography5",
+        "cryptoGovernment2",
+        "cryptoMert5"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "付费流程",
+      "title": "Ode访谈把企业AI价值转向可验收结果",
+      "body": "Latent Space12月4日采访Ode CTO Eddie Siegel与工程师Hugh Wimberly，公开自动转录50:31段讨论按结果定价、1:06:51讨论代码现代化尚未验证的边界。Ode旧公告确认Anthropic合作关系；访谈是利益相关者的服务模式说明，未给Anthropic新增确认收入。",
+      "watch": "比较服务验收、客户扩容/续约、模型与服务收入归属、同质量任务成本；不把7月旧融资重发当本周新融资。",
+      "sources": [
+        "odeinterview",
+        "odeofficial"
+      ]
+    },
     {
       "date": "2026-12-04",
       "kind": "交易情绪",

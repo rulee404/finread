@@ -2,7 +2,7 @@
   "name": "SpaceX",
   "listing": "Nasdaq · SPCX",
   "sector": "卫星通信、航天与算力",
-  "reviewed": "2026-12-05",
+  "reviewed": "2026-12-06",
   "question": "SpaceX 能否更快、更便宜地交付大型 AI 集群，并把机房转成持续收款的资产？",
   "thesis": "当前最看重地面 AI 数据中心的大规模扩张。需求强只是起点。要让股东从扩张中获益，SpaceX 必须用有优势的成本建成机房，找到愿意长期付费的客户，再让融资、设备交付和收款的时间对得上。",
   "counter": "若同口径项目看不到成本优势，大客户缩量或行使解约权，或机房延期而租金照付，规模越大，现金流缺口可能越大。",
@@ -95,6 +95,26 @@
     "nvdacontrol": [
       "SEC · NVIDIA季度申报延期与控制缺陷",
       "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    ],
+    "nrol132": [
+      "SpaceX官方X · NROL-132发射直播原帖",
+      "https://x.com/SpaceX/status/2129316863784210917"
+    ],
+    "nrol132liftoff": [
+      "SpaceX官方X · 12/5发射确认",
+      "https://x.com/SpaceX/status/2129320147798397082"
+    ],
+    "nrol132landing": [
+      "SpaceX官方X · 一级海上回收",
+      "https://x.com/SpaceX/status/2129322881859604679"
+    ],
+    "colossusvisit5": [
+      "X · 马斯克12/5巡视Colossus与Duke电厂",
+      "https://x.com/elonmusk/status/2129280423226380508"
+    ],
+    "colossusreply5": [
+      "X · 建设速度的支持者样本",
+      "https://x.com/Big_Picture_89/status/2129280963469595092"
     ]
   },
   "metrics": [
@@ -186,6 +206,13 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-05",
+      "title": "NROL-132已发射，官方另确认Falcon9一级海上回收",
+      "fact": "SpaceX官方X的直播、Liftoff原帖和随后一级回收帖已核。官方launch网页为动态壳，所取SFN正文仍为计划，本条以官方原帖确认的发射与一级回收为限。",
+      "impact": "支持航天任务执行连续性；保密载荷部署、客户验收、合同额与任务利润未取得，不把发射/一级回收等同全程任务完成或新增确认收入。",
+      "source": "nrol132liftoff"
+    },
     {
       "date": "2026-12-01",
       "title": "与Apollo关联实体签最终设备主租约，采购上限513亿美元",
@@ -279,6 +306,18 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-05",
+      "kind": "建设叙事",
+      "title": "马斯克称巡视集群与电厂，验收计费仍需客户文件",
+      "body": "马斯克原帖称巡视Colossus1/2与Duke电厂并感谢施工与地方支持，支持者称赞建设速度。属于管理层叙事与有限正面样本，未披露新增已验收GPU/MW、起租或现金。",
+      "watch": "将施工进度、地方许可、通电稳定性、客户验收与真实回款逐层核对；Cochise听证尚待正式决定。",
+      "sources": [
+        "colossusvisit5",
+        "colossusreply5",
+        "permit"
+      ]
+    },
     {
       "date": "2026-12-04",
       "kind": "交易情绪",

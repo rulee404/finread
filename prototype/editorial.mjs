@@ -3,6 +3,16 @@ import { dailyCompanyWatch } from './tracking.mjs';
 import { researchHomeLead } from './research.mjs';
 export { researchPage } from './research.mjs';
 
+const dec06Daily = {
+  id: 'daily-2026-12-06', date: '2026-12-06',
+  title: '贷款定价与资本开支，关键证据继续落地',
+  summary: 'CoreWeave 管理层确认贷款定价，TSMC 总额澄清避免重复计算；模型公司的密码迁移提前，周报继续检验现金、容量与融资。',
+};
+const dec06Body = readFileSync(new URL('./daily-reports/ai-verification-2026-12-06.html', import.meta.url), 'utf8');
+const dec06Sections = [['financing','贷款定价与提款'],['security','密码迁移时间表'],['capex','TSMC 投资总额'],['industry','服务器增长预测'],['watch','下一步验证']];
+const dec06DailyCard = `<article class="content-panel daily-feature"><div class="publication-meta"><time datetime="${dec06Daily.date}">${dec06Daily.date}</time><span>AI 产业链</span></div><h2><a href="#${dec06Daily.id}">${dec06Daily.title}</a></h2><p>${dec06Daily.summary}</p><a class="text-link" href="#${dec06Daily.id}">阅读全文 →</a></article>`;
+const dec06DailyReader = `<article class="view reader-page" id="${dec06Daily.id}" data-parent="daily"><a class="breadcrumb" href="#daily">← 日报</a><div class="reader-heading"><div class="publication-meta"><time datetime="${dec06Daily.date}">${dec06Daily.date}</time><span>FinRead · AI 产业链</span></div><h1>${dec06Daily.title}</h1><p>${dec06Daily.summary}</p></div><div class="reader-layout"><aside class="contents" aria-label="日报目录"><details open><summary>文章目录</summary><ul>${dec06Sections.map(([slug,title])=>`<li><a href="#${dec06Daily.id}-${slug}">${title}</a></li>`).join('')}</ul></details></aside><div class="journal-text daily-story">${dec06Body}<div class="reader-end"><a href="#daily">返回日报 ↑</a><a href="#stock-crwv">查看公司跟踪 →</a></div></div></div></article>`;
+
 const latestDaily = {
   id: 'daily-2026-12-05',
   date: '2026-12-05',
@@ -64,6 +74,9 @@ const dailyIssueReader = `<article class="view reader-page" id="${dailyIssue.id}
 </article>`;
 
 const news = [
+  ['12.05','融资','CoreWeave 官号转发 CFO：43 亿贷款已定价','SOFR 加 3.00% 与前期报道相符；最终签约、提款条件和到账仍需原件确认。','stock-crwv-updates'],
+  ['12.04','产能','TSMC 澄清美国投资仍为 2,650 亿美元','12/6 版 CNA 完整报道补核，口头提及的 1,000 亿对应此前扩张，避免重复相加。','daily-2026-12-06-capex'],
+  ['12.05','安全','Anthropic 与 OpenAI 将密码迁移提前至 2027 上半年','关键系统更早；不影响 NIST 后量子标准，未披露可独立复现方法或新增收入。','stock-anthropic-updates'],
   ['12.04','治理','NVIDIA 披露重大控制缺陷及季度申报延期','部分既往控制结论不应继续依赖；公司同时明确未导致历史财报错报。正式通知发布于盘后，继续核对最终 10-Q 与出口合规。','daily-2026-12-05'],
   ['12.04','经营','OpenAI 年化收入目标出现压力','CNBC 转述 WSJ：11 月底约 500 亿美元，与 9 月底近乎持平。公司回应企业与广告增长；年化估计不能代替季度实收。','daily-2026-12-05'],
   ['12.04','融资','SpaceX 最终设备租赁明确预付与摊还','设备采购上限 513 亿美元，分批交付，初始租金 15%。正式协议支持融资能力，起租、验收与客户回款仍需逐批验证。','stock-spacex-updates'],
@@ -88,7 +101,7 @@ function timeline() {
 }
 export const homeEditorial = `<div class="editorial-grid">${researchHomeLead}
 <aside class="digest"><div class="block-title"><h2>日报</h2><a href="#daily">全部日报 →</a></div>
-<ol class="timeline"><li><time datetime="${latestDaily.date}">${latestDaily.date.slice(5).replace('-', '.')}</time><div><small>AI 产业链</small><a class="news-title" href="#${latestDaily.id}">${latestDaily.title}</a></div></li></ol></aside></div>
+<ol class="timeline"><li><time datetime="${dec06Daily.date}">${dec06Daily.date.slice(5).replace('-', '.')}</time><div><small>AI 产业链</small><a class="news-title" href="#${dec06Daily.id}">${dec06Daily.title}</a></div></li></ol></aside></div>
 <div class="home-shortcuts"><a href="#weekly"><strong>本周仓位计划</strong><span>调仓条件与上周复盘 →</span></a><a href="#portfolio"><strong>公开持仓</strong><span>持仓快照与逐笔成交 →</span></a><a href="#challenge"><strong>5 万美元挑战</strong><span>独立组合与交易记录 →</span></a></div>`;
 const enterpriseEarnings = `<section class="content-panel" id="enterprise-earnings"><h2>12 月 2 日 · 企业 AI 的收入与现金检验</h2>
 <p><b>Snowflake FY2027 第三季度</b>：产品收入 16.817 亿美元，同比增长 45%；净收入留存率从上季 126% 升至 129%。全年产品收入指引从 60.70 亿上调到 62.32 亿美元。经营现金流 1.701 亿减现金资本支出 0.043 亿，简单自由现金流约 1.658 亿美元；公司调整后口径为 1.818 亿美元。GAAP 营业利润率为 −12.9%，调整后为 16.6%。<a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm" target="_blank" rel="noopener noreferrer">SEC 业绩公告 ↗</a></p>
@@ -100,6 +113,7 @@ const dec03Evidence = `<section class="content-panel" id="dec03-public-evidence"
 <p><b>11 月 ISM 服务业</b>从 54.5 升至 55.8，新订单从 55.9 升至 61.9，就业从 51.4 降至 48.9，价格指数由 73.0 降至 68.5 但仍表示上涨。光纤、存储、变压器等仍列短缺；行业问卷不能直接归为某家公司的新增订单。<a href="https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html" target="_blank" rel="noopener noreferrer">ISM 署名原始分发稿 ↗</a></p></section>`;
 export const dailyPage = `<section class="view content-page" id="daily">
   <h1>日报</h1>
+  ${dec06DailyCard}
   ${latestDailyCard}
   <article class="content-panel daily-feature">
     <div class="publication-meta">${dailyIssueDate}<span>AI 产业链</span></div>
@@ -109,11 +123,14 @@ export const dailyPage = `<section class="view content-page" id="daily">
   </article>
   <div class="content-panel"><h2>往期市场简讯</h2>${timeline()}</div>
   ${dec03Evidence}${enterpriseEarnings}${dailyCompanyWatch}
-</section>${latestDailyReader}${dailyIssueReader}`;
-export const weeklyPage = `<section class="view content-page" id="weekly"><h1>周报与仓位计划</h1><p class="deck">把操作条件提前写下来，下一期对照实际成交和判断偏差。</p>
+</section>${dec06DailyReader}${latestDailyReader}${dailyIssueReader}`;
+const week49Body = readFileSync(new URL('./daily-reports/ai-weekly-2026-W49.html', import.meta.url), 'utf8');
+const week49Card = `<article class="content-panel daily-feature"><div class="publication-meta"><time datetime="2026-12-06">2026-12-06</time><span>2026-W49 · 11/30—12/6</span></div><h2><a href="#weekly-2026-W49">现金转化与合规验证，周五跌势之外的整周证据</a></h2><p>比较周行情、租价、项目融资与资金口径，检验建设扩张能否转成股东现金回报。</p><a class="text-link" href="#weekly-2026-W49">阅读全文 →</a></article>`;
+const week49Reader = `<article class="view reader-page" id="weekly-2026-W49" data-parent="weekly"><a class="breadcrumb" href="#weekly">← 周报</a><div class="reader-heading"><div class="publication-meta"><time datetime="2026-12-06">2026-12-06</time><span>FinRead · W49</span></div><h1>现金转化与合规验证，周五跌势之外的整周证据</h1><p>新闻窗口11/30—12/6核对时点；市场交易周11/30—12/4，回报基准11/27收盘。</p></div><div class="journal-text daily-story">${week49Body}<div class="reader-end"><a href="#weekly">返回周报 ↑</a><a href="#daily-2026-12-06">查看最新日报 →</a></div></div></article>`;
+export const weeklyPage = `<section class="view content-page" id="weekly"><h1>周报与仓位计划</h1><p class="deck">把操作条件提前写下来，下一期对照实际成交和判断偏差。</p>${week49Card}
 <div class="content-panel"><div class="block-title"><h2>本周仓位变动计划</h2><small>11 月 30 日 — 12 月 6 日</small></div><p>本周暂无已公开计划。</p>
 <details class="plan-editor"><summary>编辑本机草稿</summary><form id="plan"><label>准备调整的仓位<input name="allocation" placeholder="标的或板块、当前占比、目标占比"></label><label>什么条件下行动<input name="trigger" placeholder="记录可核验的价格、数据或事件"></label><label>什么变化会让计划失效<input name="cancel" placeholder="判断失效或放弃操作的条件"></label><label>执行后复盘<textarea name="review" placeholder="实际成交、偏离计划的原因"></textarea></label><div><button>保存本机草稿</button> <output id="saved" aria-live="polite"></output></div></form></details></div>
-<div class="content-panel"><h2>往期周报</h2><details open><summary><time>2026.04.06</time>　稳定币、预测市场与平台收入</summary><p>旧站第 12 期比较三种收入来源。关注 Robinhood 的交易收入能否扩展到更多品类、Coinbase 的订阅与服务能否缓冲交易波动，以及 Circle 的支付网络何时贡献收入。该期留下的是研究判断，具体仓位比例未披露。</p><a data-site-path="/weekly/weekly-12" hidden>阅读周报原文 →</a></details><details><summary><time>2026.03.09</time>　增长与利润能否同时维持？</summary><p>旧站第 8 期从 Robinhood 的收入增速与利润率出发，讨论加密交易活跃带来的周期性收入，以及订阅等收入的持续性。</p><a data-site-path="/weekly/weekly-8" hidden>阅读周报原文 →</a></details></div></section>`;
+<div class="content-panel"><h2>往期周报</h2><details open><summary><time>2026.04.06</time>　稳定币、预测市场与平台收入</summary><p>旧站第 12 期比较三种收入来源。关注 Robinhood 的交易收入能否扩展到更多品类、Coinbase 的订阅与服务能否缓冲交易波动，以及 Circle 的支付网络何时贡献收入。该期留下的是研究判断，具体仓位比例未披露。</p><a data-site-path="/weekly/weekly-12" hidden>阅读周报原文 →</a></details><details><summary><time>2026.03.09</time>　增长与利润能否同时维持？</summary><p>旧站第 8 期从 Robinhood 的收入增速与利润率出发，讨论加密交易活跃带来的周期性收入，以及订阅等收入的持续性。</p><a data-site-path="/weekly/weekly-8" hidden>阅读周报原文 →</a></details></div></section>${week49Reader}`;
 export const portfolioPage = `<section class="view content-page" id="portfolio"><h1>公开持仓</h1><p class="deck">按报表期查看持仓快照与逐笔成交。5 万美元挑战单独记账。</p>
 <div class="portfolio-nav"><a href="#positions">持仓快照</a><a href="#trades">全部交易单</a><a href="#challenge">5 万美元挑战</a></div>
 <section class="content-panel" id="positions"><h2>持仓快照</h2><div data-ledger="positions">尚未发布持仓快照。</div></section>
