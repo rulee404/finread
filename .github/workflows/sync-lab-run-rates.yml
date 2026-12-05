@@ -1,0 +1,38 @@
+name: Sync 06.ai lab revenue forecasts
+
+on:
+  schedule:
+    - cron: '17 10 * * *' # 18:17 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-lab-run-rates
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Validate parser
+        run: npm run arr:test
+      - name: Import and publish changed figures
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run arr:sync
+          git add -- prototype/tracking-data/lab-run-rates.json
+          if git diff --cached --quiet; then
+            echo "No forecast changes to publish."
+            exit 0
+          fi
+          npm run dashboard
+          git add -- public/market.html
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh 06.ai lab revenue estimates'
+          git push

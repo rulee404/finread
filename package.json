@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "dashboard": "node prototype/build.mjs",
+    "arr:sync": "node prototype/sync-lab-run-rates.mjs",
+    "arr:test": "node --test prototype/lab-run-rate-data.test.mjs",
     "predev": "npm run dashboard",
     "prebuild": "npm run dashboard"
   },

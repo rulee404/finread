@@ -398,6 +398,8 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .stock-coverage-table thead { background:var(--shade) }
 .stock-coverage-table th:first-child,.stock-coverage-table td:has(.evidence) { text-align:left }
 .stock-coverage-table td .evidence { display:inline-block; margin-right:6px }
+.lab-arr-table { min-width:28rem }
+.lab-arr-table td { white-space:nowrap }
 .stock-coverage-notes { padding-inline-start:1.25rem; line-height:1.75 }
 .capacity-tracker h3,.capacity-watch-heading { font-size:17px; margin:0 }
 .capacity-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0 }

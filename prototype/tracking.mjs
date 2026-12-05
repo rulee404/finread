@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { companyRampSnapshot, rampBoard } from './ramp-tokens.mjs';
+import { companyLabRunRate, labRunRateBoard } from './lab-run-rates.mjs';
 
 const anthropicEssay = readFileSync(new URL('./tracking-data/anthropic-thesis.html', import.meta.url), 'utf8');
 const crwvCapacity = JSON.parse(readFileSync(new URL('./tracking-data/crwv-capacity.json', import.meta.url), 'utf8'));
@@ -37,7 +38,7 @@ function observationGroup(stock, key, title, intro) {
   return `<section class="stock-section" id="stock-${stock.slug}-${key}"><h2>${title}</h2>${intro ? `<p class="stock-section-intro">${escape(intro)}</p>` : ''}<ul class="stock-observations">${items}</ul></section>`;
 }
 
-const sections = { thesis:'投资逻辑', capitalCoverage:'资本支出覆盖', projects:'数据中心交付', financing:'融资与偿债', monetization:'模型货币化', signals:'叙事与市场情绪', metrics:'重点指标', updates:'每日消息', economics:'算力回报', rivals:'竞争格局' };
+const sections = { thesis:'投资逻辑', capitalCoverage:'资本支出覆盖', projects:'数据中心交付', financing:'融资与偿债', monetization:'模型货币化', arr:'06.ai 年化收入', signals:'叙事与市场情绪', metrics:'重点指标', updates:'每日消息', economics:'算力回报', rivals:'竞争格局' };
 
 function coverageTable(stock, rows, caption, hasSources = false) {
   const display = value => value == null ? '—' : escape(String(value));
@@ -283,9 +284,10 @@ function monetizationSection(stock) {
 function companyPage(s) {
   const id = 'stock-' + s.slug;
   const isCoreWeave = s.slug === 'crwv';
+  const labRunRate = companyLabRunRate(s.slug);
   const reviewDate = isCoreWeave ? [s.reviewed, crwvCapacity.reviewed, crwvFinancing.reviewed].sort().at(-1) : s.reviewed;
   const links = Object.entries(sections)
-    .filter(([key]) => key === 'capitalCoverage' ? s.capitalCoverage : key === 'financing' ? isCoreWeave : s[key]?.length)
+    .filter(([key]) => key === 'capitalCoverage' ? s.capitalCoverage : key === 'financing' ? isCoreWeave : key === 'arr' ? labRunRate : s[key]?.length)
     .map(([key,title]) => `<a href="#${id}-${key}">${title}</a>${isCoreWeave && key === 'projects' ? '<a href="#stock-crwv-customers">客户与合同</a>' : ''}`)
     .join('');
   const events = s.updates.map(u => `<li><time datetime="${escape(u.date)}">${escape(u.date)}</time><div><h3>${escape(u.title)}</h3><p>${escape(u.fact)}</p><p class="stock-impact"><b>对投资逻辑的影响</b>　${escape(u.impact)}</p>${sourceLink(s,u.source)}</div></li>`).join('');
@@ -302,7 +304,7 @@ function companyPage(s) {
     <div class="stock-checks"><div><h4>什么会削弱判断</h4><p>${escape(s.counter)}</p></div><div><h4>下一步验证</h4><p>${escape(s.next)}</p></div></div>
     ${history ? `<details class="stock-revisions"><summary>查看逻辑修订记录</summary>${history}</details>` : ''}</section>
     ${capitalCoverageSection(s)}${projectsSection(s)}${isCoreWeave ? financingSection(s, crwvFinancing) : ''}
-    ${monetizationSection(s)}${observationGroup(s,'signals',sections.signals)}
+    ${monetizationSection(s)}${labRunRate}${observationGroup(s,'signals',sections.signals)}
     <div class="stock-columns"><section id="${id}-metrics"><h2>重点指标</h2><ul class="stock-metrics">${metricRows(s,s.metrics)}</ul></section><section id="${id}-updates"><h2>每日消息</h2><ol class="stock-events">${events}</ol></section></div>
     ${observationGroup(s,'economics',sections.economics)}${observationGroup(s,'rivals',sections.rivals,s.rivalsIntro)}
   </article>`;
@@ -316,4 +318,4 @@ export const dailyCompanyWatch = `<section class="content-panel"><h2>公司与�
 export const stockPages = `<section class="view stock-page" id="stocks"><div class="stock-heading"><h1>个股跟踪</h1></div><div class="stock-index">${stocks.map(s => {
   const latest = s.updates[0];
   return `<a href="#stock-${s.slug}"><small>${escape(s.listing)}</small><h2>${escape(s.name)}</h2><p>${escape(s.question)}</p><div><time>${escape(latest.date)}</time><span>${escape(latest.title)}</span></div><b>查看跟踪 →</b></a>`;
-}).join('')}</div>${rampBoard(stocks)}</section>${stocks.map(companyPage).join('')}${anthropicEssay}`;
+}).join('')}</div>${labRunRateBoard()}${rampBoard(stocks)}</section>${stocks.map(companyPage).join('')}${anthropicEssay}`;

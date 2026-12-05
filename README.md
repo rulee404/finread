@@ -123,6 +123,14 @@ src/
 
 运行 `npm run dashboard` 生成网站页面，然后在 `/market.html#stock-crwv-capacity` 核对。按现有的 `main` 分支部署流程发布。
 
+## 06.ai 年化收入追踪
+
+OpenAI 和 Anthropic 个股页以及个股跟踪总览显示 [06.ai](https://06.ai/trackers/openai-anthropic-revenue/) 的当期年化收入估算、年末预测及最近七个发布版本。预测区间沿用来源的 80% 区间。数据保留 CSV 的原始美元十亿单位，页面换算为亿美元；它不是公司披露、FinRead 预测或全年确认收入。
+
+GitHub Actions 每天北京时间 18:17 尝试同步，可在 Actions 页面手动触发 `Sync 06.ai lab revenue forecasts`。更新只读公开 CSV，不需要密钥。数据有变化时才提交快照和生成页，由现有 Vercel 集成发布；验证失败时不替换最后成功的数据。GitHub 定时任务可能排队，模块始终显示上游数据对应日期。
+
+本地运行 `npm run arr:test` 验证解析，`npm run arr:sync -- --check` 只读核对最新数据，或运行 `npm run arr:sync && npm run dashboard` 同步并重建页面。
+
 ## License
 
 Private - All rights reserved.
