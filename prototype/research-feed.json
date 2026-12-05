@@ -42,6 +42,13 @@
       "focus": "盈利、AI 投资和股票策略。主经纪商多空敞口另查原始报告",
       "url": "https://www.goldmansachs.com/insights",
       "englishName": "Goldman Sachs"
+    },
+    {
+      "id": "citi",
+      "name": "花旗",
+      "focus": "美国股票策略、指数盈利和 AI 基础设施需求",
+      "url": "https://www.citigroup.com/global/insights/research",
+      "englishName": "Citi Research"
     }
   ],
   "items": [
@@ -60,6 +67,48 @@
       "note": "公共政策研究主管 Ariana Salvatore 认为，更严格许可可能推迟芯片部署，电力和许可已齐备的数据中心相对稀缺。Federal Register 官方记录确认远程访问临时最终规则于 11 月 19 日生效，涉及向 D:5 国家及澳门总部公司供应大量算力的境外机房，并列出推荐系统等豁免。她讨论的 Remote Access Security Act、MATCH Act 和海外机房税仍是不同概率的未来路径。12 月 2 日 10:00 美东讲话为本次补核，非本日新法规。",
       "kind": "策略师讲话 · 官网逐字稿",
       "url": "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/us-china-tech-controls-ai-chips-ariana-salvatore"
+    },
+    {
+      "source": "citi",
+      "date": "2026-12-02",
+      "title": "路透报道 · 花旗预计标普 500 在 2027 年末达到 8,300 点",
+      "note": "花旗预计 2027、2028 年指数 EPS 为 415、450 美元，低于报道所引当时的市场共识 430、500 美元。客户研报全文尚未取得。",
+      "kind": "客户研报 · 据公开报道交叉核对",
+      "url": "https://www.investing.com/news/stock-market-news/citigroup-sees-sp-500-index-hitting-8300-by-end-of-2027-5064007",
+      "reader": {
+        "slug": "citi-2027-outlook",
+        "title": "2027 年标普 500 目标 8,300 点，半导体还有修复空间吗？",
+        "intro": "花旗给出 6,900 至 8,800 点的情景区间，盈利预测低于市场共识。FinRead 复算指数目标，拆解半导体和周期股的判断。",
+        "byline": "Scott Chronert 领衔的花旗美国股票策略团队 · FinRead 整理",
+        "edition": "公开报道核对 · 原文待取得",
+        "scope": "用户提供的 YY 摘要题名为《2027 年美股展望——崎岖前行》。据 2026 年 12 月 3 日公开报道，花旗于美东 12 月 2 日晚向客户发布这份展望。截至北京时间 12 月 4 日，英文原题、原图表及报告全文尚未取得。",
+        "topic": "美股策略",
+        "epsForecast": 11,
+        "actionLabel": "阅读研报解读",
+        "sourceLabel": "路透报道（英文）",
+        "sources": [
+          {
+            "label": "Investing.com · 情景与盈利（英文）",
+            "url": "https://ph.investing.com/news/stock-market-news/citi-warns-of-a-tricky-road-ahead-for-the-s-p-500-in-2027-2733448"
+          },
+          {
+            "label": "MarketWatch · 半导体与周期股（英文）",
+            "url": "https://www.marketwatch.com/story/the-s-p-500-faces-a-bumpy-road-to-8-300-next-year-and-cyclicals-are-ready-to-take-the-lead-says-citigroup-d5b98c98"
+          },
+          {
+            "label": "格隆汇 · 能源盈利测算（中文）",
+            "url": "https://m.gelonghui.com/p/7643349"
+          },
+          {
+            "label": "Citi Velocity · 客户研究入口",
+            "url": "https://www.citivelocity.com/"
+          },
+          {
+            "label": "花旗 · 11 月 24 日数据中心访谈",
+            "url": "https://www.citigroup.com/global/insights/markets-edition-focus-on-data-center-demand-not-headwinds"
+          }
+        ]
+      }
     },
     {
       "source": "bofa",

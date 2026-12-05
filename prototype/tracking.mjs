@@ -35,7 +35,39 @@ function observationGroup(stock, key, title, intro) {
   return `<section class="stock-section" id="stock-${stock.slug}-${key}"><h2>${title}</h2>${intro ? `<p class="stock-section-intro">${escape(intro)}</p>` : ''}<ul class="stock-observations">${items}</ul></section>`;
 }
 
-const sections = { thesis:'投资逻辑', monetization:'模型货币化', signals:'叙事与市场情绪', metrics:'重点指标', updates:'每日消息', economics:'算力回报', rivals:'竞争格局' };
+const sections = { thesis:'投资逻辑', capitalCoverage:'资本支出覆盖', projects:'数据中心交付', monetization:'模型货币化', signals:'叙事与市场情绪', metrics:'重点指标', updates:'每日消息', economics:'算力回报', rivals:'竞争格局' };
+
+function coverageTable(stock, rows, caption, hasSources = false) {
+  const display = value => value == null ? '—' : escape(String(value));
+  const body = rows.map(row => {
+    const gap = row.operatingCash == null ? null : Number((row.operatingCash - row.cashCapex).toFixed(2));
+    const gapText = gap > 0 ? `+${gap}` : gap;
+    return `<tr><th scope="row">${escape(row.period)}</th>
+      <td>${display(row.revenue)}</td><td>${display(row.reportedCapex)}</td><td>${display(row.cashCapex)}</td>
+      <td>${display(row.operatingCash)}</td><td><strong>${display(gapText)}</strong></td>
+      ${hasSources ? `<td>${row.sources.map(key => sourceLink(stock, key)).join(' ')}</td>` : ''}</tr>`;
+  }).join('');
+  return `<div class="stock-table-scroll" tabindex="0" role="region" aria-label="${escape(caption)}">
+    <table class="stock-coverage-table"><caption>${escape(caption)} · 亿美元</caption>
+      <thead><tr><th scope="col">期间</th><th scope="col">收入</th><th scope="col">管理层 CapEx</th>
+        <th scope="col">现金 CapEx</th><th scope="col">经营现金流</th><th scope="col">经营现金流减现金 CapEx</th>
+        ${hasSources ? '<th scope="col">来源</th>' : ''}</tr></thead>
+      <tbody>${body}</tbody>
+    </table></div>`;
+}
+
+function capitalCoverageSection(stock) {
+  const coverage = stock.capitalCoverage;
+  if (!coverage) return '';
+  return `<section class="stock-section" id="stock-${stock.slug}-capitalCoverage">
+    <div class="stock-byline"><h2>${sections.capitalCoverage}</h2><small>模型更新 · <time datetime="${escape(coverage.date)}">${escape(coverage.date)}</time></small></div>
+    <p class="stock-section-intro">${escape(coverage.summary)}</p>
+    ${coverageTable(stock, coverage.historical, '财报实绩与公司指引', true)}
+    ${coverageTable(stock, coverage.forecast, '2027–2030 年基准预测 · FinRead 模型')}
+    <ul class="stock-coverage-notes">${coverage.notes.map(note => `<li>${escape(note)}</li>`).join('')}</ul>
+    <div class="stock-sources">${coverage.sources.map(key => sourceLink(stock, key)).join(' ')}</div>
+  </section>`;
+}
 
 function metricRows(stock, metrics) {
   return metrics.map(item => `<li><div><h3>${escape(item.label)}</h3><strong>${escape(item.value)}</strong><small>${escape(item.period)}</small></div><div><p>${escape(item.read)}</p>${sourceLink(stock,item.source)}</div></li>`).join('');
@@ -52,7 +84,7 @@ function monetizationSection(stock) {
 
 function companyPage(s) {
   const id = 'stock-' + s.slug;
-  const links = Object.entries(sections).filter(([key]) => key === 'thesis' ? s.thesis : s[key]?.length).map(([key,title]) =>
+  const links = Object.entries(sections).filter(([key]) => key === 'capitalCoverage' ? s.capitalCoverage : s[key]?.length).map(([key,title]) =>
     `<a href="#${id}-${key}">${title}</a>`).join('');
   const events = s.updates.map(u => `<li><time datetime="${escape(u.date)}">${escape(u.date)}</time><div><h3>${escape(u.title)}</h3><p>${escape(u.fact)}</p><p class="stock-impact"><b>对投资逻辑的影响</b>　${escape(u.impact)}</p>${sourceLink(s,u.source)}</div></li>`).join('');
   const pillars = s.pillars?.map(item => observation(s,item)).join('');
@@ -67,6 +99,7 @@ function companyPage(s) {
     ${pillars ? `<ul class="stock-observations stock-pillars">${pillars}</ul>` : ''}
     <div class="stock-checks"><div><h4>什么会削弱判断</h4><p>${escape(s.counter)}</p></div><div><h4>下一步验证</h4><p>${escape(s.next)}</p></div></div>
     ${history ? `<details class="stock-revisions"><summary>查看逻辑修订记录</summary>${history}</details>` : ''}</section>
+    ${capitalCoverageSection(s)}${observationGroup(s,'projects',sections.projects,'逐批跟踪机房通电、GPU 安装、客户验收、计费与回款。合作方披露的关键 IT 负载与 CoreWeave 集团披露的投运电力口径不同。')}
     ${monetizationSection(s)}${observationGroup(s,'signals',sections.signals)}
     <div class="stock-columns"><section id="${id}-metrics"><h2>重点指标</h2><ul class="stock-metrics">${metricRows(s,s.metrics)}</ul></section><section id="${id}-updates"><h2>每日消息</h2><ol class="stock-events">${events}</ol></section></div>
     ${observationGroup(s,'economics',sections.economics)}${observationGroup(s,'rivals',sections.rivals,s.rivalsIntro)}

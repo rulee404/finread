@@ -6,19 +6,32 @@ export { researchPage } from './research.mjs';
 const dailyIssue = {
   id: 'daily-2026-12-04',
   date: '2026-12-04',
-  title: 'OpenAI 年化收入低于预期，AI 用量还能换来多少收入？',
-  summary: '从企业 Token 账单、四家模型公司的收入与 2027 年增长情景，推演算力租赁如何转成现金回报。',
+  title: 'AI 用量还在增长，谁能把它变成现金？',
+  summary: '从 OpenAI 的收入预期缺口和企业 Token 账单出发，比较 OpenAI、Anthropic、Alphabet 与 SpaceX 的变现路径，并追踪算力项目从通电到回款的进度。',
 };
+const dailyIssueSections = [
+  ['openai', 'OpenAI 的收入预期缺口'],
+  ['ramp', 'Ramp 的用量、单价和账单'],
+  ['companies', '四家公司的变现路径'],
+  ['outlook', '2027 年收入压力测试'],
+  ['infra', '算力交付、融资与现金流'],
+  ['watch', '哪些信号会改变判断'],
+];
 const dailyIssueBody = readFileSync(new URL('./daily-reports/ai-monetization-2026-12-04.html', import.meta.url), 'utf8');
 const dailyIssueDate = `<time datetime="${dailyIssue.date}">${dailyIssue.date}</time>`;
+const dailyIssueContents = dailyIssueSections.map(([slug, title]) =>
+  `<li><a href="#${dailyIssue.id}-${slug}">${title}</a></li>`).join('');
 const dailyIssueReader = `<article class="view reader-page" id="${dailyIssue.id}" data-parent="daily">
   <a class="breadcrumb" href="#daily">← 日报</a>
   <div class="reader-heading"><div class="publication-meta">${dailyIssueDate}<span>FinRead · AI 产业链</span></div>
     <h1>${dailyIssue.title}</h1>
-    <p>OpenAI 11 月末年化收入低于内部预期。同期 Ramp 企业样本的模型用量增加，支出却下降。四家公司的披露提供了理解这种分化的线索。</p>
+    <p>${dailyIssue.summary}</p>
   </div>
-  <div class="journal-text daily-story">${dailyIssueBody}
-    <div class="reader-end"><a href="#daily">返回日报 ↑</a><a href="#ramp-token-watch">查看模型指标 →</a></div>
+  <div class="reader-layout">
+    <aside class="contents" aria-label="日报目录"><details open><summary>文章目录</summary><ul>${dailyIssueContents}</ul></details></aside>
+    <div class="journal-text daily-story">${dailyIssueBody}
+      <div class="reader-end"><a href="#daily">返回日报 ↑</a><a href="#ramp-token-watch">查看模型指标 →</a></div>
+    </div>
   </div>
 </article>`;
 

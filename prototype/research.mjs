@@ -5,6 +5,7 @@ const institutions = new Map(feed.sources.map(source => [source.id, source]));
 const allItems = feed.items.toSorted((a,b) => b.date.localeCompare(a.date));
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const localId = item => 'read-' + item.reader.slug;
+const actionLabel = item => escape(item.reader.actionLabel ?? '阅读中文译文');
 
 function link(url, text) {
   if (new URL(url).protocol !== 'https:') throw new Error('研究来源须使用 HTTPS');
@@ -42,13 +43,13 @@ function homeComparison() {
   return `<div class="forecast"><span>2027 年标普 500<br>每股盈利增速预测</span>${comparison.map(item=>`<a href="#${localId(item)}"><small>${escape(item.institution)}</small><strong>${item.reader.epsForecast}<em>%</em></strong></a>`).join('')}</div>`;
 }
 export const researchHomeLead = `<article class="journal-lead"><div class="lead-story"><div class="lead-meta"><a class="issue-label" href="#research">研报站 · 本期主读</a><time datetime="${escape(lead.date)}">${escape(lead.date)}</time></div>
-<h2><a href="#${localId(lead)}">${headline(lead)}</a></h2><p>${escape(lead.reader.intro)}</p><a class="journal-action" href="#${localId(lead)}">阅读中文译文 →</a></div>${homeComparison()}</article>`;
+<h2><a href="#${localId(lead)}">${headline(lead)}</a></h2><p>${escape(lead.reader.intro)}</p><a class="journal-action" href="#${localId(lead)}">${actionLabel(lead)} →</a></div>${homeComparison()}</article>`;
 
 function featureCard(item) {
-  return `<article class="feature-reading">${meta(item)}<h2><a href="#${localId(item)}">${headline(item)}</a></h2><p>${escape(item.reader.intro)}</p><a class="reader-link" href="#${localId(item)}">阅读中文译文 →</a><small>${escape(item.reader.edition)} · 约 ${item.minutes} 分钟</small></article>`;
+  return `<article class="feature-reading">${meta(item)}<h2><a href="#${localId(item)}">${headline(item)}</a></h2><p>${escape(item.reader.intro)}</p><a class="reader-link" href="#${localId(item)}">${actionLabel(item)} →</a><small>${escape(item.reader.edition)} · 约 ${item.minutes} 分钟</small></article>`;
 }
 function bookshelf(item) {
-  return `<article class="shelf-row"><div>${meta(item)}<h3><a href="#${localId(item)}">${headline(item)}</a></h3><p>${escape(item.reader.intro)}</p></div><a class="shelf-go" href="#${localId(item)}" aria-label="阅读${escape(item.institution)}的译文《${escape(item.reader.title)}》"><small>约 ${item.minutes} 分钟</small> 阅读译文 →</a></article>`;
+  return `<article class="shelf-row"><div>${meta(item)}<h3><a href="#${localId(item)}">${headline(item)}</a></h3><p>${escape(item.reader.intro)}</p></div><a class="shelf-go" href="#${localId(item)}" aria-label="阅读《${escape(item.reader.title)}》"><small>约 ${item.minutes} 分钟</small> ${escape(item.reader.actionLabel ?? '阅读译文')} →</a></article>`;
 }
 function sourceDirectory() {
   return feed.sources.map(source=>{
@@ -62,11 +63,14 @@ function editionPage(item) {
   const sections = item.sections.map((section,i)=>({...section, anchor:id+'-s'+(i+1)}));
   const toc = sections.map(s=>`<li><a href="#${s.anchor}">${escape(s.heading)}</a></li>`).join('');
   const body = sections.map(s=>`<section id="${s.anchor}"><h2>${escape(s.heading)}</h2>${s.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')}</section>`).join('');
+  const originalTitle = item.reader.originalTitle ? `<p lang="en">${escape(item.reader.originalTitle)}</p>` : '';
+  const primarySource = link(item.url, item.reader.sourceLabel ?? '英文原文');
+  const sourceLinks = [primarySource, ...(item.reader.sources ?? []).map(source => link(source.url, source.label))];
   return `<article class="view reader-page" id="${id}" data-parent="research"><a class="breadcrumb" href="#research">← 研报站</a>
-<div class="reader-heading">${meta(item)}<h1>${headline(item)}</h1><p lang="en">${escape(item.reader.originalTitle)}</p><div class="reader-signature">${escape(item.reader.byline)}<span>${escape(item.reader.edition)} · 约 ${item.minutes} 分钟</span></div></div>
+<div class="reader-heading">${meta(item)}<h1>${headline(item)}</h1>${originalTitle}<div class="reader-signature">${escape(item.reader.byline)}<span>${escape(item.reader.edition)} · 约 ${item.minutes} 分钟</span></div></div>
 <div class="reader-layout"><aside class="contents"><details open><summary>文章目录</summary><ul>${toc}</ul></details></aside>
-<div class="journal-text"><div class="translation-line"><p>${escape(item.reader.scope)} 章节导航由 FinRead 整理。</p>${link(item.url,'英文原文')}</div>${body}
-<div class="reader-end">${link(item.url,'核对英文原文')}<a href="#research">返回研报站 ↑</a></div></div></div></article>`;
+<div class="journal-text"><div class="translation-line"><p>${escape(item.reader.scope)} 章节导航由 FinRead 整理。</p>${sourceLinks.join(' · ')}</div>${body}
+<div class="reader-end">${link(item.url,item.reader.sourceLabel ?? '核对英文原文')}<a href="#research">返回研报站 ↑</a></div></div></div></article>`;
 }
 export const researchPage = `<section class="view library" id="research"><div class="library-heading"><div><h1>研报站</h1><p>近期机构研究 · 中文精选</p></div><span>选入 ${picks.length} 篇 · 核对至 ${escape(feed.checked)}</span></div>
 <div class="library-grid" id="institution-updates">${featureCard(lead)}<div class="shelf">${picks.slice(1).map(bookshelf).join('')}</div></div>
