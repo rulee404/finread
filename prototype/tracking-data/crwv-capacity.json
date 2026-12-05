@@ -1,0 +1,219 @@
+{
+  "reviewed": "2026-12-05",
+  "metrics": [
+    { "label": "活跃容量", "value": "1.7+ GW", "note": "2026 年三季度末 · 52 座活跃数据中心", "sources": ["capacity"] },
+    { "label": "已签约电力", "value": "4.6+ GW", "note": "2026 年三季度末 · 其中美国以外 1.3+ GW", "sources": ["capacity"] },
+    { "label": "年末活跃容量指引", "value": "1.85+ GW", "note": "2026 年底 · 公司指引", "sources": ["guidance"] }
+  ],
+  "history": [
+    ["2024 年底", "0.36+"],
+    ["2025 年底", "0.85+"],
+    ["2026 Q1", "1.0+"],
+    ["2026 Q2", "1.5"],
+    ["2026 Q3", "1.7+"]
+  ],
+  "projects": [
+    {
+      "name": "Helios · 德州",
+      "note": "一期至三期共 526 MW IT，其中二期 260 MW。",
+      "sources": ["galaxyDeck"],
+      "milestones": [
+        { "year": 2026, "status": "live", "capacity": "133 MW", "note": "一期 Q2 已交付。" },
+        { "year": 2027, "status": "build", "capacity": "二期首批", "note": "Q2 起交付，年底目标交付 7/8 个机房。分年 MW 未披露。" },
+        { "year": 2028, "status": "build", "capacity": "二期尾批", "note": "目标年初。" },
+        { "year": 2028, "status": "plan", "capacity": "133 MW", "note": "三期已签，计划年内起租。" }
+      ]
+    },
+    {
+      "name": "Polaris Forge 1 · 北达科他",
+      "note": "共 400 MW IT。",
+      "sources": ["apldDeck", "apldEarnings"],
+      "milestones": [
+        { "year": 2025, "status": "live", "capacity": "100 MW", "note": "首楼 2025 年 10 月投运。" },
+        { "year": 2026, "status": "live", "capacity": "150 MW", "note": "二楼两批各 75 MW，7 月 1 日及 10 月 1 日可用。" },
+        { "year": 2027, "status": "build", "capacity": "150 MW", "note": "第三栋，目标上半年交付。" }
+      ]
+    },
+    {
+      "name": "Denton · 德州",
+      "sources": ["coresciDeck"],
+      "milestones": [
+        { "year": 2025, "status": "live", "capacity": "启动计租", "note": "2025 年下半年。" },
+        { "year": 2026, "status": "live", "capacity": "累计约 260 MW", "note": "11 月业主计租，主体基本完成。" }
+      ]
+    },
+    {
+      "name": "Dalton · 佐治亚",
+      "note": "共约 175 MW。",
+      "sources": ["coresciDeck"],
+      "milestones": [
+        { "year": 2026, "status": "live", "capacity": "约 75 MW", "note": "11 月业主计租。" },
+        { "year": 2027, "status": "build", "capacity": "约 100 MW", "note": "剩余施工及调试，目标年初。" }
+      ]
+    },
+    {
+      "name": "Muskogee · 俄克拉荷马",
+      "sources": ["coresciDeck"],
+      "milestones": [
+        { "year": 2026, "status": "live", "capacity": "约 70 MW", "note": "业主计租。" }
+      ]
+    },
+    {
+      "name": "Marble · 北卡罗来纳",
+      "sources": ["coresciDeck"],
+      "milestones": [
+        { "year": 2025, "status": "live", "capacity": "启动计租", "note": "2025 年下半年。" },
+        { "year": 2026, "status": "live", "capacity": "累计约 65 MW", "note": "业主计租。" }
+      ]
+    },
+    {
+      "name": "Austin · 德州",
+      "sources": ["coresciDebt"],
+      "milestones": [
+        { "year": 2024, "status": "live", "capacity": "16.5 MW", "note": "IT 负载，2024 年完工。" }
+      ]
+    },
+    {
+      "name": "US-EAST-04 · 弗吉尼亚",
+      "sources": ["virginia"],
+      "milestones": [
+        { "year": 2024, "status": "live", "capacity": "24.6+ MW", "note": "2024 年 8 月上线。" }
+      ]
+    },
+    {
+      "name": "Crawley、Docklands · 英国",
+      "sources": ["uk"],
+      "milestones": [
+        { "year": 2024, "status": "live", "capacity": "两座已上线", "note": "2024 年 10 月、12 月，单站 MW 未披露。" }
+      ]
+    },
+    {
+      "name": "DEN01 · 丹麦哥本哈根",
+      "sources": ["denmark"],
+      "milestones": [
+        { "year": 2026, "status": "live", "capacity": "多数已上线", "note": "10 月公告。22.5 MW IT 为计划总量。" },
+        { "year": null, "status": "plan", "capacity": "余量待确认", "note": "精确投运量及后续年份未披露。" }
+      ]
+    },
+    {
+      "name": "Cheyenne 一期 · 怀俄明",
+      "sources": ["cheyenneOwner", "cheyenneBuilder"],
+      "milestones": [
+        { "year": 2026, "status": "build", "capacity": "88 MW", "note": "关键 IT。2025 年 10 月开工公告排在 2026 年底完工，移交待确认。" },
+        { "year": null, "status": "plan", "capacity": "园区 302 MW", "note": "远期上限。已确认的 CoreWeave 租约为 88 MW。" }
+      ]
+    },
+    {
+      "name": "NEST 11 · 新泽西 Kenilworth",
+      "sources": ["development", "njeda", "q225"],
+      "milestones": [
+        { "year": 2027, "status": "build", "capacity": "40 MW", "note": "首楼设计负载。州文件原排 1 月 4 日开始运营。" },
+        { "year": null, "status": "plan", "capacity": "园区上限 250 MW", "note": "公司 2025 年披露，其余分期未公布。" }
+      ]
+    },
+    {
+      "name": "CTP-02／03 · 弗吉尼亚 Chesterfield",
+      "sources": ["ctpOwner", "ctpPartner"],
+      "milestones": [
+        { "year": 2027, "status": "build", "capacity": "120 MW", "note": "两楼电网供电上限。早期目标 2025–26，业主现列 Q1 供电与交付。" }
+      ]
+    },
+    {
+      "name": "Lancaster AI Hub East · 宾州",
+      "sources": ["pennsylvania", "lancasterAgreement", "lancasterMinutes", "ppl"],
+      "milestones": [
+        { "year": 2027, "status": "build", "capacity": "100 MW", "note": "首期在建。市议会早期日程为夏季完工，通电待核。" },
+        { "year": null, "status": "plan", "capacity": "可扩至 300 MW", "note": "包含首期。后续地块工期与租用份额待确认。" }
+      ]
+    },
+    {
+      "name": "MERLIN 组合 · 西班牙",
+      "sources": ["merlinUpdate", "merlinEarnings"],
+      "milestones": [
+        { "year": 2026, "status": "live", "capacity": "已有运营", "note": "业主确认 CoreWeave 有运营活动。" },
+        { "year": 2027, "status": "plan", "capacity": "135 MW", "note": "业主预计从 2027 年起的承租总量，含已运营部分。逐站份额未公开。" }
+      ]
+    },
+    {
+      "name": "Niagara Falls · 纽约州",
+      "sources": ["blockfusion"],
+      "milestones": [
+        { "year": 2028, "status": "plan", "capacity": "35 MW", "note": "关键 IT 已签。2 月 25 MW、8 月 10 MW。融资与工程许可待落实。" },
+        { "year": null, "status": "plan", "capacity": "50 MW + 215 MW", "note": "分别为附条件扩容和额外选择权。" }
+      ]
+    },
+    {
+      "name": "印度 Navi Mumbai · Taloja",
+      "note": "总规划 240 MW（3 栋 × 80 MW）。",
+      "sources": ["india"],
+      "milestones": [
+        { "year": 2028, "status": "plan", "capacity": "首批", "note": "目标年中上线。首批 MW 与全量交付日待披露。" },
+        { "year": null, "status": "plan", "capacity": "最多另加 240 MW", "note": "园区扩容机会。" }
+      ]
+    },
+    {
+      "name": "印度尼西亚 · 三座设施",
+      "sources": ["indonesia", "export"],
+      "milestones": [
+        { "year": 2028, "status": "plan", "capacity": "360 MW", "note": "已签约 IT 总量。公司预计 2028 年开始上线，单站分期未披露。" }
+      ]
+    },
+    {
+      "name": "加拿大 Cambridge",
+      "note": "Cohere 为锚定客户。",
+      "sources": ["canada"],
+      "milestones": [
+        { "year": null, "status": "plan", "capacity": "MW 未公开", "note": "政府文件未给项目投运年。" }
+      ]
+    }
+  ],
+  "notes": [
+    { "title": "全球差额与 2027 年交付", "body": "三季度已签约电力与活跃电力的披露读数相差约 2.9 GW，横跨多个年份和进度。公开资料仅能追踪部分项目。2027 年全球活跃容量及项目的年度拆分待披露。2030 年 8+ GW 是长期活跃容量目标。11 月 10 日财报会上，CEO 表示按其对已获许可且在建站点的评估，未看到 2027 年交付的重大风险。", "sources": ["quarterly", "shareholders", "transcript"] },
+    { "title": "三季报未具名租赁", "body": "截至 9 月底，一处多楼园区还有 453 MW 电力待交付，时间为 2026、2028 年。其他若干站点另有 354 MW 待交付，跨 2026–2028 年。地址与分年 MW 未披露，与表内项目无法去重。", "sources": ["leases"] },
+    { "title": "Helios 施工与并网", "body": "二期已落实融资，Galaxy 披露八个机房分批交付。12 月 3 日有行业报道指出其中一栋封顶。前三期 526 MW IT 对应约 800 MW 总供电。Galaxy 的 Helios II 另有 830 MW 待出租，租户归属待确认。", "sources": ["galaxySchedule", "galaxyEarnings", "topout"] },
+    { "title": "Core Scientific 合同总量与计租", "body": "签约约 590 MW，11 月 5 日约 485 MW 已计租。组合剩余约 105 MW，Dalton 单站剩余约 100 MW，披露值均为约数。业主起租与 CoreWeave 向算力客户开始确认收入是两个节点。", "sources": ["coresciDeck", "coresciDebt", "filing"] },
+    { "title": "其他园区与租用份额", "body": "Chesterfield 的 Digital Drive 园区供电上限 300+ MW，业主目标 2027 年第三季度交付。西班牙 Arasur 02 的 48 MW 计划 2026 年 12 月交付，业主预计于 2027 年 1 月及 6 月分别开始收取 20 MW、28 MW 的租金。Arasur 01 另有 48 MW 计划 2027 年 12 月交付。CoreWeave 的具体承租份额均待披露。", "sources": ["digitalDrive", "merlinEarnings"] },
+    { "title": "已退出项目 · Poolside Project Horizon", "body": "2025 年公告曾提出 CoreWeave 担任园区首期 250 MW 总电力的锚定租户。CoreWeave 于 2026 年 4 月向《金融时报》确认合作已结束。", "sources": ["poolside", "poolsideExit"] }
+  ],
+  "sources": {
+    "capacity": ["CoreWeave · Q3 容量披露", "https://investors.coreweave.com/files/content_files/CoreWeave-3Q-2026-Infographic.pdf"],
+    "guidance": ["SEC · Q3 业绩及年底指引", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"],
+    "quarterly": ["CoreWeave · 历季财报", "https://investors.coreweave.com/financials/quarterly-results/"],
+    "shareholders": ["CoreWeave · CEO 股东信", "https://www.coreweave.com/news/ceo-michael-intrators-2025-letter-to-shareholders"],
+    "transcript": ["CoreWeave · Q3 财报会，第 4 页", "https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Transcript-_1_.pdf#page=4"],
+    "filing": ["CoreWeave · Q3 10-Q", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"],
+    "leases": ["CoreWeave · 10-Q 租赁附注", "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=30"],
+    "galaxyDeck": ["Galaxy · Q3 项目表", "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000108/exhibit992-glxyq32026ove.htm"],
+    "galaxySchedule": ["Galaxy · 交付安排", "https://www.galaxy.com/newsroom/q226-unwrapped"],
+    "galaxyEarnings": ["Galaxy · Q3 公告", "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000108/glxy-20260930xpressrelease.htm"],
+    "topout": ["Blockspace · 封顶报道", "https://blockspace.media/insight/galaxy-helios-building-3-topout/"],
+    "apldDeck": ["Applied Digital · 11 月项目更新", "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm"],
+    "apldEarnings": ["Applied Digital · 分期交付公告", "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm"],
+    "coresciDeck": ["Core Scientific · Q3 项目表", "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm"],
+    "coresciDebt": ["Core Scientific · 债券项目披露", "https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm"],
+    "virginia": ["CoreWeave · 弗吉尼亚公告", "https://coreweave.com/blog/coreweave-opens-new-data-center-in-virginia"],
+    "uk": ["CoreWeave · 英国投运公告", "https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational"],
+    "denmark": ["CoreWeave／atNorth", "https://www.coreweave.com/news/coreweave-expands-global-ai-cloud-platform-with-new-capacity-in-denmark-and-first-ai-network-backbone"],
+    "cheyenneOwner": ["Related Digital", "https://www.related.com/press-releases/2025-10-07/related-digital-breaks-ground-302-mw-data-center-campus-cheyenne-wyoming"],
+    "cheyenneBuilder": ["施工方 Clayco", "https://claycorp.com/project/related-digital-cheyenne-data-center-campus"],
+    "development": ["CoreWeave · 12 月 2 日项目更新", "https://coreweave.com/ai-data-center-development"],
+    "njeda": ["NJEDA · 州文件", "https://www.njeda.gov/wp-content/uploads/2025/12/November-12-2025-EDA-Board-book.pdf#page=70"],
+    "q225": ["CoreWeave · 2025 Q2 财报", "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Reports-Strong-Second-Quarter-2025-Results/"],
+    "ctpOwner": ["PowerHouse · CTP-02／03", "https://www.powerhousedata.com/data-center/ctp-2"],
+    "ctpPartner": ["Chirisa · 合作公告", "https://chirisatechnologyparks.com/blue-owl-chirisa-technology-parks-and-powerhouse-data-centers-announce-next-phase-of-5-billion-joint-venture-development-partnership/"],
+    "pennsylvania": ["CoreWeave · 宾州公告", "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx"],
+    "lancasterAgreement": ["Lancaster · 市政府协议", "https://www.cityoflancasterpa.gov/wp-content/uploads/2026/09/112425-Final-Executed-CBA.pdf#page=1"],
+    "lancasterMinutes": ["Lancaster · 市议会纪要", "https://ecode360.com/LA1674/document/753175198.pdf#page=1"],
+    "ppl": ["PPL · 输电项目", "https://www.pplelectric.com/site/Landing-Pages/Sprecher-Transmission-Project"],
+    "merlinUpdate": ["MERLIN · 11 月更新", "https://ir.merlinproperties.com/wp-content/uploads/2026/11/MERLIN-Properties-_Addressing-market-concerns_v9.pdf#page=16"],
+    "merlinEarnings": ["MERLIN · 三季更新", "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf#page=6"],
+    "blockfusion": ["SEC · Blockfusion 招股文件", "https://www.sec.gov/Archives/edgar/data/2097508/000118518526004966/bldc424b3102226.htm"],
+    "india": ["CoreWeave · 印度公告", "https://coreweave.com/news/coreweave-enters-india-expanding-ai-cloud-platform-with-adaniconnex"],
+    "indonesia": ["CoreWeave · 印尼公告", "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Expands-Cloud-AI-Platform-to-Indonesia-Marking-First-Move-Into-Asia-Pacific-Region/"],
+    "export": ["美国商务部 · 芯片出口规则", "https://www.federalregister.gov/d/2026-23529"],
+    "canada": ["加拿大政府 · Cohere 扩建公告", "https://ised-isde.canada.ca/site/ised/en/strategic-response-fund-cohere-compute-expansion-project-public-statement"],
+    "digitalDrive": ["PowerHouse · Digital Drive", "https://www.powerhousedata.com/data-center/digital-drive"],
+    "poolside": ["CoreWeave · Poolside 合作原公告", "https://www.coreweave.com/news/coreweave-announces-partnership-with-foundation-model-company-poolside-to-deliver-ai-cloud-services"],
+    "poolsideExit": ["Financial Times · CoreWeave 确认退出", "https://www.ft.com/content/24168508-e2a1-447d-b1a0-44a0be0c0550"]
+  }
+}

@@ -399,6 +399,50 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .stock-coverage-table th:first-child,.stock-coverage-table td:has(.evidence) { text-align:left }
 .stock-coverage-table td .evidence { display:inline-block; margin-right:6px }
 .stock-coverage-notes { padding-inline-start:1.25rem; line-height:1.75 }
+.capacity-tracker h3,.capacity-watch-heading { font-size:17px; margin:0 }
+.capacity-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0 }
+.capacity-metrics>div { background:var(--paper); border-top:2px solid var(--ink); padding:10px 12px }
+.capacity-metrics dt,.capacity-metrics dd span { color:var(--muted) }
+.capacity-metrics dd { margin:0 }
+.capacity-metrics dd strong { display:block; font-size:clamp(20px,3vw,29px) }
+.capacity-metrics dd span { display:block; font-size:12px }
+.capacity-history,.capacity-history ol,.capacity-legend { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px }
+.capacity-history { margin:12px 0 }
+.capacity-history ol { list-style:none; margin:0; padding:0 }
+.capacity-history li::after { content:" →"; color:var(--muted); margin-inline-start:4px }
+.capacity-history li:last-child::after { content:none }
+.capacity-legend { margin:8px 0 }
+.capacity-status { --status-ink:#216648; display:block; color:var(--status-ink); font-size:12px }
+.capacity-status::before { display:inline-block; content:""; inline-size:7px; block-size:7px; margin-inline-end:5px; background:currentColor }
+.capacity-status-live::before { border-radius:50% }
+.capacity-status-build { --status-ink:#8b4e17 }
+.capacity-status-plan { --status-ink:#674880 }
+.capacity-status-plan::before { transform:rotate(45deg) scale(.8) }
+.capacity-timeline { width:100%; border-collapse:collapse; table-layout:fixed; background:var(--paper) }
+.capacity-timeline caption { text-align:left; padding:4px 0; color:var(--muted); font-size:12px }
+.capacity-timeline thead { background:var(--shade) }
+.capacity-timeline thead th:first-child { width:25% }
+.capacity-timeline th,.capacity-timeline td { padding:9px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; overflow-wrap:anywhere }
+.capacity-timeline th { font-weight:650 }
+.capacity-timeline .stock-sources { gap:0 8px; font-weight:400 }
+.capacity-milestone + .capacity-milestone { margin-top:8px }
+.capacity-note { display:block; color:var(--muted); font-size:12px; font-weight:400 }
+.capacity-mobile-year { display:none }
+.capacity-details dl { display:grid; gap:10px; margin:6px 0 0; font-size:14px }
+.capacity-details dt { color:var(--ink); font-weight:650 }
+.capacity-details dd { margin:0 }
+.capacity-watch-heading { margin:18px 0 8px }
+@media(max-width:760px){
+  .capacity-metrics { grid-template-columns:1fr; gap:6px }
+  .capacity-metrics>div { padding:7px 10px }
+  .capacity-timeline,.capacity-timeline tbody { display:block }
+  .capacity-timeline thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .capacity-timeline tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-bottom:1px solid var(--rule) }
+  .capacity-timeline th,.capacity-timeline td { display:block; padding:7px 9px; border:0 }
+  .capacity-timeline th[scope="row"] { grid-column:1/-1 }
+  .capacity-timeline .capacity-empty { display:none }
+  .capacity-mobile-year { display:block; margin-bottom:3px; font-weight:650 }
+}
 .ramp-company { margin:18px 0 0 }
 .ramp-company h3 { font-size:16px; margin-bottom:4px }
 .ramp-table { width:100%; border-collapse:collapse; background:var(--paper); font-size:14px }
