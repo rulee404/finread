@@ -446,7 +446,30 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .capacity-details dt { color:var(--ink); font-weight:650 }
 .capacity-details dd { margin:0 }
 .capacity-watch-heading { margin:18px 0 8px }
+.financing-section h3 { font-size:17px; margin:20px 0 6px }
+.financing-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.financing-overview h3 { margin-top:6px }
+.financing-maturities { list-style:none; display:grid; gap:10px; margin:12px 0; padding:0; font-size:.875rem; font-variant-numeric:tabular-nums }
+.financing-maturities li { display:grid; grid-template-columns:minmax(6rem,auto) minmax(0,1fr) 3.5rem; align-items:center; gap:8px }
+.financing-maturities strong { text-align:right }
+.financing-bar { display:block; height:.55rem; background:var(--shade) }
+.financing-bar i { display:block; height:100%; background:var(--wine) }
+.financing-list { margin:6px 0 12px }
+.financing-list>div { padding:8px 0; border-bottom:1px solid var(--rule) }
+.financing-list dt { font-weight:650 }
+.financing-list dt strong { color:var(--wine) }
+.financing-list dd { margin:2px 0 0; color:var(--muted); overflow-wrap:anywhere }
+.financing-list dd p { margin:0 0 2px }
+.financing-project { padding:12px; background:var(--shade) }
+.financing-project h4,.financing-project p { margin:0 0 5px }
+.financing-ledger { margin-top:8px }
+.financing-table { width:100%; min-width:40rem; border-collapse:collapse; background:var(--paper); font-size:.875rem; font-variant-numeric:tabular-nums }
+.financing-table thead { background:var(--shade) }
+.financing-table th,.financing-table td { padding:8px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top }
+.financing-table th:nth-child(2),.financing-table td:nth-child(2) { text-align:right; white-space:nowrap }
+.financing-table th:nth-child(3) { width:27% }
 @media(max-width:760px){
+  .financing-overview { grid-template-columns:1fr; gap:10px }
   .capacity-metrics { grid-template-columns:1fr; gap:6px }
   .capacity-metrics>div { padding:7px 10px }
   .capacity-timeline,.capacity-timeline tbody { display:block }
@@ -872,7 +895,7 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
   </article><article id="stock-crwv" class="view stock-page" data-parent="stocks">
     <a class="breadcrumb" href="#stocks">← 个股跟踪</a><nav class="stock-switch" aria-label="切换公司"><a href="#stock-anthropic">Anthropic</a><a href="#stock-spacex">SpaceX</a><a href="#stock-crwv" aria-current="page">CoreWeave</a><a href="#stock-openai">OpenAI</a><a href="#stock-alphabet">Alphabet / Google</a></nav>
     <div class="stock-heading"><div><h1>CoreWeave</h1><p>Nasdaq · CRWV · GPU 云与数据中心</p></div><small>最近更新 2026-12-05</small></div>
-    <nav class="stock-contents" aria-label="本页目录"><a href="#stock-crwv-thesis">投资逻辑</a><a href="#stock-crwv-capitalCoverage">资本支出覆盖</a><a href="#stock-crwv-projects">数据中心交付</a><a href="#stock-crwv-signals">叙事与市场情绪</a><a href="#stock-crwv-metrics">重点指标</a><a href="#stock-crwv-updates">每日消息</a><a href="#stock-crwv-customers">客户与合同</a></nav>
+    <nav class="stock-contents" aria-label="本页目录"><a href="#stock-crwv-thesis">投资逻辑</a><a href="#stock-crwv-capitalCoverage">资本支出覆盖</a><a href="#stock-crwv-projects">数据中心交付</a><a href="#stock-crwv-customers">客户与合同</a><a href="#stock-crwv-financing">融资与偿债</a><a href="#stock-crwv-signals">叙事与市场情绪</a><a href="#stock-crwv-metrics">重点指标</a><a href="#stock-crwv-updates">每日消息</a></nav>
     <section class="stock-thesis" id="stock-crwv-thesis"><div class="stock-byline"><h2>投资逻辑</h2></div>
     <h3>新机房能多快开始收费？收入和经营现金流何时能覆盖资本支出？</h3><p>2027 年最重要的是建设速度，尤其是从通电到客户验收、起租和回款的间隔。基准模型预计全年收入在 2028 年超过现金资本支出、2029 年超过管理层口径 CapEx，经营现金流在 2030 年才覆盖现金资本支出。最后一个拐点还取决于旧 GPU 续租和新建支出回落。</p>
 
@@ -932,14 +955,15 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
     <div class="capacity-history"><span>历史活跃容量（GW）</span><ol><li>2024 年底 <strong>0.36+</strong></li><li>2025 年底 <strong>0.85+</strong></li><li>2026 Q1 <strong>1.0+</strong></li><li>2026 Q2 <strong>1.5</strong></li><li>2026 Q3 <strong>1.7+</strong></li></ol><a class="evidence" href="https://investors.coreweave.com/financials/quarterly-results/" target="_blank" rel="noopener noreferrer">CoreWeave · 历季财报 ↗</a></div>
     <p class="stock-section-intro">下表为公开披露的项目。关键 IT 负载、电网供电上限和业主计租容量沿用各自口径，汇总时须核对租户份额和重叠分期。客户计费还取决于设备部署、验收和合同起算日。</p>
     <div class="capacity-legend" aria-label="交付状态图例"><span class="capacity-status capacity-status-live">已上线／交付／起租</span><span class="capacity-status capacity-status-build">在建／待交付</span><span class="capacity-status capacity-status-plan">已签／规划</span>
-      <a class="capacity-project-link" href="#stock-crwv-customers">查看具名客户与合同</a></div>
+      <a class="capacity-project-link" href="#stock-crwv-customers">查看具名客户与合同</a>
+      <a class="capacity-project-link" href="#stock-crwv-financing">查看融资与偿债</a></div>
     <table class="capacity-timeline">
       <caption>公开点名的项目与分期 · 19 项</caption>
       <thead><tr><th scope="col">园区与来源</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">后期／待定</th></tr></thead>
-      <tbody><tr><th scope="row">Helios · 德州
+      <tbody><tr id="stock-crwv-site-helios"><th scope="row">Helios · 德州
       <span class="capacity-note">一期至三期共 526 MW IT，其中二期 260 MW。</span>
       <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1859392/000185939226000108/exhibit992-glxyq32026ove.htm" target="_blank" rel="noopener noreferrer">Galaxy · Q3 项目表 ↗</a></div>
-      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+      <span class="capacity-note">终端客户未披露</span><a class="capacity-project-link" href="#stock-crwv-funding-helios">项目融资</a></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>133 MW</strong>
         <span class="capacity-note">一期 Q2 已交付。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
@@ -951,10 +975,10 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
       </div><div class="capacity-milestone">
         <span class="capacity-status capacity-status-plan">已签／规划</span><strong>133 MW</strong>
         <span class="capacity-note">三期已签，计划年内起租。</span>
-      </div></td><td class="capacity-empty"></td></tr><tr><th scope="row">Polaris Forge 1 · 北达科他
+      </div></td><td class="capacity-empty"></td></tr><tr id="stock-crwv-site-polaris-forge-1"><th scope="row">Polaris Forge 1 · 北达科他
       <span class="capacity-note">共 400 MW IT。</span>
       <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm" target="_blank" rel="noopener noreferrer">Applied Digital · 11 月项目更新 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm" target="_blank" rel="noopener noreferrer">Applied Digital · 分期交付公告 ↗</a></div>
-      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2025</span><div class="capacity-milestone">
+      <span class="capacity-note">终端客户未披露</span><a class="capacity-project-link" href="#stock-crwv-funding-polaris-forge-1">项目融资</a></th><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2025</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>100 MW</strong>
         <span class="capacity-note">首楼 2025 年 10 月投运。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
@@ -979,7 +1003,7 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
       <strong>Meta · Dalton 4</strong>
       <span class="capacity-note">订单 5 为照付不议容量合同。GPU 预计于 2026 年 11 月至 2027 年 4 月分三批安装。Meta 专属 MW 与计费日期未披露。拟议项目贷款约 43 亿美元。</span>
       <div class="stock-sources"><a class="evidence" href="https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc" target="_blank" rel="noopener noreferrer">Morningstar DBRS · Dalton 4 项目评级 ↗</a></div>
-    </div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+    </div><a class="capacity-project-link" href="#stock-crwv-funding-dalton">项目融资</a></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>约 75 MW</strong>
         <span class="capacity-note">11 月业主计租。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
@@ -1148,6 +1172,274 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
     <p class="stock-watch"><b>验证点</b> 核对剩余 150 MW 的分批交付、GPU 上架和起租情况。单列园区交付容量与 CoreWeave 实际计费容量。</p><div class="stock-sources"><a class="evidence" href="https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000069/0001144879-26-000069.pdf#page=30" target="_blank" rel="noopener noreferrer">Applied Digital · 11 月 27 日 8-K 项目表 ↗</a></div></li><li>
     <h3>Helios · 得克萨斯州</h3><p>Galaxy 披露，CoreWeave 二、三期合计租用新增 393 MW 关键 IT 负载，对应 600 MW 园区供电容量，预计从 2027 年二季度开始分批交付。</p>
     <p class="stock-watch"><b>验证点</b> 核对二期首批机房实际交付日、后续批次容量和计费日。按批次更新收入预测。</p><div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm" target="_blank" rel="noopener noreferrer">SEC · Galaxy 三季度 10-Q ↗</a></div></li></ul>
+  </section><section class="stock-section financing-section" id="stock-crwv-financing">
+    <div class="stock-byline"><h2>融资与偿债</h2><small>资料核对至 <time datetime="2026-12-05">2026-12-05</time></small></div>
+    <p class="stock-section-intro">园区交付、GPU 安装和客户验收决定何时能提款、开始计费及收到现金。下表汇总 CoreWeave 已公开披露的融资工具。余额、到期和流动性采用 2026-09-30 快照，季后融资单独更新。</p>
+    <dl class="capacity-metrics">
+      <div><dt>债务本金</dt><dd><strong>475.05 亿美元</strong><span>账面值 468.73 亿，2025 年末本金 216.15 亿</span><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></dd></div>
+      <div><dt>公司披露流动性</dt><dd><strong>98.37 亿美元</strong><span>含现有授信可用额。受限现金 22.82 亿单列</span><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=55" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 流动性披露 ↗</a></dd></div>
+      <div><dt>2026 年前三季度融资现金流净额</dt><dd><strong>213.46 亿美元</strong><span>含借债、还本金、发股及可转债对冲支出</span><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=14" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 现金流量表 ↗</a></dd></div>
+    </dl>
+    <div class="financing-overview">
+      <div><h3>本金到期分布（亿美元）</h3><ol class="financing-maturities"><li>
+    <span>2026 年剩余</span><span class="financing-bar" aria-hidden="true"><i style="width:12.38%"></i></span>
+    <strong>24.33</strong>
+  </li><li>
+    <span>2027 年</span><span class="financing-bar" aria-hidden="true"><i style="width:55.86%"></i></span>
+    <strong>109.74</strong>
+  </li><li>
+    <span>2028 年</span><span class="financing-bar" aria-hidden="true"><i style="width:27.89%"></i></span>
+    <strong>54.79</strong>
+  </li><li>
+    <span>2029 年</span><span class="financing-bar" aria-hidden="true"><i style="width:24.06%"></i></span>
+    <strong>47.27</strong>
+  </li><li>
+    <span>2030 年</span><span class="financing-bar" aria-hidden="true"><i style="width:21.62%"></i></span>
+    <strong>42.47</strong>
+  </li><li>
+    <span>2031 年及以后（合计）</span><span class="financing-bar" aria-hidden="true"><i style="width:100.00%"></i></span>
+    <strong>196.45</strong>
+  </li></ol><div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=34" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 本金到期表 ↗</a></div></div>
+      <div><h3>流动性来源</h3><dl class="financing-list"><div>
+    <dt>现金及现金等价物 <strong>41.22 亿</strong></dt>
+    <dd>期末余额</dd>
+  </div><div>
+    <dt>可交易证券 <strong>0.62 亿</strong></dt>
+    <dd>期末余额</dd>
+  </div><div>
+    <dt>循环信贷可用额 <strong>7.54 亿</strong></dt>
+    <dd>25 亿总额度减 12 亿已借款及 5.46 亿信用证</dd>
+  </div><div>
+    <dt>项目贷款可用额度 <strong>48.99 亿</strong></dt>
+    <dd>按披露的 56.53 亿授信可用额减去 7.54 亿循环信贷可用额计算，对应 DDTL 4.0 与 5.5 的合计，须符合项目提款条件</dd>
+  </div></dl><div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=55" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 流动性披露 ↗</a></div></div>
+    </div>
+    <details class="stock-revisions"><summary>展开前三季度融资现金流分项</summary>
+      <dl class="financing-list"><div>
+    <dt>债务发行净收款 <strong>270.48 亿</strong></dt>
+
+  </div><div>
+    <dt>偿还债务本金 <strong>-75.63 亿</strong></dt>
+
+  </div><div>
+    <dt>私募发股净收款 <strong>29.82 亿</strong></dt>
+
+  </div><div>
+    <dt>可转债封顶看涨期权支出 <strong>-10.58 亿</strong></dt>
+
+  </div><div>
+    <dt>其他融资现金流 <strong>-0.63 亿</strong></dt>
+
+  </div></dl>
+      <p>同期支付现金利息 13.39 亿美元，按扣除资本化利息后的财报口径列示。</p>
+      <div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=14" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 现金流量表 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=15" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 现金利息与非现金融资 ↗</a></div>
+    </details>
+    <h3>2027 年资金需求与管理层估计</h3>
+    <p class="stock-section-intro">FinRead 测算的是资本开支、经营现金流和还本形成的初步资金需求。CFO 给出的是履行现有订单情景下的母公司新增筹资估计。项目贷款的可用性与客户收款时间决定两者如何衔接。</p>
+    <dl class="financing-list"><div>
+    <dt>2027 年现金资本开支与到期本金 <strong>320 + 109.74 亿美元</strong></dt>
+    <dd>320 亿为 FinRead 现金 CapEx 基准假设。109.74 亿为 Q3 10-Q 的全年到期本金。<div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></dd>
+  </div><div>
+    <dt>扣除常态经营现金流 <strong>−110 亿美元</strong></dt>
+    <dd>FinRead 基准假设。现金流依交付、计费、回款和利息变化，已将大额预付款到账波动平滑处理。</dd>
+  </div><div>
+    <dt>初步资金需求 <strong>319.74 亿美元</strong></dt>
+    <dd>项目贷款实际提款可以覆盖这笔需求的一部分。后续按季度核对期初可动用资金、额外预付款、项目提款及融资租赁本金，逐项匹配支出发生时间与资金到账时间。</dd>
+  </div><div>
+    <dt>用于履行订单的资金及投入 <strong>约 90 亿预付款及押金 · 约 50 亿既有 DDTL · 约 90 亿在建投入</strong></dt>
+    <dd>均为 CFO 12 月 1 日口径。预付款与押金为预期收款，DDTL 需满足提款条件，已记账的在建项目投入对应未来部署的资产。CFO 另提到正在推介的项目贷款及 2027 年 EBITDA 扣利息后的增长预期。<div class="stock-sources"><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CoreWeave CFO 发言记录 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Transcript-_1_.pdf#page=4" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 财报会，第 4 页 ↗</a></div></dd>
+  </div><div>
+    <dt>母公司新增筹资 <strong>低于 50 亿美元</strong></dt>
+    <dd>CFO 对只履行现有订单的条件估计。公司未发布逐项现金流对账。分别跟踪资金来源实际到账、用途限制、以及项目验收日期。<div class="stock-sources"><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CoreWeave CFO 发言记录 ↗</a></div></dd>
+  </div></dl>
+    <h3>最新项目贷款</h3><div class="financing-project" id="stock-crwv-funding-dalton">
+    <h4>Dalton 4 · Meta 支持的 GPU 项目贷</h4><p class="stock-dateline">12 月 3 日彭博报道交易定价 · 正式交割与托管款释放待核</p>
+    <p>约 43 亿美元、六年期。CFO 在 12 月 1 日介绍的推介利差为 SOFR + 325 bp，彭博 12 月 3 日报道利差降至 SOFR + 300 bp。DBRS 给项目主体和贷款临时评级 (P) A (low)。项目贷款以 GPU 和 Meta 照付不议订单 5 为基础，母公司在安装阶段有分批出资义务。DBRS 稳定运行后的基准偿债覆盖倍数为 1.20×。</p><p class="stock-watch"><b>验证点</b> 评级文件预计交割时一次放款入托管账户。设备安装计划覆盖 2026 年 11 月至 2027 年 4 月，分三批。核对正式交割、母公司项目出资、各批 GPU 安装测试与托管款释放，再跟踪客户起算和回款。</p>
+    <a class="capacity-project-link" href="#stock-crwv-site-dalton">查看园区交付</a> · <a class="capacity-project-link" href="#stock-crwv-customers">查看客户合同</a>
+    <div class="stock-sources"><a class="evidence" href="https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc" target="_blank" rel="noopener noreferrer">Morningstar DBRS · Dalton 4 拟议贷款评级 ↗</a> <a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CoreWeave CFO 发言记录 ↗</a> <a class="evidence" href="https://finance.yahoo.com/technology/ai/articles/coreweave-cuts-4-3-billion-192309013.html" target="_blank" rel="noopener noreferrer">Bloomberg · 12月3日贷款条款更新（正式分发） ↗</a></div>
+  </div>
+    <h3>存量债务台账</h3>
+    <p class="stock-section-intro">本金余额取自 10-Q。额度、票面利率与有效利率沿用各笔披露。到期月份采用三季报债务表，实际偿还包含提前摊还。</p>
+    <details class="stock-revisions financing-ledger">
+      <summary>项目贷款 · DDTL · 176.39 亿美元</summary>
+      <div class="stock-table-scroll" tabindex="0" role="region" aria-label="项目贷款 · DDTL">
+        <table class="financing-table">
+          <thead><tr><th scope="col">工具／发行日期</th><th scope="col">期末本金（亿）</th><th scope="col">规模／利率／到期</th><th scope="col">结构与来源</th></tr></thead>
+          <tbody><tr>
+      <th scope="row">DDTL 1.0<span class="capacity-note">2023-07</span></th>
+      <td><strong>11.39</strong></td>
+      <td>23 亿额度<br>有效利率 15%<span class="capacity-note">到期 2028-03</span></td>
+      <td>母公司担保。Blackstone、Magnetar 牵头，计算设备融资。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm" target="_blank" rel="noopener noreferrer">SEC · 2025 债务及转售文件 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">DDTL 2.0<span class="capacity-note">2024-05</span></th>
+      <td><strong>27.96</strong></td>
+      <td>75 亿初始额度，后为 76 亿<br>SOFR + 6% 至 13%，取决于客户信用<span class="capacity-note">到期 2030-08</span></td>
+      <td>母公司担保。余额按三季报单列 2.0，另有 2.1 分期。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm" target="_blank" rel="noopener noreferrer">SEC · 2025 债务及转售文件 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">DDTL 2.1<span class="capacity-note">2025-09</span></th>
+      <td><strong>24.94</strong></td>
+      <td>30 亿新增分期额度<br>SOFR + 4.25%<span class="capacity-note">到期 2031-03</span></td>
+      <td>母公司担保。提款窗口至 2026 年 3 月，2026 年 7 月起按季度摊还。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm" target="_blank" rel="noopener noreferrer">SEC · 2025 债务及转售文件 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">DDTL 3.0<span class="capacity-note">2025-07</span></th>
+      <td><strong>23.23</strong></td>
+      <td>26 亿额度<br>SOFR + 4.00%<span class="capacity-note">到期 2030-08</span></td>
+      <td>母公司担保。公司点名支持 OpenAI，但未公布具体园区分配。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000033/ddtl30pressrelease-ex991x6.htm" target="_blank" rel="noopener noreferrer">SEC · DDTL 3.0 公告 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">DDTL 4.0<span class="capacity-note">2026-03</span></th>
+      <td><strong>45.83</strong></td>
+      <td>85 亿额度<br>浮息 SOFR + 2.25%，固息为美国国债基准 + 2.00%<span class="capacity-note">到期 2032-03</span></td>
+      <td>对母公司无追索，保留特定例外担保。提款窗口至 2027 年 6 月 30 日。借款主体亦出现在 Polaris Forge 1 的部分租约里。 <a class="capacity-project-link" href="#stock-crwv-site-polaris-forge-1">查看园区交付</a><div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/crwv-20260330.htm" target="_blank" rel="noopener noreferrer">SEC · DDTL 4.0 8-K ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm" target="_blank" rel="noopener noreferrer">SEC · Applied Digital 年报租约披露 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">DDTL 5.0<span class="capacity-note">2026-05</span></th>
+      <td><strong>27.49</strong></td>
+      <td>31 亿额度<br>SOFR + 4.50%<span class="capacity-note">到期 2031-11</span></td>
+      <td>母公司担保。提款窗口至 2026 年 9 月 30 日，2026 年 11 月起按月摊还。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000236/crwv-20260515.htm" target="_blank" rel="noopener noreferrer">SEC · DDTL 5.0 8-K ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">DDTL 5.5<span class="capacity-note">2026-08</span></th>
+      <td><strong>15.55</strong></td>
+      <td>26 亿额度<br>期限 SOFR + 5.50%<span class="capacity-note">到期 2031-09</span></td>
+      <td>母公司担保。支持较短期客户合同，提款窗口至 2026 年 12 月 31 日，2027 年 2 月起按月摊还，并有现金流提前还款条款。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/crwv-20260807.htm" target="_blank" rel="noopener noreferrer">SEC · DDTL 5.5 8-K ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </details><details class="stock-revisions financing-ledger">
+      <summary>高级无担保债券 · 100.22 亿美元</summary>
+      <div class="stock-table-scroll" tabindex="0" role="region" aria-label="高级无担保债券">
+        <table class="financing-table">
+          <thead><tr><th scope="col">工具／发行日期</th><th scope="col">期末本金（亿）</th><th scope="col">规模／利率／到期</th><th scope="col">结构与来源</th></tr></thead>
+          <tbody><tr>
+      <th scope="row">2030 美元债<span class="capacity-note">2025-05</span></th>
+      <td><strong>20.00</strong></td>
+      <td>20 亿美元面值<br>固定票息 9.25%<span class="capacity-note">到期 2030-06</span></td>
+      <td>母公司发行，指定子公司提供无担保担保。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000025/crwv-20250527.htm" target="_blank" rel="noopener noreferrer">SEC · 2030 年美元债 8-K ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">2031 美元债（9.00%）<span class="capacity-note">2025-07</span></th>
+      <td><strong>17.50</strong></td>
+      <td>17.50 亿美元面值<br>固定票息 9.00%<span class="capacity-note">到期 2031-02</span></td>
+      <td>母公司发行，指定子公司提供无担保担保。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000119312525165924/d73657d8k.htm" target="_blank" rel="noopener noreferrer">SEC · 9.00% 美元债 8-K ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">2031 美元债（9.75%）<span class="capacity-note">2026-04</span></th>
+      <td><strong>27.50</strong></td>
+      <td>27.50 亿美元面值<br>固定票息 9.75%<span class="capacity-note">到期 2031-10</span></td>
+      <td>母公司发行，用于一般公司用途。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000183/crwv-20260416.htm" target="_blank" rel="noopener noreferrer">SEC · 9.75% 美元债 8-K ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">2032 美元债<span class="capacity-note">2026-06</span></th>
+      <td><strong>12.50</strong></td>
+      <td>12.50 亿美元面值<br>固定票息 9.625%<span class="capacity-note">到期 2032-07</span></td>
+      <td>母公司发行，用于一般公司用途。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/crwv-20260618.htm" target="_blank" rel="noopener noreferrer">SEC · 2032 年美元与欧元债 8-K ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">2032 欧元债<span class="capacity-note">2026-06</span></th>
+      <td><strong>22.72</strong></td>
+      <td>20 亿欧元面值<br>固定票息 8.50%<span class="capacity-note">到期 2032-07</span></td>
+      <td>余额沿用三季报的美元列示值。公司签订了跨币种利率互换。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/crwv-20260618.htm" target="_blank" rel="noopener noreferrer">SEC · 2032 年美元与欧元债 8-K ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </details><details class="stock-revisions financing-ledger">
+      <summary>高级无担保可转债 · 107.88 亿美元</summary>
+      <div class="stock-table-scroll" tabindex="0" role="region" aria-label="高级无担保可转债">
+        <table class="financing-table">
+          <thead><tr><th scope="col">工具／发行日期</th><th scope="col">期末本金（亿）</th><th scope="col">规模／利率／到期</th><th scope="col">结构与来源</th></tr></thead>
+          <tbody><tr>
+      <th scope="row">2031 可转债<span class="capacity-note">2025-12</span></th>
+      <td><strong>25.88</strong></td>
+      <td>约 25.88 亿美元面值<br>固定票息 1.75%<span class="capacity-note">到期 2031-12</span></td>
+      <td>初始转股价约 107.80 美元，封顶价格 215.60 美元，期权成本 3.40 亿。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000105/crwv-20251208.htm" target="_blank" rel="noopener noreferrer">SEC · 2031 年可转债 8-K ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">2032 可转债<span class="capacity-note">2026-04</span></th>
+      <td><strong>40.00</strong></td>
+      <td>40 亿美元面值<br>固定票息 1.75%<span class="capacity-note">到期 2032-10</span></td>
+      <td>初始转股价约 119.60 美元，封顶价格 230 美元，期权成本 4.92 亿。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000164/crwv-20260409.htm" target="_blank" rel="noopener noreferrer">SEC · 2032 年可转债 8-K ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">2033 可转债<span class="capacity-note">2026-09</span></th>
+      <td><strong>42.00</strong></td>
+      <td>42 亿美元面值<br>固定票息 2.875%<span class="capacity-note">到期 2033-04</span></td>
+      <td>初始转股价约 97.85 美元，封顶价格 199.70 美元，期权成本 5.66 亿。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000432/crwv-20260917.htm" target="_blank" rel="noopener noreferrer">SEC · 2033 年可转债 8-K ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </details><details class="stock-revisions financing-ledger">
+      <summary>循环信贷、供应商与其他借款 · 90.56 亿美元</summary>
+      <div class="stock-table-scroll" tabindex="0" role="region" aria-label="循环信贷、供应商与其他借款">
+        <table class="financing-table">
+          <thead><tr><th scope="col">工具／发行日期</th><th scope="col">期末本金（亿）</th><th scope="col">规模／利率／到期</th><th scope="col">结构与来源</th></tr></thead>
+          <tbody><tr>
+      <th scope="row">循环信贷<span class="capacity-note">2024–2025 扩额</span></th>
+      <td><strong>12.00</strong></td>
+      <td>6.50 亿 → 15 亿 → 25 亿额度<br>有效利率 7%<span class="capacity-note">到期 2029-11</span></td>
+      <td>母公司有担保额度。三季度末尚可用 7.54 亿，含额度被信用证占用的影响。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/crwv-20250930.htm" target="_blank" rel="noopener noreferrer">SEC · 循环信贷历次扩额 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">OEM 设备与软件融资<span class="capacity-note">多期</span></th>
+      <td><strong>76.61</strong></td>
+      <td>逐笔合同未完整披露<br>有追索部分有效利率 10%，无追索部分 9%<span class="capacity-note">到期 2026-10 至 2030-07</span></td>
+      <td>余额含有追索 68.91 亿、无追索 7.70 亿。前三季度有 14.69 亿设备相关负债因签订 OEM 融资协议重分类为债务，属于非现金变动。 <div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=15" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 现金利息与非现金融资 ↗</a></div></td>
+    </tr><tr>
+      <th scope="row">Magnetar 相关借款<span class="capacity-note">2024–2025</span></th>
+      <td><strong>1.95</strong></td>
+      <td>原收可退还押金 2.30 亿<br>有效利率 12%<span class="capacity-note">到期 2029-01</span></td>
+      <td>MagAI 容量协议安排。2026 年 6 月已支付 1 亿，季末余额含应计赎回溢价。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a></div></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </details>
+    <h3>股权、客户资金、租赁与其他安排</h3>
+    <dl class="financing-list"><div>
+    <dt>客户预付款与押金 <strong>约 90 亿美元 · 12 月 1 日 CFO 收款预期</strong></dt>
+    <dd>三季度电话会披露其中超过 30 亿涉及已还清设备贷款的存量算力续签。三季度末递延收入约 100 亿，另有 19 亿因合同在季内变为可取消而从递延收入重分类至客户负债。跟踪实收、退款或抵扣条款、受限余额，以及预付款在经营现金流中的反映。<div class="stock-sources"><a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CoreWeave CFO 发言记录 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Transcript-_1_.pdf#page=4" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 财报会，第 4 页 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q ↗</a></div></dd>
+  </div><div>
+    <dt>NVIDIA 战略定增 <strong>20 亿美元 · 已发行</strong></dt>
+    <dd>2026 年 1 月，每股 87.20 美元，约 2,294 万股。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000044/crwv-20260123.htm" target="_blank" rel="noopener noreferrer">SEC · NVIDIA 战略投资 8-K ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=55" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 流动性披露 ↗</a></div></dd>
+  </div><div>
+    <dt>Jane Street 战略定增 <strong>10 亿美元 · 已发行</strong></dt>
+    <dd>2026 年 4 月，每股 109 美元，约 917 万股。另有约 60 亿美元云服务承诺，两个金额分别追踪。<div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/jane-street-signs-6-billion-ai-cloud-agreement-with-coreweave" target="_blank" rel="noopener noreferrer">CoreWeave / Jane Street · 战略投资 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=55" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 流动性披露 ↗</a></div></dd>
+  </div><div>
+    <dt>ATM 市价增发计划 <strong>最多 3,500 万股 · 截至 Q3 未用</strong></dt>
+    <dd>2026 年 9 月启动，可按市价卖股或通过设上下限的远期交易融资。实际价格、净募资、结算日和稀释取决于成交。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000162828026062362/coreweave-424b5.htm" target="_blank" rel="noopener noreferrer">SEC · ATM 募股补充文件 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=55" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 流动性披露 ↗</a></div></dd>
+  </div><div>
+    <dt>经营与融资租赁 <strong>193.46 亿美元 · 期末租赁负债现值</strong></dt>
+    <dd>经营租赁 186.97 亿，融资租赁 6.49 亿。2027 年对已确认租赁负债的未折现付款分别为 23.75 亿和 3.61 亿。尚未起租的租赁预计未来未折现付款 474 亿，横跨多年，公司另披露若干金额存在不确定性的租约。测算资金需求时，经营租金需与经营现金流假设对账。<div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=30" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 租赁附注 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q ↗</a></div></dd>
+  </div><div>
+    <dt>共同投资与第三方算力 <strong>前三季度合资及 VIE 投资现金流出 9.60 亿美元</strong></dt>
+    <dd>数据中心开发相关的部分未并表 VIE 获承诺出资约 19 亿，季末已投入 8.59 亿。CoreWeave Omni 通过第三方持有的基础设施提供服务，管理层称已签首个客户，逐笔规模、资金承担及收入分成待披露。<div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=14" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 现金流量表 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Transcript-_1_.pdf#page=4" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 财报会，第 4 页 ↗</a></div></dd>
+  </div><div>
+    <dt>数据中心服务商业主融资与租赁抵销 <strong>3.05 亿美元贷款额度 · CoreWeave 为出借方</strong></dt>
+    <dd>CoreWeave 向一个服务商提供设备建设贷款。季末贷款应收总额 3.00 亿，与该安排下 2.29 亿融资义务及租赁负债按财报规则抵销后列示。项目合同中双方仍有各自的现金流义务。<div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=40" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 服务商融资与收购票据 ↗</a></div></dd>
+  </div></dl>
+    <h3>园区业主融资</h3>
+    <p class="stock-section-intro">下列借款由园区业主或其项目公司承担。CoreWeave 的现金流影响来自相关租金、托管支出、项目出资及合同担保。</p>
+    <dl class="financing-list"><div id="stock-crwv-funding-helios">
+    <dt>Helios 一、二期 <strong>一期 14 亿美元贷款额度 · 二期 35 亿美元债券</strong></dt>
+    <dd><p>借款主体 Galaxy 项目公司</p>一期 2025 年 8 月签约，利率 SOFR + 475 bp，2028 年 8 月到期。二期 2026 年 7 月发行 9.875% 优先有担保债，2031 年到期。CoreWeave 支付合同租金，其 GPU 部署资金需另核。 <a class="capacity-project-link" href="#stock-crwv-site-helios">查看园区交付</a><div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm" target="_blank" rel="noopener noreferrer">SEC · Galaxy 三季度 10-Q ↗</a></div></dd>
+  </div><div id="stock-crwv-funding-polaris-forge-1">
+    <dt>Polaris Forge 1 <strong>23.50 亿美元优先有担保债</strong></dt>
+    <dd><p>借款主体 Applied Digital 项目公司</p>9.25% 票息，2030 年到期。用途含建设、置换 SMBC 贷款及储备。部分机房租约经修改或转移至 DDTL 4.0 借款主体，CoreWeave 对相关租约另外提供触发式担保。 <a class="capacity-project-link" href="#stock-crwv-site-polaris-forge-1">查看园区交付</a><div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000002/apldq226earningsrelease.htm" target="_blank" rel="noopener noreferrer">SEC · Applied Digital 项目债发售 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm" target="_blank" rel="noopener noreferrer">SEC · Applied Digital 年报租约披露 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/crwv-20260330.htm" target="_blank" rel="noopener noreferrer">SEC · DDTL 4.0 8-K ↗</a></div></dd>
+  </div><div>
+    <dt>Core Scientific 托管园区 <strong>33 亿美元优先有担保债</strong></dt>
+    <dd><p>借款主体 Core Scientific Finance</p>2026 年 5 月发行，票息 7.75%，2031 年到期。业主前三季度有 1.809 亿美元资本开支由 CoreWeave 按托管协议出资，季末另披露约 2.022 亿未来支出将按发票转给 CoreWeave。 <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm" target="_blank" rel="noopener noreferrer">SEC · Core Scientific Q3 10-Q ↗</a></div></dd>
+  </div></dl>
+    <details class="stock-revisions"><summary>展开上市前后融资与股本沿革</summary><dl class="financing-list"><div>
+    <dt>2021–2023 · Magnetar 早期债与股权</dt>
+    <dd>2021 年发行 0.50 亿美元有担保可转票据。2022 年 10 月至 2023 年 4 月发行 1.25 亿有担保票据，附认股权证。2023 年 4 月一级股权融资 4.20 亿。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm" target="_blank" rel="noopener noreferrer">SEC · 2025 债务及转售文件 ↗</a> <a class="evidence" href="https://www.prnewswire.com/news-releases/coreweave-secures-1-1-billion-in-series-c-funding-to-drive-the-next-generation-of-cloud-computing-for-the-future-of-ai-302133328.html" target="_blank" rel="noopener noreferrer">CoreWeave · Series C 与早期融资公告 ↗</a></div></dd>
+  </div><div>
+    <dt>2023-12 / 2024-11 · 两笔老股交易</dt>
+    <dd>披露规模分别为 6.42 亿和 6.50 亿美元。交易款项对应原股东出售股份。<div class="stock-sources"><a class="evidence" href="https://www.prnewswire.com/news-releases/coreweave-secures-1-1-billion-in-series-c-funding-to-drive-the-next-generation-of-cloud-computing-for-the-future-of-ai-302133328.html" target="_blank" rel="noopener noreferrer">CoreWeave · Series C 与早期融资公告 ↗</a> <a class="evidence" href="https://investors.coreweave.com/news/news-details/2024/CoreWeave-Expands-Investor-Base-with-650-Million-Secondary-Sale/default.aspx" target="_blank" rel="noopener noreferrer">CoreWeave · 2024 年老股交易 ↗</a></div></dd>
+  </div><div>
+    <dt>2024-05 · Series C</dt>
+    <dd>Coatue 领投，公开公告新募资约 11 亿美元。与该轮相关的回售权于 2025 年 9 月达到股价条件后自动终止。<div class="stock-sources"><a class="evidence" href="https://www.prnewswire.com/news-releases/coreweave-secures-1-1-billion-in-series-c-funding-to-drive-the-next-generation-of-cloud-computing-for-the-future-of-ai-302133328.html" target="_blank" rel="noopener noreferrer">CoreWeave · Series C 与早期融资公告 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a></div></dd>
+  </div><div>
+    <dt>2024-12 / 2025-03 · IPO 前定期贷款</dt>
+    <dd>2024 年 10 亿美元定期贷款已全额借入，并于 2025 年 4 月偿清。2025 年 3 月的 3 亿无担保额度在 IPO 时终止，未提款。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000014/crwv-20250331.htm" target="_blank" rel="noopener noreferrer">SEC · 2025 Q1 10-Q ↗</a></div></dd>
+  </div><div>
+    <dt>2025-03 / 04 · IPO 及超额配售</dt>
+    <dd>发行价 40 美元，公司扣除承销折扣及佣金后合计收到约 14.91 亿美元。部分募资用于偿还 2024 年定期贷款。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000014/crwv-20250331.htm" target="_blank" rel="noopener noreferrer">SEC · 2025 Q1 10-Q ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=14" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 现金流量表 ↗</a></div></dd>
+  </div><div>
+    <dt>2025-03 · OpenAI 合同配股</dt>
+    <dd>CoreWeave 按 40 美元发行 875 万股给 OpenAI，发行时价值 3.50 亿美元。公司将该非现金客户激励作为资产入账，并随合同履行计入收入抵减。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000014/crwv-20250331.htm" target="_blank" rel="noopener noreferrer">SEC · 2025 Q1 10-Q ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000119312525052207/d899798dex1025.htm" target="_blank" rel="noopener noreferrer">SEC · OpenAI 股份发行协议 ↗</a></div></dd>
+  </div><div>
+    <dt>2026-04 · 收购对价票据完成转股</dt>
+    <dd>2025 年一项收购发行的 1.72 亿美元票据按每股 106.61 美元转换为普通股。该票据 2025 年末账面值 1.68 亿，2026 年三季度末余额为零。<div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q 债务附注 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=40" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 服务商融资与收购票据 ↗</a></div></dd>
+  </div></dl></details>
   </section>
     <section class="stock-section" id="stock-crwv-signals"><h2>叙事与市场情绪</h2><ul class="stock-observations"><li><div class="stock-dateline"><time datetime="2026-12-03">2026-12-03</time> · 融资与信用</div>
     <h3>项目利差改善和母公司信用仍要分开</h3><p>新贷款报道以Meta合同及芯片抵押解释较低成本；同一报道列CoreWeave2032债券收益率约15.2%。前者是指示项目条款，后者是二级市场收益率，风险和本金摊还安排不同。</p>

@@ -15,6 +15,7 @@
   "projects": [
     {
       "name": "Helios · 德州",
+      "id": "helios",
       "note": "一期至三期共 526 MW IT，其中二期 260 MW。",
       "sources": ["galaxyDeck"],
       "milestones": [
@@ -26,6 +27,7 @@
     },
     {
       "name": "Polaris Forge 1 · 北达科他",
+      "id": "polaris-forge-1",
       "note": "共 400 MW IT。",
       "sources": ["apldDeck", "apldEarnings"],
       "milestones": [

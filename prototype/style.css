@@ -442,7 +442,30 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .capacity-details dt { color:var(--ink); font-weight:650 }
 .capacity-details dd { margin:0 }
 .capacity-watch-heading { margin:18px 0 8px }
+.financing-section h3 { font-size:17px; margin:20px 0 6px }
+.financing-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.financing-overview h3 { margin-top:6px }
+.financing-maturities { list-style:none; display:grid; gap:10px; margin:12px 0; padding:0; font-size:.875rem; font-variant-numeric:tabular-nums }
+.financing-maturities li { display:grid; grid-template-columns:minmax(6rem,auto) minmax(0,1fr) 3.5rem; align-items:center; gap:8px }
+.financing-maturities strong { text-align:right }
+.financing-bar { display:block; height:.55rem; background:var(--shade) }
+.financing-bar i { display:block; height:100%; background:var(--wine) }
+.financing-list { margin:6px 0 12px }
+.financing-list>div { padding:8px 0; border-bottom:1px solid var(--rule) }
+.financing-list dt { font-weight:650 }
+.financing-list dt strong { color:var(--wine) }
+.financing-list dd { margin:2px 0 0; color:var(--muted); overflow-wrap:anywhere }
+.financing-list dd p { margin:0 0 2px }
+.financing-project { padding:12px; background:var(--shade) }
+.financing-project h4,.financing-project p { margin:0 0 5px }
+.financing-ledger { margin-top:8px }
+.financing-table { width:100%; min-width:40rem; border-collapse:collapse; background:var(--paper); font-size:.875rem; font-variant-numeric:tabular-nums }
+.financing-table thead { background:var(--shade) }
+.financing-table th,.financing-table td { padding:8px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top }
+.financing-table th:nth-child(2),.financing-table td:nth-child(2) { text-align:right; white-space:nowrap }
+.financing-table th:nth-child(3) { width:27% }
 @media(max-width:760px){
+  .financing-overview { grid-template-columns:1fr; gap:10px }
   .capacity-metrics { grid-template-columns:1fr; gap:6px }
   .capacity-metrics>div { padding:7px 10px }
   .capacity-timeline,.capacity-timeline tbody { display:block }

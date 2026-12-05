@@ -1,0 +1,144 @@
+{
+  "reviewed": "2026-12-05",
+  "snapshot": "2026-09-30",
+  "grossDebt": 47505,
+  "debtCosts": 632,
+  "priorDebt": 21615,
+  "liquidity": [
+    { "name": "现金及现金等价物", "amount": 4122, "scope": "期末余额" },
+    { "name": "可交易证券", "amount": 62, "scope": "期末余额" },
+    { "name": "循环信贷可用额", "amount": 754, "scope": "25 亿总额度减 12 亿已借款及 5.46 亿信用证" },
+    { "name": "项目贷款可用额度", "amount": 4899, "scope": "按披露的 56.53 亿授信可用额减去 7.54 亿循环信贷可用额计算，对应 DDTL 4.0 与 5.5 的合计，须符合项目提款条件" }
+  ],
+  "reportedLiquidity": 9837,
+  "restrictedCash": 2282,
+  "cashFlows": [
+    { "name": "债务发行净收款", "amount": 27048 },
+    { "name": "偿还债务本金", "amount": -7563 },
+    { "name": "私募发股净收款", "amount": 2982 },
+    { "name": "可转债封顶看涨期权支出", "amount": -1058 },
+    { "name": "其他融资现金流", "amount": -63 }
+  ],
+  "reportedFinancingCashFlow": 21346,
+  "cashInterestNetOfCapitalized": 1339,
+  "maturities": [
+    { "period": "2026 年剩余", "amount": 2433 },
+    { "period": "2027 年", "amount": 10974 },
+    { "period": "2028 年", "amount": 5479 },
+    { "period": "2029 年", "amount": 4727 },
+    { "period": "2030 年", "amount": 4247 },
+    { "period": "2031 年及以后（合计）", "amount": 19645 }
+  ],
+  "debtGroups": [
+    {
+      "name": "项目贷款 · DDTL",
+      "items": [
+        { "name": "DDTL 1.0", "date": "2023-07", "size": "23 亿额度", "amount": 1139, "pricing": "有效利率 15%", "maturity": "2028-03", "scope": "母公司担保。Blackstone、Magnetar 牵头，计算设备融资。", "sources": ["annual2025", "debt2025"] },
+        { "name": "DDTL 2.0", "date": "2024-05", "size": "75 亿初始额度，后为 76 亿", "amount": 2796, "pricing": "SOFR + 6% 至 13%，取决于客户信用", "maturity": "2030-08", "scope": "母公司担保。余额按三季报单列 2.0，另有 2.1 分期。", "sources": ["annual2025", "debt2025"] },
+        { "name": "DDTL 2.1", "date": "2025-09", "size": "30 亿新增分期额度", "amount": 2494, "pricing": "SOFR + 4.25%", "maturity": "2031-03", "scope": "母公司担保。提款窗口至 2026 年 3 月，2026 年 7 月起按季度摊还。", "sources": ["annual2025", "debt2025"] },
+        { "name": "DDTL 3.0", "date": "2025-07", "size": "26 亿额度", "amount": 2323, "pricing": "SOFR + 4.00%", "maturity": "2030-08", "scope": "母公司担保。公司点名支持 OpenAI，但未公布具体园区分配。", "sources": ["ddtl3", "annual2025"] },
+        { "name": "DDTL 4.0", "date": "2026-03", "size": "85 亿额度", "amount": 4583, "pricing": "浮息 SOFR + 2.25%，固息为美国国债基准 + 2.00%", "maturity": "2032-03", "scope": "对母公司无追索，保留特定例外担保。提款窗口至 2027 年 6 月 30 日。借款主体亦出现在 Polaris Forge 1 的部分租约里。", "projectId": "polaris-forge-1", "sources": ["ddtl4", "apldLease"] },
+        { "name": "DDTL 5.0", "date": "2026-05", "size": "31 亿额度", "amount": 2749, "pricing": "SOFR + 4.50%", "maturity": "2031-11", "scope": "母公司担保。提款窗口至 2026 年 9 月 30 日，2026 年 11 月起按月摊还。", "sources": ["ddtl5", "debt3q"] },
+        { "name": "DDTL 5.5", "date": "2026-08", "size": "26 亿额度", "amount": 1555, "pricing": "期限 SOFR + 5.50%", "maturity": "2031-09", "scope": "母公司担保。支持较短期客户合同，提款窗口至 2026 年 12 月 31 日，2027 年 2 月起按月摊还，并有现金流提前还款条款。", "sources": ["ddtl55", "debt3q"] }
+      ]
+    },
+    {
+      "name": "高级无担保债券",
+      "items": [
+        { "name": "2030 美元债", "date": "2025-05", "size": "20 亿美元面值", "amount": 2000, "pricing": "固定票息 9.25%", "maturity": "2030-06", "scope": "母公司发行，指定子公司提供无担保担保。", "sources": ["note2030"] },
+        { "name": "2031 美元债（9.00%）", "date": "2025-07", "size": "17.50 亿美元面值", "amount": 1750, "pricing": "固定票息 9.00%", "maturity": "2031-02", "scope": "母公司发行，指定子公司提供无担保担保。", "sources": ["note2031a"] },
+        { "name": "2031 美元债（9.75%）", "date": "2026-04", "size": "27.50 亿美元面值", "amount": 2750, "pricing": "固定票息 9.75%", "maturity": "2031-10", "scope": "母公司发行，用于一般公司用途。", "sources": ["note2031b", "debt3q"] },
+        { "name": "2032 美元债", "date": "2026-06", "size": "12.50 亿美元面值", "amount": 1250, "pricing": "固定票息 9.625%", "maturity": "2032-07", "scope": "母公司发行，用于一般公司用途。", "sources": ["note2032", "debt3q"] },
+        { "name": "2032 欧元债", "date": "2026-06", "size": "20 亿欧元面值", "amount": 2272, "pricing": "固定票息 8.50%", "maturity": "2032-07", "scope": "余额沿用三季报的美元列示值。公司签订了跨币种利率互换。", "sources": ["note2032", "debt3q"] }
+      ]
+    },
+    {
+      "name": "高级无担保可转债",
+      "items": [
+        { "name": "2031 可转债", "date": "2025-12", "size": "约 25.88 亿美元面值", "amount": 2588, "pricing": "固定票息 1.75%", "maturity": "2031-12", "scope": "初始转股价约 107.80 美元，封顶价格 215.60 美元，期权成本 3.40 亿。", "sources": ["cb2031", "annual2025"] },
+        { "name": "2032 可转债", "date": "2026-04", "size": "40 亿美元面值", "amount": 4000, "pricing": "固定票息 1.75%", "maturity": "2032-10", "scope": "初始转股价约 119.60 美元，封顶价格 230 美元，期权成本 4.92 亿。", "sources": ["cb2032", "debt3q"] },
+        { "name": "2033 可转债", "date": "2026-09", "size": "42 亿美元面值", "amount": 4200, "pricing": "固定票息 2.875%", "maturity": "2033-04", "scope": "初始转股价约 97.85 美元，封顶价格 199.70 美元，期权成本 5.66 亿。", "sources": ["cb2033", "debt3q"] }
+      ]
+    },
+    {
+      "name": "循环信贷、供应商与其他借款",
+      "items": [
+        { "name": "循环信贷", "date": "2024–2025 扩额", "size": "6.50 亿 → 15 亿 → 25 亿额度", "amount": 1200, "pricing": "有效利率 7%", "maturity": "2029-11", "scope": "母公司有担保额度。三季度末尚可用 7.54 亿，含额度被信用证占用的影响。", "sources": ["revolver", "annual2025", "debt3q"] },
+        { "name": "OEM 设备与软件融资", "date": "多期", "size": "逐笔合同未完整披露", "amount": 7661, "pricing": "有追索部分有效利率 10%，无追索部分 9%", "maturity": "2026-10 至 2030-07", "scope": "余额含有追索 68.91 亿、无追索 7.70 亿。前三季度有 14.69 亿设备相关负债因签订 OEM 融资协议重分类为债务，属于非现金变动。", "sources": ["debt3q", "nonCash3q"] },
+        { "name": "Magnetar 相关借款", "date": "2024–2025", "size": "原收可退还押金 2.30 亿", "amount": 195, "pricing": "有效利率 12%", "maturity": "2029-01", "scope": "MagAI 容量协议安排。2026 年 6 月已支付 1 亿，季末余额含应计赎回溢价。", "sources": ["annual2025", "debt3q"] }
+      ]
+    }
+  ],
+  "developments": [
+    {
+      "name": "Dalton 4 · Meta 支持的 GPU 项目贷",
+      "status": "12 月 3 日彭博报道交易定价 · 正式交割与托管款释放待核",
+      "detail": "约 43 亿美元、六年期。CFO 在 12 月 1 日介绍的推介利差为 SOFR + 325 bp，彭博 12 月 3 日报道利差降至 SOFR + 300 bp。DBRS 给项目主体和贷款临时评级 (P) A (low)。项目贷款以 GPU 和 Meta 照付不议订单 5 为基础，母公司在安装阶段有分批出资义务。DBRS 稳定运行后的基准偿债覆盖倍数为 1.20×。",
+      "watch": "评级文件预计交割时一次放款入托管账户。设备安装计划覆盖 2026 年 11 月至 2027 年 4 月，分三批。核对正式交割、母公司项目出资、各批 GPU 安装测试与托管款释放，再跟踪客户起算和回款。",
+      "projectId": "dalton",
+      "sources": ["dalton", "ubs", "loancost"]
+    }
+  ],
+  "bridge": [
+    { "name": "2027 年现金资本开支与到期本金", "amount": "320 + 109.74 亿美元", "scope": "320 亿为 FinRead 现金 CapEx 基准假设。109.74 亿为 Q3 10-Q 的全年到期本金。", "sources": ["debt3q"] },
+    { "name": "扣除常态经营现金流", "amount": "−110 亿美元", "scope": "FinRead 基准假设。现金流依交付、计费、回款和利息变化，已将大额预付款到账波动平滑处理。", "sources": [] },
+    { "name": "初步资金需求", "amount": "319.74 亿美元", "scope": "项目贷款实际提款可以覆盖这笔需求的一部分。后续按季度核对期初可动用资金、额外预付款、项目提款及融资租赁本金，逐项匹配支出发生时间与资金到账时间。", "sources": [] },
+    { "name": "用于履行订单的资金及投入", "amount": "约 90 亿预付款及押金 · 约 50 亿既有 DDTL · 约 90 亿在建投入", "scope": "均为 CFO 12 月 1 日口径。预付款与押金为预期收款，DDTL 需满足提款条件，已记账的在建项目投入对应未来部署的资产。CFO 另提到正在推介的项目贷款及 2027 年 EBITDA 扣利息后的增长预期。", "sources": ["ubs", "transcript"] },
+    { "name": "母公司新增筹资", "amount": "低于 50 亿美元", "scope": "CFO 对只履行现有订单的条件估计。公司未发布逐项现金流对账。分别跟踪资金来源实际到账、用途限制、以及项目验收日期。", "sources": ["ubs"] }
+  ],
+  "otherFunding": [
+    { "name": "客户预付款与押金", "amount": "约 90 亿美元 · 12 月 1 日 CFO 收款预期", "detail": "三季度电话会披露其中超过 30 亿涉及已还清设备贷款的存量算力续签。三季度末递延收入约 100 亿，另有 19 亿因合同在季内变为可取消而从递延收入重分类至客户负债。跟踪实收、退款或抵扣条款、受限余额，以及预付款在经营现金流中的反映。", "sources": ["ubs", "transcript", "filing"] },
+    { "name": "NVIDIA 战略定增", "amount": "20 亿美元 · 已发行", "detail": "2026 年 1 月，每股 87.20 美元，约 2,294 万股。", "sources": ["nvidiaEquity", "liquidity3q"] },
+    { "name": "Jane Street 战略定增", "amount": "10 亿美元 · 已发行", "detail": "2026 年 4 月，每股 109 美元，约 917 万股。另有约 60 亿美元云服务承诺，两个金额分别追踪。", "sources": ["janeStreet", "liquidity3q"] },
+    { "name": "ATM 市价增发计划", "amount": "最多 3,500 万股 · 截至 Q3 未用", "detail": "2026 年 9 月启动，可按市价卖股或通过设上下限的远期交易融资。实际价格、净募资、结算日和稀释取决于成交。", "sources": ["atm", "liquidity3q"] },
+    { "name": "经营与融资租赁", "amount": "193.46 亿美元 · 期末租赁负债现值", "detail": "经营租赁 186.97 亿，融资租赁 6.49 亿。2027 年对已确认租赁负债的未折现付款分别为 23.75 亿和 3.61 亿。尚未起租的租赁预计未来未折现付款 474 亿，横跨多年，公司另披露若干金额存在不确定性的租约。测算资金需求时，经营租金需与经营现金流假设对账。", "sources": ["leases3q", "filing"] },
+    { "name": "共同投资与第三方算力", "amount": "前三季度合资及 VIE 投资现金流出 9.60 亿美元", "detail": "数据中心开发相关的部分未并表 VIE 获承诺出资约 19 亿，季末已投入 8.59 亿。CoreWeave Omni 通过第三方持有的基础设施提供服务，管理层称已签首个客户，逐笔规模、资金承担及收入分成待披露。", "sources": ["cash3q", "filing", "transcript"] },
+    { "name": "数据中心服务商业主融资与租赁抵销", "amount": "3.05 亿美元贷款额度 · CoreWeave 为出借方", "detail": "CoreWeave 向一个服务商提供设备建设贷款。季末贷款应收总额 3.00 亿，与该安排下 2.29 亿融资义务及租赁负债按财报规则抵销后列示。项目合同中双方仍有各自的现金流义务。", "sources": ["serviceProvider"] }
+  ],
+  "partnerFunding": [
+    { "name": "Helios 一、二期", "borrower": "Galaxy 项目公司", "amount": "一期 14 亿美元贷款额度 · 二期 35 亿美元债券", "detail": "一期 2025 年 8 月签约，利率 SOFR + 475 bp，2028 年 8 月到期。二期 2026 年 7 月发行 9.875% 优先有担保债，2031 年到期。CoreWeave 支付合同租金，其 GPU 部署资金需另核。", "projectId": "helios", "sources": ["helios"] },
+    { "name": "Polaris Forge 1", "borrower": "Applied Digital 项目公司", "amount": "23.50 亿美元优先有担保债", "detail": "9.25% 票息，2030 年到期。用途含建设、置换 SMBC 贷款及储备。部分机房租约经修改或转移至 DDTL 4.0 借款主体，CoreWeave 对相关租约另外提供触发式担保。", "projectId": "polaris-forge-1", "sources": ["apldNotes", "apldLease", "ddtl4"] },
+    { "name": "Core Scientific 托管园区", "borrower": "Core Scientific Finance", "amount": "33 亿美元优先有担保债", "detail": "2026 年 5 月发行，票息 7.75%，2031 年到期。业主前三季度有 1.809 亿美元资本开支由 CoreWeave 按托管协议出资，季末另披露约 2.022 亿未来支出将按发票转给 CoreWeave。", "sources": ["coreScientific"] }
+  ],
+  "history": [
+    { "name": "2021–2023 · Magnetar 早期债与股权", "detail": "2021 年发行 0.50 亿美元有担保可转票据。2022 年 10 月至 2023 年 4 月发行 1.25 亿有担保票据，附认股权证。2023 年 4 月一级股权融资 4.20 亿。", "sources": ["debt2025", "seriesC"] },
+    { "name": "2023-12 / 2024-11 · 两笔老股交易", "detail": "披露规模分别为 6.42 亿和 6.50 亿美元。交易款项对应原股东出售股份。", "sources": ["seriesC", "secondary2024"] },
+    { "name": "2024-05 · Series C", "detail": "Coatue 领投，公开公告新募资约 11 亿美元。与该轮相关的回售权于 2025 年 9 月达到股价条件后自动终止。", "sources": ["seriesC", "annual2025"] },
+    { "name": "2024-12 / 2025-03 · IPO 前定期贷款", "detail": "2024 年 10 亿美元定期贷款已全额借入，并于 2025 年 4 月偿清。2025 年 3 月的 3 亿无担保额度在 IPO 时终止，未提款。", "sources": ["q125"] },
+    { "name": "2025-03 / 04 · IPO 及超额配售", "detail": "发行价 40 美元，公司扣除承销折扣及佣金后合计收到约 14.91 亿美元。部分募资用于偿还 2024 年定期贷款。", "sources": ["q125", "cash3q"] },
+    { "name": "2025-03 · OpenAI 合同配股", "detail": "CoreWeave 按 40 美元发行 875 万股给 OpenAI，发行时价值 3.50 亿美元。公司将该非现金客户激励作为资产入账，并随合同履行计入收入抵减。", "sources": ["q125", "openaiShares"] },
+    { "name": "2026-04 · 收购对价票据完成转股", "detail": "2025 年一项收购发行的 1.72 亿美元票据按每股 106.61 美元转换为普通股。该票据 2025 年末账面值 1.68 亿，2026 年三季度末余额为零。", "sources": ["debt3q", "serviceProvider"] }
+  ],
+  "sources": {
+    "debt3q": ["CoreWeave · Q3 10-Q 债务附注", "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=33"],
+    "maturities3q": ["CoreWeave · Q3 本金到期表", "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=34"],
+    "cash3q": ["CoreWeave · Q3 现金流量表", "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=14"],
+    "nonCash3q": ["CoreWeave · Q3 现金利息与非现金融资", "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=15"],
+    "liquidity3q": ["CoreWeave · Q3 流动性披露", "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=55"],
+    "leases3q": ["CoreWeave · Q3 租赁附注", "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=30"],
+    "debt2025": ["SEC · 2025 债务及转售文件", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm"],
+    "q125": ["SEC · 2025 Q1 10-Q", "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000014/crwv-20250331.htm"],
+    "serviceProvider": ["CoreWeave · Q3 服务商融资与收购票据", "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=40"],
+    "ddtl3": ["SEC · DDTL 3.0 公告", "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000033/ddtl30pressrelease-ex991x6.htm"],
+    "ddtl4": ["SEC · DDTL 4.0 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/crwv-20260330.htm"],
+    "ddtl5": ["SEC · DDTL 5.0 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000236/crwv-20260515.htm"],
+    "ddtl55": ["SEC · DDTL 5.5 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/crwv-20260807.htm"],
+    "note2030": ["SEC · 2030 年美元债 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000025/crwv-20250527.htm"],
+    "note2031a": ["SEC · 9.00% 美元债 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000119312525165924/d73657d8k.htm"],
+    "note2031b": ["SEC · 9.75% 美元债 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000183/crwv-20260416.htm"],
+    "note2032": ["SEC · 2032 年美元与欧元债 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/crwv-20260618.htm"],
+    "cb2031": ["SEC · 2031 年可转债 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000105/crwv-20251208.htm"],
+    "cb2032": ["SEC · 2032 年可转债 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000164/crwv-20260409.htm"],
+    "cb2033": ["SEC · 2033 年可转债 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000432/crwv-20260917.htm"],
+    "revolver": ["SEC · 循环信贷历次扩额", "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/crwv-20250930.htm"],
+    "nvidiaEquity": ["SEC · NVIDIA 战略投资 8-K", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000044/crwv-20260123.htm"],
+    "janeStreet": ["CoreWeave / Jane Street · 战略投资", "https://www.coreweave.com/news/jane-street-signs-6-billion-ai-cloud-agreement-with-coreweave"],
+    "atm": ["SEC · ATM 募股补充文件", "https://www.sec.gov/Archives/edgar/data/1769628/000162828026062362/coreweave-424b5.htm"],
+    "apldNotes": ["SEC · Applied Digital 项目债发售", "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000002/apldq226earningsrelease.htm"],
+    "apldLease": ["SEC · Applied Digital 年报租约披露", "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm"],
+    "coreScientific": ["SEC · Core Scientific Q3 10-Q", "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm"],
+    "seriesC": ["CoreWeave · Series C 与早期融资公告", "https://www.prnewswire.com/news-releases/coreweave-secures-1-1-billion-in-series-c-funding-to-drive-the-next-generation-of-cloud-computing-for-the-future-of-ai-302133328.html"],
+    "secondary2024": ["CoreWeave · 2024 年老股交易", "https://investors.coreweave.com/news/news-details/2024/CoreWeave-Expands-Investor-Base-with-650-Million-Secondary-Sale/default.aspx"],
+    "openaiShares": ["SEC · OpenAI 股份发行协议", "https://www.sec.gov/Archives/edgar/data/1769628/000119312525052207/d899798dex1025.htm"]
+  }
+}
