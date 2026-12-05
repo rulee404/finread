@@ -431,6 +431,16 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .capacity-timeline .stock-sources { gap:0 8px; font-weight:400 }
 .capacity-milestone + .capacity-milestone { margin-top:8px }
 .capacity-note { display:block; color:var(--muted); font-size:12px; font-weight:400 }
+.capacity-customer { margin-top:7px; padding-inline-start:8px; border-inline-start:2px solid var(--accent) }
+.capacity-customer strong { font-size:14px }
+.capacity-contracts { margin-top:18px }
+.capacity-contract-table { width:100%; border-collapse:collapse; background:var(--paper); font-size:.875rem }
+.capacity-contract-table thead { background:var(--shade) }
+.capacity-contract-table th,.capacity-contract-table td { padding:9px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; overflow-wrap:anywhere }
+.capacity-contract-table th:first-child { width:22% }
+.capacity-contract-table th:last-child { width:24% }
+.capacity-project-link { color:var(--wine); text-decoration:underline; text-underline-offset:3px }
+.capacity-contract-table .capacity-project-link { display:block; margin-top:3px }
 .capacity-mobile-year { display:none }
 .capacity-details dl { display:grid; gap:10px; margin:6px 0 0; font-size:14px }
 .capacity-details dt { color:var(--ink); font-weight:650 }
@@ -446,6 +456,11 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
   .capacity-timeline th[scope="row"] { grid-column:1/-1 }
   .capacity-timeline .capacity-empty { display:none }
   .capacity-mobile-year { display:block; margin-bottom:3px; font-weight:650 }
+  .capacity-contract-table,.capacity-contract-table tbody,.capacity-contract-table tr,.capacity-contract-table th,.capacity-contract-table td { display:block }
+  .capacity-contract-table thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .capacity-contract-table th:first-child,.capacity-contract-table th:last-child { width:auto }
+  .capacity-contract-table tr { padding:8px 9px; border-bottom:1px solid var(--rule) }
+  .capacity-contract-table th,.capacity-contract-table td { padding:3px 0; border:0 }
 }
 .ramp-company { margin:18px 0 0 }
 .ramp-company h3 { font-size:16px; margin-bottom:4px }
@@ -857,7 +872,7 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
   </article><article id="stock-crwv" class="view stock-page" data-parent="stocks">
     <a class="breadcrumb" href="#stocks">← 个股跟踪</a><nav class="stock-switch" aria-label="切换公司"><a href="#stock-anthropic">Anthropic</a><a href="#stock-spacex">SpaceX</a><a href="#stock-crwv" aria-current="page">CoreWeave</a><a href="#stock-openai">OpenAI</a><a href="#stock-alphabet">Alphabet / Google</a></nav>
     <div class="stock-heading"><div><h1>CoreWeave</h1><p>Nasdaq · CRWV · GPU 云与数据中心</p></div><small>最近更新 2026-12-05</small></div>
-    <nav class="stock-contents" aria-label="本页目录"><a href="#stock-crwv-thesis">投资逻辑</a><a href="#stock-crwv-capitalCoverage">资本支出覆盖</a><a href="#stock-crwv-projects">数据中心交付</a><a href="#stock-crwv-signals">叙事与市场情绪</a><a href="#stock-crwv-metrics">重点指标</a><a href="#stock-crwv-updates">每日消息</a></nav>
+    <nav class="stock-contents" aria-label="本页目录"><a href="#stock-crwv-thesis">投资逻辑</a><a href="#stock-crwv-capitalCoverage">资本支出覆盖</a><a href="#stock-crwv-projects">数据中心交付</a><a href="#stock-crwv-signals">叙事与市场情绪</a><a href="#stock-crwv-metrics">重点指标</a><a href="#stock-crwv-updates">每日消息</a><a href="#stock-crwv-customers">客户与合同</a></nav>
     <section class="stock-thesis" id="stock-crwv-thesis"><div class="stock-byline"><h2>投资逻辑</h2></div>
     <h3>新机房能多快开始收费？收入和经营现金流何时能覆盖资本支出？</h3><p>2027 年最重要的是建设速度，尤其是从通电到客户验收、起租和回款的间隔。基准模型预计全年收入在 2028 年超过现金资本支出、2029 年超过管理层口径 CapEx，经营现金流在 2030 年才覆盖现金资本支出。最后一个拐点还取决于旧 GPU 续租和新建支出回落。</p>
 
@@ -916,13 +931,15 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
     <dd><strong>1.85+ GW</strong><span>2026 年底 · 公司指引</span><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm" target="_blank" rel="noopener noreferrer">SEC · Q3 业绩及年底指引 ↗</a></dd></div></dl>
     <div class="capacity-history"><span>历史活跃容量（GW）</span><ol><li>2024 年底 <strong>0.36+</strong></li><li>2025 年底 <strong>0.85+</strong></li><li>2026 Q1 <strong>1.0+</strong></li><li>2026 Q2 <strong>1.5</strong></li><li>2026 Q3 <strong>1.7+</strong></li></ol><a class="evidence" href="https://investors.coreweave.com/financials/quarterly-results/" target="_blank" rel="noopener noreferrer">CoreWeave · 历季财报 ↗</a></div>
     <p class="stock-section-intro">下表为公开披露的项目。关键 IT 负载、电网供电上限和业主计租容量沿用各自口径，汇总时须核对租户份额和重叠分期。客户计费还取决于设备部署、验收和合同起算日。</p>
-    <div class="capacity-legend" aria-label="交付状态图例"><span class="capacity-status capacity-status-live">已上线／交付／起租</span><span class="capacity-status capacity-status-build">在建／待交付</span><span class="capacity-status capacity-status-plan">已签／规划</span></div>
+    <div class="capacity-legend" aria-label="交付状态图例"><span class="capacity-status capacity-status-live">已上线／交付／起租</span><span class="capacity-status capacity-status-build">在建／待交付</span><span class="capacity-status capacity-status-plan">已签／规划</span>
+      <a class="capacity-project-link" href="#stock-crwv-customers">查看具名客户与合同</a></div>
     <table class="capacity-timeline">
       <caption>公开点名的项目与分期 · 19 项</caption>
       <thead><tr><th scope="col">园区与来源</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">后期／待定</th></tr></thead>
       <tbody><tr><th scope="row">Helios · 德州
       <span class="capacity-note">一期至三期共 526 MW IT，其中二期 260 MW。</span>
-      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1859392/000185939226000108/exhibit992-glxyq32026ove.htm" target="_blank" rel="noopener noreferrer">Galaxy · Q3 项目表 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1859392/000185939226000108/exhibit992-glxyq32026ove.htm" target="_blank" rel="noopener noreferrer">Galaxy · Q3 项目表 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>133 MW</strong>
         <span class="capacity-note">一期 Q2 已交付。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
@@ -936,7 +953,8 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">三期已签，计划年内起租。</span>
       </div></td><td class="capacity-empty"></td></tr><tr><th scope="row">Polaris Forge 1 · 北达科他
       <span class="capacity-note">共 400 MW IT。</span>
-      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm" target="_blank" rel="noopener noreferrer">Applied Digital · 11 月项目更新 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm" target="_blank" rel="noopener noreferrer">Applied Digital · 分期交付公告 ↗</a></div></th><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2025</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm" target="_blank" rel="noopener noreferrer">Applied Digital · 11 月项目更新 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm" target="_blank" rel="noopener noreferrer">Applied Digital · 分期交付公告 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2025</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>100 MW</strong>
         <span class="capacity-note">首楼 2025 年 10 月投运。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
@@ -947,15 +965,21 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">第三栋，目标上半年交付。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">Denton · 德州
 
-      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm" target="_blank" rel="noopener noreferrer">Core Scientific · Q3 项目表 ↗</a></div></th><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2025</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm" target="_blank" rel="noopener noreferrer">Core Scientific · Q3 项目表 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2025</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>启动计租</strong>
         <span class="capacity-note">2025 年下半年。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>累计约 260 MW</strong>
         <span class="capacity-note">11 月业主计租，主体基本完成。</span>
-      </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">Dalton · 佐治亚
+      </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr id="stock-crwv-site-dalton"><th scope="row">Dalton · 佐治亚
       <span class="capacity-note">共约 175 MW。</span>
-      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm" target="_blank" rel="noopener noreferrer">Core Scientific · Q3 项目表 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm" target="_blank" rel="noopener noreferrer">Core Scientific · Q3 项目表 ↗</a></div>
+      <div class="capacity-customer">
+      <strong>Meta · Dalton 4</strong>
+      <span class="capacity-note">订单 5 为照付不议容量合同。GPU 预计于 2026 年 11 月至 2027 年 4 月分三批安装。Meta 专属 MW 与计费日期未披露。拟议项目贷款约 43 亿美元。</span>
+      <div class="stock-sources"><a class="evidence" href="https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc" target="_blank" rel="noopener noreferrer">Morningstar DBRS · Dalton 4 项目评级 ↗</a></div>
+    </div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>约 75 MW</strong>
         <span class="capacity-note">11 月业主计租。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
@@ -963,12 +987,14 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">剩余施工及调试，目标年初。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">Muskogee · 俄克拉荷马
 
-      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm" target="_blank" rel="noopener noreferrer">Core Scientific · Q3 项目表 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm" target="_blank" rel="noopener noreferrer">Core Scientific · Q3 项目表 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>约 70 MW</strong>
         <span class="capacity-note">业主计租。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">Marble · 北卡罗来纳
 
-      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm" target="_blank" rel="noopener noreferrer">Core Scientific · Q3 项目表 ↗</a></div></th><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2025</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm" target="_blank" rel="noopener noreferrer">Core Scientific · Q3 项目表 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2025</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>启动计租</strong>
         <span class="capacity-note">2025 年下半年。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
@@ -976,22 +1002,26 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">业主计租。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">Austin · 德州
 
-      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm" target="_blank" rel="noopener noreferrer">Core Scientific · 债券项目披露 ↗</a></div></th><td><span class="capacity-mobile-year" aria-hidden="true">2024</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm" target="_blank" rel="noopener noreferrer">Core Scientific · 债券项目披露 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td><span class="capacity-mobile-year" aria-hidden="true">2024</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>16.5 MW</strong>
         <span class="capacity-note">IT 负载，2024 年完工。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">US-EAST-04 · 弗吉尼亚
 
-      <div class="stock-sources"><a class="evidence" href="https://coreweave.com/blog/coreweave-opens-new-data-center-in-virginia" target="_blank" rel="noopener noreferrer">CoreWeave · 弗吉尼亚公告 ↗</a></div></th><td><span class="capacity-mobile-year" aria-hidden="true">2024</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://coreweave.com/blog/coreweave-opens-new-data-center-in-virginia" target="_blank" rel="noopener noreferrer">CoreWeave · 弗吉尼亚公告 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td><span class="capacity-mobile-year" aria-hidden="true">2024</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>24.6+ MW</strong>
         <span class="capacity-note">2024 年 8 月上线。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">Crawley、Docklands · 英国
 
-      <div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational" target="_blank" rel="noopener noreferrer">CoreWeave · 英国投运公告 ↗</a></div></th><td><span class="capacity-mobile-year" aria-hidden="true">2024</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational" target="_blank" rel="noopener noreferrer">CoreWeave · 英国投运公告 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td><span class="capacity-mobile-year" aria-hidden="true">2024</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>两座已上线</strong>
         <span class="capacity-note">2024 年 10 月、12 月，单站 MW 未披露。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">DEN01 · 丹麦哥本哈根
 
-      <div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/coreweave-expands-global-ai-cloud-platform-with-new-capacity-in-denmark-and-first-ai-network-backbone" target="_blank" rel="noopener noreferrer">CoreWeave／atNorth ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/coreweave-expands-global-ai-cloud-platform-with-new-capacity-in-denmark-and-first-ai-network-backbone" target="_blank" rel="noopener noreferrer">CoreWeave／atNorth ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>多数已上线</strong>
         <span class="capacity-note">10 月公告。22.5 MW IT 为计划总量。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">后期／待定</span><div class="capacity-milestone">
@@ -999,7 +1029,8 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">精确投运量及后续年份未披露。</span>
       </div></td></tr><tr><th scope="row">Cheyenne 一期 · 怀俄明
 
-      <div class="stock-sources"><a class="evidence" href="https://www.related.com/press-releases/2025-10-07/related-digital-breaks-ground-302-mw-data-center-campus-cheyenne-wyoming" target="_blank" rel="noopener noreferrer">Related Digital ↗</a> <a class="evidence" href="https://claycorp.com/project/related-digital-cheyenne-data-center-campus" target="_blank" rel="noopener noreferrer">施工方 Clayco ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.related.com/press-releases/2025-10-07/related-digital-breaks-ground-302-mw-data-center-campus-cheyenne-wyoming" target="_blank" rel="noopener noreferrer">Related Digital ↗</a> <a class="evidence" href="https://claycorp.com/project/related-digital-cheyenne-data-center-campus" target="_blank" rel="noopener noreferrer">施工方 Clayco ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-build">在建／待交付</span><strong>88 MW</strong>
         <span class="capacity-note">关键 IT。2025 年 10 月开工公告排在 2026 年底完工，移交待确认。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">后期／待定</span><div class="capacity-milestone">
@@ -1007,7 +1038,8 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">远期上限。已确认的 CoreWeave 租约为 88 MW。</span>
       </div></td></tr><tr><th scope="row">NEST 11 · 新泽西 Kenilworth
 
-      <div class="stock-sources"><a class="evidence" href="https://coreweave.com/ai-data-center-development" target="_blank" rel="noopener noreferrer">CoreWeave · 12 月 2 日项目更新 ↗</a> <a class="evidence" href="https://www.njeda.gov/wp-content/uploads/2025/12/November-12-2025-EDA-Board-book.pdf#page=70" target="_blank" rel="noopener noreferrer">NJEDA · 州文件 ↗</a> <a class="evidence" href="https://investors.coreweave.com/news/news-details/2025/CoreWeave-Reports-Strong-Second-Quarter-2025-Results/" target="_blank" rel="noopener noreferrer">CoreWeave · 2025 Q2 财报 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://coreweave.com/ai-data-center-development" target="_blank" rel="noopener noreferrer">CoreWeave · 12 月 2 日项目更新 ↗</a> <a class="evidence" href="https://www.njeda.gov/wp-content/uploads/2025/12/November-12-2025-EDA-Board-book.pdf#page=70" target="_blank" rel="noopener noreferrer">NJEDA · 州文件 ↗</a> <a class="evidence" href="https://investors.coreweave.com/news/news-details/2025/CoreWeave-Reports-Strong-Second-Quarter-2025-Results/" target="_blank" rel="noopener noreferrer">CoreWeave · 2025 Q2 财报 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-build">在建／待交付</span><strong>40 MW</strong>
         <span class="capacity-note">首楼设计负载。州文件原排 1 月 4 日开始运营。</span>
       </div></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">后期／待定</span><div class="capacity-milestone">
@@ -1015,12 +1047,14 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">公司 2025 年披露，其余分期未公布。</span>
       </div></td></tr><tr><th scope="row">CTP-02／03 · 弗吉尼亚 Chesterfield
 
-      <div class="stock-sources"><a class="evidence" href="https://www.powerhousedata.com/data-center/ctp-2" target="_blank" rel="noopener noreferrer">PowerHouse · CTP-02／03 ↗</a> <a class="evidence" href="https://chirisatechnologyparks.com/blue-owl-chirisa-technology-parks-and-powerhouse-data-centers-announce-next-phase-of-5-billion-joint-venture-development-partnership/" target="_blank" rel="noopener noreferrer">Chirisa · 合作公告 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.powerhousedata.com/data-center/ctp-2" target="_blank" rel="noopener noreferrer">PowerHouse · CTP-02／03 ↗</a> <a class="evidence" href="https://chirisatechnologyparks.com/blue-owl-chirisa-technology-parks-and-powerhouse-data-centers-announce-next-phase-of-5-billion-joint-venture-development-partnership/" target="_blank" rel="noopener noreferrer">Chirisa · 合作公告 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-build">在建／待交付</span><strong>120 MW</strong>
         <span class="capacity-note">两楼电网供电上限。早期目标 2025–26，业主现列 Q1 供电与交付。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">Lancaster AI Hub East · 宾州
 
-      <div class="stock-sources"><a class="evidence" href="https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx" target="_blank" rel="noopener noreferrer">CoreWeave · 宾州公告 ↗</a> <a class="evidence" href="https://www.cityoflancasterpa.gov/wp-content/uploads/2026/09/112425-Final-Executed-CBA.pdf#page=1" target="_blank" rel="noopener noreferrer">Lancaster · 市政府协议 ↗</a> <a class="evidence" href="https://ecode360.com/LA1674/document/753175198.pdf#page=1" target="_blank" rel="noopener noreferrer">Lancaster · 市议会纪要 ↗</a> <a class="evidence" href="https://www.pplelectric.com/site/Landing-Pages/Sprecher-Transmission-Project" target="_blank" rel="noopener noreferrer">PPL · 输电项目 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx" target="_blank" rel="noopener noreferrer">CoreWeave · 宾州公告 ↗</a> <a class="evidence" href="https://www.cityoflancasterpa.gov/wp-content/uploads/2026/09/112425-Final-Executed-CBA.pdf#page=1" target="_blank" rel="noopener noreferrer">Lancaster · 市政府协议 ↗</a> <a class="evidence" href="https://ecode360.com/LA1674/document/753175198.pdf#page=1" target="_blank" rel="noopener noreferrer">Lancaster · 市议会纪要 ↗</a> <a class="evidence" href="https://www.pplelectric.com/site/Landing-Pages/Sprecher-Transmission-Project" target="_blank" rel="noopener noreferrer">PPL · 输电项目 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-build">在建／待交付</span><strong>100 MW</strong>
         <span class="capacity-note">首期在建。市议会早期日程为夏季完工，通电待核。</span>
       </div></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">后期／待定</span><div class="capacity-milestone">
@@ -1028,7 +1062,8 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">包含首期。后续地块工期与租用份额待确认。</span>
       </div></td></tr><tr><th scope="row">MERLIN 组合 · 西班牙
 
-      <div class="stock-sources"><a class="evidence" href="https://ir.merlinproperties.com/wp-content/uploads/2026/11/MERLIN-Properties-_Addressing-market-concerns_v9.pdf#page=16" target="_blank" rel="noopener noreferrer">MERLIN · 11 月更新 ↗</a> <a class="evidence" href="https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf#page=6" target="_blank" rel="noopener noreferrer">MERLIN · 三季更新 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://ir.merlinproperties.com/wp-content/uploads/2026/11/MERLIN-Properties-_Addressing-market-concerns_v9.pdf#page=16" target="_blank" rel="noopener noreferrer">MERLIN · 11 月更新 ↗</a> <a class="evidence" href="https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf#page=6" target="_blank" rel="noopener noreferrer">MERLIN · 三季更新 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>已有运营</strong>
         <span class="capacity-note">业主确认 CoreWeave 有运营活动。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">2027</span><div class="capacity-milestone">
@@ -1036,7 +1071,8 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">业主预计从 2027 年起的承租总量，含已运营部分。逐站份额未公开。</span>
       </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr><tr><th scope="row">Niagara Falls · 纽约州
 
-      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2097508/000118518526004966/bldc424b3102226.htm" target="_blank" rel="noopener noreferrer">SEC · Blockfusion 招股文件 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2028</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/2097508/000118518526004966/bldc424b3102226.htm" target="_blank" rel="noopener noreferrer">SEC · Blockfusion 招股文件 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2028</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-plan">已签／规划</span><strong>35 MW</strong>
         <span class="capacity-note">关键 IT 已签。2 月 25 MW、8 月 10 MW。融资与工程许可待落实。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">后期／待定</span><div class="capacity-milestone">
@@ -1044,7 +1080,8 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">分别为附条件扩容和额外选择权。</span>
       </div></td></tr><tr><th scope="row">印度 Navi Mumbai · Taloja
       <span class="capacity-note">总规划 240 MW（3 栋 × 80 MW）。</span>
-      <div class="stock-sources"><a class="evidence" href="https://coreweave.com/news/coreweave-enters-india-expanding-ai-cloud-platform-with-adaniconnex" target="_blank" rel="noopener noreferrer">CoreWeave · 印度公告 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2028</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://coreweave.com/news/coreweave-enters-india-expanding-ai-cloud-platform-with-adaniconnex" target="_blank" rel="noopener noreferrer">CoreWeave · 印度公告 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2028</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-plan">已签／规划</span><strong>首批</strong>
         <span class="capacity-note">目标年中上线。首批 MW 与全量交付日待披露。</span>
       </div></td><td><span class="capacity-mobile-year" aria-hidden="true">后期／待定</span><div class="capacity-milestone">
@@ -1052,17 +1089,50 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
         <span class="capacity-note">园区扩容机会。</span>
       </div></td></tr><tr><th scope="row">印度尼西亚 · 三座设施
 
-      <div class="stock-sources"><a class="evidence" href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Expands-Cloud-AI-Platform-to-Indonesia-Marking-First-Move-Into-Asia-Pacific-Region/" target="_blank" rel="noopener noreferrer">CoreWeave · 印尼公告 ↗</a> <a class="evidence" href="https://www.federalregister.gov/d/2026-23529" target="_blank" rel="noopener noreferrer">美国商务部 · 芯片出口规则 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2028</span><div class="capacity-milestone">
+      <div class="stock-sources"><a class="evidence" href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Expands-Cloud-AI-Platform-to-Indonesia-Marking-First-Move-Into-Asia-Pacific-Region/" target="_blank" rel="noopener noreferrer">CoreWeave · 印尼公告 ↗</a> <a class="evidence" href="https://www.federalregister.gov/d/2026-23529" target="_blank" rel="noopener noreferrer">美国商务部 · 芯片出口规则 ↗</a></div>
+      <span class="capacity-note">终端客户未披露</span></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2028</span><div class="capacity-milestone">
         <span class="capacity-status capacity-status-plan">已签／规划</span><strong>360 MW</strong>
         <span class="capacity-note">已签约 IT 总量。公司预计 2028 年开始上线，单站分期未披露。</span>
-      </div></td><td class="capacity-empty"></td></tr><tr><th scope="row">加拿大 Cambridge
-      <span class="capacity-note">Cohere 为锚定客户。</span>
-      <div class="stock-sources"><a class="evidence" href="https://ised-isde.canada.ca/site/ised/en/strategic-response-fund-cohere-compute-expansion-project-public-statement" target="_blank" rel="noopener noreferrer">加拿大政府 · Cohere 扩建公告 ↗</a></div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">后期／待定</span><div class="capacity-milestone">
-        <span class="capacity-status capacity-status-plan">已签／规划</span><strong>MW 未公开</strong>
-        <span class="capacity-note">政府文件未给项目投运年。</span>
-      </div></td></tr></tbody>
+      </div></td><td class="capacity-empty"></td></tr><tr id="stock-crwv-site-cambridge"><th scope="row">加拿大 Cambridge
+
+      <div class="stock-sources"><a class="evidence" href="https://ised-isde.canada.ca/site/planning-performance-reporting/en/planning-and-performance-reporting/departmental-results-reports/2025-26-departmental-results-report" target="_blank" rel="noopener noreferrer">加拿大政府 · 部门绩效报告 ↗</a></div>
+      <div class="capacity-customer">
+      <strong>Cohere · 锚定租户</strong>
+      <span class="capacity-note">加拿大政府确认 Cohere 为锚定租户，CoreWeave 负责建设与运营。合同金额与 Cohere 专属 MW 未披露。</span>
+      <div class="stock-sources"><a class="evidence" href="https://ised-isde.canada.ca/site/ised/en/strategic-response-fund-cohere-compute-expansion-project-public-statement" target="_blank" rel="noopener noreferrer">加拿大政府 · Cohere 扩建公告 ↗</a></div>
+    </div></th><td class="capacity-empty"></td><td class="capacity-empty"></td><td><span class="capacity-mobile-year" aria-hidden="true">2026</span><div class="capacity-milestone">
+        <span class="capacity-status capacity-status-live">已上线／交付／起租</span><strong>MW 未披露</strong>
+        <span class="capacity-note">截至 11 月已确认运营，首次投运日与客户计费日未披露。</span>
+      </div></td><td class="capacity-empty"></td><td class="capacity-empty"></td><td class="capacity-empty"></td></tr></tbody>
     </table>
-    <details class="stock-revisions capacity-details"><summary>补充披露与容量口径</summary><dl><div><dt>全球差额与 2027 年交付</dt>
+    <section class="capacity-contracts" id="stock-crwv-customers">
+    <h3>具名客户与已披露合同</h3>
+    <p class="stock-section-intro">公开披露的客户样本。金额沿用公告中的承诺额、上限或订单初始价值。各笔合同的生效与计费依其条款和交付进度。</p>
+    <table class="capacity-contract-table" aria-label="具名客户与已披露合同">
+      <thead><tr><th scope="col">客户</th><th scope="col">订单与披露口径</th><th scope="col">园区对应</th></tr></thead>
+      <tbody><tr><th scope="row">Meta<span class="capacity-note">预留算力订单</span></th>
+      <td>2025 年订单最高约 142 亿美元，至 2031 年 12 月 14 日。2026 年新增承诺约 210 亿美元，含新容量与已行使的扩容选项，最晚至 2032 年 12 月 20 日。均有交付及可用性条件。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/crwv-20250925.htm" target="_blank" rel="noopener noreferrer">SEC · Meta 2025 年订单 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/crwv-20260331.htm" target="_blank" rel="noopener noreferrer">SEC · Meta 2026 年扩单 ↗</a> <a class="evidence" href="https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc" target="_blank" rel="noopener noreferrer">Morningstar DBRS · Dalton 4 项目评级 ↗</a></div></td>
+      <td>Dalton 4 已确认，完整订单的园区分配未披露。<a class="capacity-project-link" href="#stock-crwv-site-dalton">查看对应分期</a></td></tr><tr><th scope="row">OpenAI<span class="capacity-note">预留算力订单</span></th>
+      <td>截至 2025 年 9 月，已披露订单合计最高约 224 亿美元，含最高 65 亿美元、至 2031 年 5 月 31 日的扩单。CoreWeave 在 2026 年三季度业绩公告中披露合作扩大，更新后的累计金额待披露。<div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/coreweave-expands-agreement-with-openai-by-up-to-6-5b" target="_blank" rel="noopener noreferrer">CoreWeave · OpenAI 扩单 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm" target="_blank" rel="noopener noreferrer">SEC · Q3 业绩及年底指引 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q ↗</a></div></td>
+      <td>园区分配未披露。</td></tr><tr><th scope="row">Microsoft<span class="capacity-note">重要客户</span></th>
+      <td>2025 年贡献 CoreWeave 营收的 67%。2026 年三季报继续将 Microsoft 列为重要客户，本季具名收入占比与合同总额未披露。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener noreferrer">SEC · CoreWeave 2025 年报 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 10-Q ↗</a></div></td>
+      <td>园区分配未披露。</td></tr><tr><th scope="row">Anthropic<span class="capacity-note">多年协议</span></th>
+      <td>2026 年 4 月公布，为 Claude 提供生产规模的云算力。合同金额、MW 与到期日未披露。<div class="stock-sources"><a class="evidence" href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Multi-Year-Agreement-With-Anthropic/" target="_blank" rel="noopener noreferrer">CoreWeave · Anthropic 协议 ↗</a></div></td>
+      <td>园区分配未披露。</td></tr><tr><th scope="row">Jane Street<span class="capacity-note">云算力承诺</span></th>
+      <td>2026 年 4 月公布约 60 亿美元云服务承诺，含 NVIDIA Vera Rubin。另有独立的 10 亿美元股权投资。合同到期日未披露。<div class="stock-sources"><a class="evidence" href="https://investors.coreweave.com/news/news-details/2026/Jane-Street-Signs-6-Billion-AI-Cloud-Agreement-With-CoreWeave/default.aspx" target="_blank" rel="noopener noreferrer">CoreWeave · Jane Street 协议 ↗</a></div></td>
+      <td>覆盖多个设施，逐站分配与 MW 未披露。</td></tr><tr><th scope="row">Cohere<span class="capacity-note">园区锚定租户</span></th>
+      <td>为加拿大 Cambridge 设施的锚定租户。合同金额、期限与专属 MW 未披露。<div class="stock-sources"><a class="evidence" href="https://ised-isde.canada.ca/site/ised/en/strategic-response-fund-cohere-compute-expansion-project-public-statement" target="_blank" rel="noopener noreferrer">加拿大政府 · Cohere 扩建公告 ↗</a> <a class="evidence" href="https://ised-isde.canada.ca/site/planning-performance-reporting/en/planning-and-performance-reporting/departmental-results-reports/2025-26-departmental-results-report" target="_blank" rel="noopener noreferrer">加拿大政府 · 部门绩效报告 ↗</a></div></td>
+      <td>Cambridge，政府已确认运营。<a class="capacity-project-link" href="#stock-crwv-site-cambridge">查看对应分期</a></td></tr><tr><th scope="row">Hudson River Trading<span class="capacity-note">多年协议</span></th>
+      <td>2026 年 8 月公布，用 Vera Rubin NVL72 和 HGX B200 支持量化研究和模型训练。公司将交易描述为数十亿美元级别，准确金额、MW 与到期日未披露。<div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/hudson-river-trading-to-build-next-gen-research-platform-powered-by-nvidia-vera-rubin-nvl72-on-coreweave-cloud" target="_blank" rel="noopener noreferrer">CoreWeave · HRT 协议 ↗</a></div></td>
+      <td>园区分配未披露。</td></tr><tr><th scope="row">Wayve<span class="capacity-note">多年协议</span></th>
+      <td>2026 年 11 月公布，采用 NVIDIA Blackwell 训练和评估自动驾驶基础模型。合同金额、MW 与到期日未披露。<div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/coreweave-to-power-wayves-ai-driver-training-in-multi-year-agreement" target="_blank" rel="noopener noreferrer">CoreWeave · Wayve 协议 ↗</a></div></td>
+      <td>园区分配未披露。</td></tr><tr><th scope="row">Harell Data<span class="capacity-note">多年协议</span></th>
+      <td>2026 年 9 月公布，使用 A100 及 Hopper GPU 支持生物科技模型训练与微调。合同金额、MW 与到期日未披露。<div class="stock-sources"><a class="evidence" href="https://www.coreweave.com/news/harell-data-selects-coreweave-to-power-its-secure-platform-for-ai-model-training" target="_blank" rel="noopener noreferrer">CoreWeave · Harell Data 协议 ↗</a></div></td>
+      <td>园区分配未披露。</td></tr></tbody>
+    </table>
+  </section>
+    <details class="stock-revisions capacity-details"><summary>补充披露与容量口径</summary><dl><div><dt>NVIDIA · 历史余量兜底</dt>
+    <dd>2025 年 9 月未售算力订单的初始价值为 63 亿美元。CoreWeave CFO 在 2026 年 12 月 1 日 UBS 会议表示，该可中断合同下的算力已分配给其他客户，目前没有 NVIDIA 数据中心容量兜底。<div class="stock-sources"><a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm" target="_blank" rel="noopener noreferrer">SEC · NVIDIA 兜底订单 ↗</a> <a class="evidence" href="https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/" target="_blank" rel="noopener noreferrer">UBS 会议 · CoreWeave CFO 发言记录 ↗</a></div></dd></div><div><dt>全球差额与 2027 年交付</dt>
     <dd>三季度已签约电力与活跃电力的披露读数相差约 2.9 GW，横跨多个年份和进度。公开资料仅能追踪部分项目。2027 年全球活跃容量及项目的年度拆分待披露。2030 年 8+ GW 是长期活跃容量目标。11 月 10 日财报会上，CEO 表示按其对已获许可且在建站点的评估，未看到 2027 年交付的重大风险。<div class="stock-sources"><a class="evidence" href="https://investors.coreweave.com/financials/quarterly-results/" target="_blank" rel="noopener noreferrer">CoreWeave · 历季财报 ↗</a> <a class="evidence" href="https://www.coreweave.com/news/ceo-michael-intrators-2025-letter-to-shareholders" target="_blank" rel="noopener noreferrer">CoreWeave · CEO 股东信 ↗</a> <a class="evidence" href="https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Transcript-_1_.pdf#page=4" target="_blank" rel="noopener noreferrer">CoreWeave · Q3 财报会，第 4 页 ↗</a></div></dd></div><div><dt>三季报未具名租赁</dt>
     <dd>截至 9 月底，一处多楼园区还有 453 MW 电力待交付，时间为 2026、2028 年。其他若干站点另有 354 MW 待交付，跨 2026–2028 年。地址与分年 MW 未披露，与表内项目无法去重。<div class="stock-sources"><a class="evidence" href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf#page=30" target="_blank" rel="noopener noreferrer">CoreWeave · 10-Q 租赁附注 ↗</a></div></dd></div><div><dt>Helios 施工与并网</dt>
     <dd>二期已落实融资，Galaxy 披露八个机房分批交付。12 月 3 日有行业报道指出其中一栋封顶。前三期 526 MW IT 对应约 800 MW 总供电。Galaxy 的 Helios II 另有 830 MW 待出租，租户归属待确认。<div class="stock-sources"><a class="evidence" href="https://www.galaxy.com/newsroom/q226-unwrapped" target="_blank" rel="noopener noreferrer">Galaxy · 交付安排 ↗</a> <a class="evidence" href="https://www.sec.gov/Archives/edgar/data/1859392/000185939226000108/glxy-20260930xpressrelease.htm" target="_blank" rel="noopener noreferrer">Galaxy · Q3 公告 ↗</a> <a class="evidence" href="https://blockspace.media/insight/galaxy-helios-building-3-topout/" target="_blank" rel="noopener noreferrer">Blockspace · 封顶报道 ↗</a></div></dd></div><div><dt>Core Scientific 合同总量与计租</dt>

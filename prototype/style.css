@@ -427,6 +427,16 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .capacity-timeline .stock-sources { gap:0 8px; font-weight:400 }
 .capacity-milestone + .capacity-milestone { margin-top:8px }
 .capacity-note { display:block; color:var(--muted); font-size:12px; font-weight:400 }
+.capacity-customer { margin-top:7px; padding-inline-start:8px; border-inline-start:2px solid var(--accent) }
+.capacity-customer strong { font-size:14px }
+.capacity-contracts { margin-top:18px }
+.capacity-contract-table { width:100%; border-collapse:collapse; background:var(--paper); font-size:.875rem }
+.capacity-contract-table thead { background:var(--shade) }
+.capacity-contract-table th,.capacity-contract-table td { padding:9px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; overflow-wrap:anywhere }
+.capacity-contract-table th:first-child { width:22% }
+.capacity-contract-table th:last-child { width:24% }
+.capacity-project-link { color:var(--wine); text-decoration:underline; text-underline-offset:3px }
+.capacity-contract-table .capacity-project-link { display:block; margin-top:3px }
 .capacity-mobile-year { display:none }
 .capacity-details dl { display:grid; gap:10px; margin:6px 0 0; font-size:14px }
 .capacity-details dt { color:var(--ink); font-weight:650 }
@@ -442,6 +452,11 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
   .capacity-timeline th[scope="row"] { grid-column:1/-1 }
   .capacity-timeline .capacity-empty { display:none }
   .capacity-mobile-year { display:block; margin-bottom:3px; font-weight:650 }
+  .capacity-contract-table,.capacity-contract-table tbody,.capacity-contract-table tr,.capacity-contract-table th,.capacity-contract-table td { display:block }
+  .capacity-contract-table thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .capacity-contract-table th:first-child,.capacity-contract-table th:last-child { width:auto }
+  .capacity-contract-table tr { padding:8px 9px; border-bottom:1px solid var(--rule) }
+  .capacity-contract-table th,.capacity-contract-table td { padding:3px 0; border:0 }
 }
 .ramp-company { margin:18px 0 0 }
 .ramp-company h3 { font-size:16px; margin-bottom:4px }

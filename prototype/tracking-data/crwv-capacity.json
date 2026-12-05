@@ -44,8 +44,16 @@
     },
     {
       "name": "Dalton · 佐治亚",
+      "id": "dalton",
       "note": "共约 175 MW。",
       "sources": ["coresciDeck"],
+      "customers": [
+        {
+          "name": "Meta · Dalton 4",
+          "detail": "订单 5 为照付不议容量合同。GPU 预计于 2026 年 11 月至 2027 年 4 月分三批安装。Meta 专属 MW 与计费日期未披露。拟议项目贷款约 43 亿美元。",
+          "sources": ["daltonMeta"]
+        }
+      ],
       "milestones": [
         { "year": 2026, "status": "live", "capacity": "约 75 MW", "note": "11 月业主计租。" },
         { "year": 2027, "status": "build", "capacity": "约 100 MW", "note": "剩余施工及调试，目标年初。" }
@@ -160,14 +168,83 @@
     },
     {
       "name": "加拿大 Cambridge",
-      "note": "Cohere 为锚定客户。",
-      "sources": ["canada"],
+      "id": "cambridge",
+      "sources": ["canadaOperations"],
+      "customers": [
+        {
+          "name": "Cohere · 锚定租户",
+          "detail": "加拿大政府确认 Cohere 为锚定租户，CoreWeave 负责建设与运营。合同金额与 Cohere 专属 MW 未披露。",
+          "sources": ["canada"]
+        }
+      ],
       "milestones": [
-        { "year": null, "status": "plan", "capacity": "MW 未公开", "note": "政府文件未给项目投运年。" }
+        { "year": 2026, "status": "live", "capacity": "MW 未披露", "note": "截至 11 月已确认运营，首次投运日与客户计费日未披露。" }
       ]
     }
   ],
+  "customerContracts": [
+    {
+      "name": "Meta",
+      "type": "预留算力订单",
+      "detail": "2025 年订单最高约 142 亿美元，至 2031 年 12 月 14 日。2026 年新增承诺约 210 亿美元，含新容量与已行使的扩容选项，最晚至 2032 年 12 月 20 日。均有交付及可用性条件。",
+      "site": "Dalton 4 已确认，完整订单的园区分配未披露。",
+      "projectId": "dalton",
+      "sources": ["meta2025", "meta2026", "daltonMeta"]
+    },
+    {
+      "name": "OpenAI",
+      "type": "预留算力订单",
+      "detail": "截至 2025 年 9 月，已披露订单合计最高约 224 亿美元，含最高 65 亿美元、至 2031 年 5 月 31 日的扩单。CoreWeave 在 2026 年三季度业绩公告中披露合作扩大，更新后的累计金额待披露。",
+      "sources": ["openaiExpansion", "guidance", "filing"]
+    },
+    {
+      "name": "Microsoft",
+      "type": "重要客户",
+      "detail": "2025 年贡献 CoreWeave 营收的 67%。2026 年三季报继续将 Microsoft 列为重要客户，本季具名收入占比与合同总额未披露。",
+      "sources": ["annual2025", "filing"]
+    },
+    {
+      "name": "Anthropic",
+      "type": "多年协议",
+      "detail": "2026 年 4 月公布，为 Claude 提供生产规模的云算力。合同金额、MW 与到期日未披露。",
+      "sources": ["anthropic"]
+    },
+    {
+      "name": "Jane Street",
+      "type": "云算力承诺",
+      "detail": "2026 年 4 月公布约 60 亿美元云服务承诺，含 NVIDIA Vera Rubin。另有独立的 10 亿美元股权投资。合同到期日未披露。",
+      "site": "覆盖多个设施，逐站分配与 MW 未披露。",
+      "sources": ["janeStreet"]
+    },
+    {
+      "name": "Cohere",
+      "type": "园区锚定租户",
+      "detail": "为加拿大 Cambridge 设施的锚定租户。合同金额、期限与专属 MW 未披露。",
+      "site": "Cambridge，政府已确认运营。",
+      "projectId": "cambridge",
+      "sources": ["canada", "canadaOperations"]
+    },
+    {
+      "name": "Hudson River Trading",
+      "type": "多年协议",
+      "detail": "2026 年 8 月公布，用 Vera Rubin NVL72 和 HGX B200 支持量化研究和模型训练。公司将交易描述为数十亿美元级别，准确金额、MW 与到期日未披露。",
+      "sources": ["hrt"]
+    },
+    {
+      "name": "Wayve",
+      "type": "多年协议",
+      "detail": "2026 年 11 月公布，采用 NVIDIA Blackwell 训练和评估自动驾驶基础模型。合同金额、MW 与到期日未披露。",
+      "sources": ["wayve"]
+    },
+    {
+      "name": "Harell Data",
+      "type": "多年协议",
+      "detail": "2026 年 9 月公布，使用 A100 及 Hopper GPU 支持生物科技模型训练与微调。合同金额、MW 与到期日未披露。",
+      "sources": ["harell"]
+    }
+  ],
   "notes": [
+    { "title": "NVIDIA · 历史余量兜底", "body": "2025 年 9 月未售算力订单的初始价值为 63 亿美元。CoreWeave CFO 在 2026 年 12 月 1 日 UBS 会议表示，该可中断合同下的算力已分配给其他客户，目前没有 NVIDIA 数据中心容量兜底。", "sources": ["nvidiaBackstop", "ubs"] },
     { "title": "全球差额与 2027 年交付", "body": "三季度已签约电力与活跃电力的披露读数相差约 2.9 GW，横跨多个年份和进度。公开资料仅能追踪部分项目。2027 年全球活跃容量及项目的年度拆分待披露。2030 年 8+ GW 是长期活跃容量目标。11 月 10 日财报会上，CEO 表示按其对已获许可且在建站点的评估，未看到 2027 年交付的重大风险。", "sources": ["quarterly", "shareholders", "transcript"] },
     { "title": "三季报未具名租赁", "body": "截至 9 月底，一处多楼园区还有 453 MW 电力待交付，时间为 2026、2028 年。其他若干站点另有 354 MW 待交付，跨 2026–2028 年。地址与分年 MW 未披露，与表内项目无法去重。", "sources": ["leases"] },
     { "title": "Helios 施工与并网", "body": "二期已落实融资，Galaxy 披露八个机房分批交付。12 月 3 日有行业报道指出其中一栋封顶。前三期 526 MW IT 对应约 800 MW 总供电。Galaxy 的 Helios II 另有 830 MW 待出租，租户归属待确认。", "sources": ["galaxySchedule", "galaxyEarnings", "topout"] },
@@ -212,6 +289,19 @@
     "indonesia": ["CoreWeave · 印尼公告", "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Expands-Cloud-AI-Platform-to-Indonesia-Marking-First-Move-Into-Asia-Pacific-Region/"],
     "export": ["美国商务部 · 芯片出口规则", "https://www.federalregister.gov/d/2026-23529"],
     "canada": ["加拿大政府 · Cohere 扩建公告", "https://ised-isde.canada.ca/site/ised/en/strategic-response-fund-cohere-compute-expansion-project-public-statement"],
+    "canadaOperations": ["加拿大政府 · 部门绩效报告", "https://ised-isde.canada.ca/site/planning-performance-reporting/en/planning-and-performance-reporting/departmental-results-reports/2025-26-departmental-results-report"],
+    "daltonMeta": ["Morningstar DBRS · Dalton 4 项目评级", "https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc"],
+    "meta2025": ["SEC · Meta 2025 年订单", "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/crwv-20250925.htm"],
+    "meta2026": ["SEC · Meta 2026 年扩单", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/crwv-20260331.htm"],
+    "openaiExpansion": ["CoreWeave · OpenAI 扩单", "https://www.coreweave.com/news/coreweave-expands-agreement-with-openai-by-up-to-6-5b"],
+    "annual2025": ["SEC · CoreWeave 2025 年报", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm"],
+    "anthropic": ["CoreWeave · Anthropic 协议", "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Multi-Year-Agreement-With-Anthropic/"],
+    "janeStreet": ["CoreWeave · Jane Street 协议", "https://investors.coreweave.com/news/news-details/2026/Jane-Street-Signs-6-Billion-AI-Cloud-Agreement-With-CoreWeave/default.aspx"],
+    "hrt": ["CoreWeave · HRT 协议", "https://www.coreweave.com/news/hudson-river-trading-to-build-next-gen-research-platform-powered-by-nvidia-vera-rubin-nvl72-on-coreweave-cloud"],
+    "wayve": ["CoreWeave · Wayve 协议", "https://www.coreweave.com/news/coreweave-to-power-wayves-ai-driver-training-in-multi-year-agreement"],
+    "harell": ["CoreWeave · Harell Data 协议", "https://www.coreweave.com/news/harell-data-selects-coreweave-to-power-its-secure-platform-for-ai-model-training"],
+    "nvidiaBackstop": ["SEC · NVIDIA 兜底订单", "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm"],
+    "ubs": ["UBS 会议 · CoreWeave CFO 发言记录", "https://stockanalysis.com/stocks/crwv/transcripts/808358-30th-annual-ubs-global-technology-and-ai-conference/"],
     "digitalDrive": ["PowerHouse · Digital Drive", "https://www.powerhousedata.com/data-center/digital-drive"],
     "poolside": ["CoreWeave · Poolside 合作原公告", "https://www.coreweave.com/news/coreweave-announces-partnership-with-foundation-model-company-poolside-to-deliver-ai-cloud-services"],
     "poolsideExit": ["Financial Times · CoreWeave 确认退出", "https://www.ft.com/content/24168508-e2a1-447d-b1a0-44a0be0c0550"]

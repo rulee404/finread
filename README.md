@@ -119,6 +119,8 @@ src/
 
 在 [`prototype/tracking-data/crwv-capacity.json`](prototype/tracking-data/crwv-capacity.json) 中更新对应园区的 `milestones`、来源和核对日期。`year` 填对应年份，待定填 `null`。`status` 使用 `live`（已上线、交付或起租）、`build`（在建或待交付）或 `plan`（已签或规划），在备注里写明具体里程碑和容量口径。集团容量数据与分期数据分别更新。
 
+园区的 `customers` 记录有来源支持的终端客户和具体分期。`customerContracts` 记录公开的具名合同，填入 `projectId` 可链接到有证据对应的园区 `id`。在备注注明客户专属 MW、合同金额和计费起点的披露范围。
+
 运行 `npm run dashboard` 生成网站页面，然后在 `/market.html#stock-crwv-capacity` 核对。按现有的 `main` 分支部署流程发布。
 
 ## License

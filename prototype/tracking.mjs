@@ -81,6 +81,30 @@ function capacityStatus(status) {
   return `<span class="capacity-status capacity-status-${status}">${capacityStatuses[status]}</span>`;
 }
 
+function customerContracts(data, links) {
+  if (!data.customerContracts?.length) return '';
+  const rows = data.customerContracts.map(contract => {
+    const site = escape(contract.site ?? '园区分配未披露。');
+    const projectLink = contract.projectId
+      ? `<a class="capacity-project-link" href="#stock-crwv-site-${escape(contract.projectId)}">查看对应分期</a>`
+      : '';
+    if (contract.projectId && !data.projects.some(project => project.id === contract.projectId)) {
+      throw new Error(`无效的 CRWV 客户关联园区 ${contract.projectId}`);
+    }
+    return `<tr><th scope="row">${escape(contract.name)}<span class="capacity-note">${escape(contract.type)}</span></th>
+      <td>${escape(contract.detail)}<div class="stock-sources">${links(contract.sources)}</div></td>
+      <td>${site}${projectLink}</td></tr>`;
+  }).join('');
+  return `<section class="capacity-contracts" id="stock-crwv-customers">
+    <h3>具名客户与已披露合同</h3>
+    <p class="stock-section-intro">公开披露的客户样本。金额沿用公告中的承诺额、上限或订单初始价值。各笔合同的生效与计费依其条款和交付进度。</p>
+    <table class="capacity-contract-table" aria-label="具名客户与已披露合同">
+      <thead><tr><th scope="col">客户</th><th scope="col">订单与披露口径</th><th scope="col">园区对应</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </section>`;
+}
+
 function capacityTimeline(stock, data) {
   const sources = { ...stock, sources: data.sources };
   const links = keys => keys.map(key => sourceLink(sources, key)).join(' ');
@@ -107,9 +131,16 @@ function capacityTimeline(stock, data) {
       </div>`).join('');
       return `<td><span class="capacity-mobile-year" aria-hidden="true">${escape(label)}</span>${entries}</td>`;
     }).join('');
-    return `<tr><th scope="row">${escape(project.name)}
+    const customers = project.customers?.map(customer => `<div class="capacity-customer">
+      <strong>${escape(customer.name)}</strong>
+      <span class="capacity-note">${escape(customer.detail)}</span>
+      <div class="stock-sources">${links(customer.sources)}</div>
+    </div>`).join('') ?? '';
+    const projectId = project.id ? ` id="stock-crwv-site-${escape(project.id)}"` : '';
+    return `<tr${projectId}><th scope="row">${escape(project.name)}
       ${project.note ? `<span class="capacity-note">${escape(project.note)}</span>` : ''}
-      <div class="stock-sources">${links(project.sources)}</div></th>${cells}</tr>`;
+      <div class="stock-sources">${links(project.sources)}</div>
+      ${customers || '<span class="capacity-note">终端客户未披露</span>'}</th>${cells}</tr>`;
   }).join('');
   const notes = data.notes.map(note => `<div><dt>${escape(note.title)}</dt>
     <dd>${escape(note.body)}<div class="stock-sources">${links(note.sources)}</div></dd></div>`).join('');
@@ -118,12 +149,14 @@ function capacityTimeline(stock, data) {
     <dl class="capacity-metrics">${metrics}</dl>
     <div class="capacity-history"><span>历史活跃容量（GW）</span><ol>${history}</ol>${links(['quarterly'])}</div>
     <p class="stock-section-intro">下表为公开披露的项目。关键 IT 负载、电网供电上限和业主计租容量沿用各自口径，汇总时须核对租户份额和重叠分期。客户计费还取决于设备部署、验收和合同起算日。</p>
-    <div class="capacity-legend" aria-label="交付状态图例">${Object.keys(capacityStatuses).map(capacityStatus).join('')}</div>
+    <div class="capacity-legend" aria-label="交付状态图例">${Object.keys(capacityStatuses).map(capacityStatus).join('')}
+      ${data.customerContracts?.length ? '<a class="capacity-project-link" href="#stock-crwv-customers">查看具名客户与合同</a>' : ''}</div>
     <table class="capacity-timeline">
       <caption>公开点名的项目与分期 · ${data.projects.length} 项</caption>
       <thead><tr><th scope="col">园区与来源</th>${columns.map(column => `<th scope="col">${escape(column.label)}</th>`).join('')}</tr></thead>
       <tbody>${rows}</tbody>
     </table>
+    ${customerContracts(data, links)}
     <details class="stock-revisions capacity-details"><summary>补充披露与容量口径</summary><dl>${notes}</dl></details>
   </div>`;
 }
@@ -163,7 +196,7 @@ function companyPage(s) {
   return `<article id="${id}" class="view stock-page" data-parent="stocks">
     <a class="breadcrumb" href="#stocks">← 个股跟踪</a>${companyNavigation(s.slug)}
     <div class="stock-heading"><div><h1>${escape(s.name)}</h1><p>${escape(s.listing)} · ${escape(s.sector)}</p></div><small>${s.slug === 'crwv' ? '最近更新' : '资料核对至'} ${escape(reviewDate)}</small></div>
-    <nav class="stock-contents" aria-label="本页目录">${links}</nav>
+    <nav class="stock-contents" aria-label="本页目录">${links}${s.slug === 'crwv' ? '<a href="#stock-crwv-customers">客户与合同</a>' : ''}</nav>
     <section class="stock-thesis" id="${id}-thesis"><div class="stock-byline"><h2>投资逻辑</h2>${s.thesisDate ? `<small>作者当前判断 · ${escape(s.thesisDate)}</small>` : ''}</div>
     <h3>${escape(s.question)}</h3><p>${escape(s.thesis)}</p>
     ${s.essay ? `<a class="stock-essay-link" href="#${escape(s.essay.id)}">阅读完整投资逻辑 · ${escape(s.essay.title)} →</a>` : ''}
