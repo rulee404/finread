@@ -38,6 +38,7 @@ function meta(item) {
   return `<div class="publication-meta"><span>${escape(item.reader.topic)}</span><time datetime="${escape(item.date)}">${escape(item.date)}</time></div>`;
 }
 function homeComparison() {
+  if (!Number.isFinite(lead.reader.epsForecast)) return '';
   const comparison = picks.filter(item=>Number.isFinite(item.reader.epsForecast));
   if (comparison.length < 2) return '';
   return `<div class="forecast"><span>2027 年标普 500<br>每股盈利增速预测</span>${comparison.map(item=>`<a href="#${localId(item)}"><small>${escape(item.institution)}</small><strong>${item.reader.epsForecast}<em>%</em></strong></a>`).join('')}</div>`;
@@ -74,5 +75,6 @@ function editionPage(item) {
 }
 export const researchPage = `<section class="view library" id="research"><div class="library-heading"><div><h1>研报站</h1><p>近期机构研究 · 中文精选</p></div><span>选入 ${picks.length} 篇 · 核对至 ${escape(feed.checked)}</span></div>
 <div class="library-grid" id="institution-updates">${featureCard(lead)}<div class="shelf">${picks.slice(1).map(bookshelf).join('')}</div></div>
+${editions.length > picks.length ? '<details class="content-panel directory"><summary>往期中文解读（' + (editions.length - picks.length) + '）</summary><div class="shelf">' + editions.slice(picks.length).map(bookshelf).join('') + '</div></details>' : ''}
 <details class="content-panel directory"><summary>跟踪机构与原文入口（${feed.sources.length}）</summary><ul class="institution-list">${sourceDirectory()}</ul><h3>延伸阅读</h3><ul class="institution-list">${feed.furtherReading.map(source=>`<li>${link(source.url,source.name)}<span>${escape(source.focus)}</span></li>`).join('')}</ul></details></section>
 ${editions.map(editionPage).join('\n')}`;

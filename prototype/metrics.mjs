@@ -8,6 +8,8 @@ const bls = id => ['BLS · 原始序列', 'https://data.bls.gov/timeseries/' + i
 const quote = symbol => ['Yahoo Finance · 历史行情', 'https://finance.yahoo.com/quote/' + encodeURIComponent(symbol) + '/history/'];
 const poll = ['AAII · 投资者情绪调查', 'https://www.aaii.com/sentimentsurvey'];
 const cnn = ['CNN · 指标与计算方法', 'https://www.cnn.com/markets/fear-and-greed'];
+const fearRating = { 'extreme fear':'极度恐惧', fear:'恐惧', neutral:'中性', greed:'贪婪', 'extreme greed':'极度贪婪' }[sentiment.fearGreedRating];
+const fearTime = new Intl.DateTimeFormat('zh-CN', { timeZone:'Asia/Shanghai', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false }).format(new Date(sentiment.fearGreedAsOf));
 const [, bull, neutral, bear] = sentiment.aaii.at(-1);
 const month = { cadence:'月', unit:'%', delta:'pp', digits:1 };
 const dailyIndex = { unit:' 点', delta:'点', digits:2 };
@@ -22,8 +24,8 @@ const simplify = ['Simplify · CTA 基金持仓','https://www.simplify.us/etfs/c
 const ornn = ['Ornn · 每日结算','https://data.ornn.com/'];
 const silicon = gpu => ['Silicon Data · '+gpu+' 逐日读数','https://www.silicondata.com/products/silicon-index/'+gpu.toLowerCase()];
 const gpuRate = {prefix:'$', unit:' / 卡时', delta:'美元', digits:2};
-const ctaDate = '2026-12-01';
-const tradedate = '2026-12-01';
+const ctaDate = '2026-12-04';
+const tradedate = '2026-12-04';
 
 function metric(id, label, summary, series, sources, more, options = {}) {
   return { id, label, summary, series, sources, more, unit:'', cadence:'日', digits:2, ...options };
@@ -35,7 +37,7 @@ function rentIndex(id, chip, series) {
 }
 
 export const gpuQuotes = [
-  {name:'Ornn',basis:'成交结算',date:tradedate,h100:2.87,b200:8.95,link:ornn[1],note:'已成交租约，按交易量加权并对极端价格缩尾。'},
+  {name:'Ornn',basis:'成交结算',date:tradedate,h100:3.03,b200:8.71,link:ornn[1],note:'已成交租约，按交易量加权并对极端价格缩尾。'},
   {name:'Silicon Data',basis:'标准化指数',date:inputs.siliconH100.at(-1)[0],h100:inputs.siliconH100.at(-1)[1],b200:inputs.siliconB200.at(-1)[1],link:silicon('H100')[1],note:'专业云与 GPU 市场样本，校正租期与硬件配置。',bLink:silicon('B200')[1]},
   {name:'Lambda',basis:'按需挂牌',date:'2026-12-02',h100:4.59,b200:7.69,link:'https://lambda.com/pricing',note:'8 卡 HGX 实例，官方直接列出每卡时费率，另加适用税费。'},
   {name:'Nebius',basis:'按需挂牌',date:'2026-12-02',h100:4.50,b200:8.50,link:'https://nebius.com/prices',note:'HGX 按需 GPU-hour 栏。存储等按产品另计。'},
@@ -88,7 +90,7 @@ export const groups = [
       '使用全球合计（99996）中的美国公司权益证券净交易栏。原表单位为百万美元，除以 100 得亿美元。估值变动单独列报。统计按交易对手居住地划分，数据按月滞后发布。',{cadence:'月',unit:' 亿美元',delta:'亿美元',digits:1}),
     metric('sp-cftc','标普 500 期货杠杆基金净仓位','E-mini 标普 500 期货中，杠杆基金多头张数减空头张数。',inputs.sp500Tff,[cftcSource],
       'CFTC TFF 期货口径，合约代码 13874A，按周二持仓日。杠杆基金包含多种策略及对冲交易，无法单独识别趋势跟踪 CTA。',{cadence:'周',unit:' 张',delta:'张',digits:0}),
-    metric('cftc','纳指期货杠杆基金净仓位','杠杆基金持有的 E-mini 纳指 100 期货多单减去空单。负值表示这个合约上净做空。',data.tff,[cftcSource],'单位为千张合约，含对冲交易，无法据此推断这些基金的股票总仓位。',{cadence:'周',unit:' 千张',delta:'千张',digits:1}),
+    metric('cftc','纳指期货杠杆基金净仓位','杠杆基金持有的 E-mini 纳指 100 期货多单减去空单。负值表示这个合约上净做空。',data.tff,[cftcSource],'CFTC 代码 209742，仅期货，按周二持仓日。单位为千张合约，含对冲交易，无法据此推断这些基金的股票总仓位。',{cadence:'周',unit:' 千张',delta:'千张',digits:1}),
     metric('finra','FINRA 保证金借款余额','美国会员券商客户用保证金账户借了多少钱。余额上升说明客户整体借款规模增加。',data.finra,[['FINRA · 月度余额','https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics']],'单位为万亿美元，反映证券保证金账户的借方余额。市值和账户规模都会影响总额。',{cadence:'月',unit:' 万亿美元',digits:3}),
     metric('ofr','OFR 对冲基金资产杠杆','将样本基金总资产合计除以净资产合计。倍数越高，每一美元净资产支撑的总资产越多。',data.ofr,[['OFR · Form PF 数据','https://www.financialresearch.gov/hedge-fund-monitor/datasets/fpf/']],'来自合格对冲基金 Form PF 申报。它衡量资产负债表杠杆，不能用来还原基金多空净敞口。',{cadence:'季',unit:'×',delta:'×'}),
   ]},
@@ -96,6 +98,6 @@ export const groups = [
     metric('vix','VIX 美股波动率','标普 500 期权价格隐含的未来约 30 天年化波动率。读数越高，市场预期股价起伏越大。',market['^VIX'],[['Cboe · VIX 方法','https://www.cboe.com/tradable_products/vix/'],quote('^VIX')],'它衡量的是波动幅度。仅凭指数上升无法判断大盘下一步的方向。',dailyIndex),
     metric('aaii','AAII 散户看多比例','每周受访的个人投资者中，有多少人认为未来六个月美股会上涨。',sentiment.aaii.map(([d,b])=>[d,b]),[poll],pollSplit,weekPoll),
     metric('aaii-spread','AAII 散户多空差','看多比例减去看空比例。负值表示看空者更多，差值大小反映双方人数比例相差多少。',sentiment.aaii.map(([d,b,,s])=>[d,b-s]),[poll],pollSplit,{...weekPoll,unit:' 个百分点',reference:{value:0,label:'多空比例相等'}}),
-    metric('fear-greed','CNN 恐惧与贪婪指数','综合动量、波动率等七项市场信号。分数从 0 到 100，越低越恐惧，越高越贪婪。',sentiment.fearGreed,[cnn],'本次取样为北京时间 12 月 2 日 18:27，变化按 CNN 单独发布的前收盘值计算。',{unit:' / 100',digits:1,delta:'点',previous:sentiment.fearGreedPreviousClose,context:'恐惧'}),
+    metric('fear-greed','CNN 恐惧与贪婪指数','综合动量、波动率等七项市场信号。分数从 0 到 100，越低越恐惧，越高越贪婪。',sentiment.fearGreed,[cnn],'CNN 更新时间为北京时间 ' + fearTime + '。图表采用历史序列，变化栏采用 CNN 单列的前收盘值，两种序列可能有差异。',{unit:' / 100',digits:1,delta:'点',previous:sentiment.fearGreedPreviousClose,context:fearRating}),
   ]},
 ];

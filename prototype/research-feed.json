@@ -49,6 +49,13 @@
       "focus": "美国股票策略、指数盈利和 AI 基础设施需求",
       "url": "https://www.citigroup.com/global/insights/research",
       "englishName": "Citi Research"
+    },
+    {
+      "id": "wsts",
+      "name": "世界半导体贸易统计协会",
+      "englishName": "WSTS",
+      "focus": "全球半导体销售额、产品分类与春秋两季行业预测",
+      "url": "https://www.wsts.org/"
     }
   ],
   "items": [
@@ -58,7 +65,19 @@
       "title": "高盛交易主管：AI 建设成本与信用利差可能互相强化，市场隐含开支不是公司指引",
       "note": "Anshul Sehgal 在 12 月 2 日录制、12 月 4 日发布的官网访谈中，把其此前约 1.5 万亿美元的 2027 年 AI 资本开支预期，与其估算市场当前隐含约 1 万亿美元作比较；这不是已披露企业预算下调。他指出新云融资利差上升可能抬高建设成本、减少交付并反过来影响供应商。访谈中的新云空头比例缺样本分母，不当全行业空头统计；核验仍须回到客户合同、贷款提款条件、验收和现金回款。",
       "kind": "交易主管观点 · 官网访谈逐字稿",
-      "url": "https://www.goldmansachs.com/insights/the-markets/why-ai-capex-will-impact-markets-beyond-tech-in-2027"
+      "url": "https://www.goldmansachs.com/insights/the-markets/why-ai-capex-will-impact-markets-beyond-tech-in-2027",
+      "reader": {
+        "slug": "gs-ai-capex-credit-2027",
+        "title": "信用利差怎样改变明年能建成多少 AI 算力？",
+        "intro": "高盛交易主管从股市估值倒推出约 1 万亿美元的 AI 开支预期。对比他此前估计的 1.5 万亿，两者之间的距离，取决于项目能否以可承受的利率拿到钱并按时交付。",
+        "byline": "Anshul Sehgal · 高盛固定收益、外汇及大宗商品业务联席主管",
+        "edition": "官网访谈 · 中文解读",
+        "scope": "访谈于 12 月 2 日录制，12 月 4 日发布。文中市场估计属于受访者，项目跟踪方法由 FinRead 整理。",
+        "topic": "AI 基建与信用",
+        "originalTitle": "Why AI Capex Will Impact Markets Beyond Tech in 2027",
+        "actionLabel": "阅读中文解读",
+        "sourceLabel": "高盛官网逐字稿"
+      }
     },
     {
       "source": "ms",
@@ -216,6 +235,52 @@
       "note": "PSH 三季度组合信汇总微软、Meta、亚马逊和 Alphabet 指引，估算四家公司 2026 年总资本开支约为 7,400 亿美元，并引用当时的市场共识，预计 2027 年超过 1 万亿美元。口径包含四家公司全部资本开支。",
       "kind": "PSH 投资者信 · 官方 PDF",
       "url": "https://assets.pershingsquareholdings.com/wp-content/uploads/2026/11/03160731/PSH-Portfolio-Summary-1.pdf"
+    },
+    {
+      "source": "wsts",
+      "date": "2026-12-01",
+      "title": "2027 年全球芯片销售额预计增长 44.1%，多少来自存储？",
+      "note": "WSTS 将 2026 年市场规模较春季预测上调约 2,920 亿美元。存储价格与高容量需求一起抬高了销售额，判断 AI 需求还要看出货量和产品结构。",
+      "kind": "行业协会 · 秋季预测",
+      "url": "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027",
+      "reader": {
+        "slug": "wsts-autumn-2026",
+        "title": "2027 年全球芯片销售额预计增长 44.1%，多少来自存储？",
+        "intro": "WSTS 将 2026 年市场规模较春季预测上调约 2,920 亿美元。存储价格与高容量需求一起抬高了销售额，判断 AI 需求还要看出货量和产品结构。",
+        "byline": "WSTS · 2026 年秋季全球半导体市场预测",
+        "edition": "行业原始预测 · 中文解读",
+        "scope": "数字来自 WSTS 官方秋季预测。协会按产品统计全球销售收入，下文的交叉验证方法由 FinRead 整理。",
+        "topic": "半导体供需",
+        "originalTitle": "Global Semiconductor Market More Than Doubles to $1.8T in 2026, Projected to Reach $2.6T in 2027",
+        "actionLabel": "阅读中文解读",
+        "sourceLabel": "WSTS 秋季预测原文",
+        "sources": [
+          {
+            "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7745/WSTS-Q2-Release-2026-08-06.pdf",
+            "label": "WSTS 二季度更新（旧预测口径）"
+          }
+        ]
+      }
+    },
+    {
+      "source": "ms",
+      "date": "2026-12-01",
+      "title": "自动驾驶与配送机器人，能否先在人形机器人之前跑出规模？",
+      "note": "Adam Jonas 看好 2027 年中美自动驾驶车辆和人行道配送机器人的部署增长。衡量商业进展，要看有多少设备持续完成付费任务。",
+      "kind": "策略师观点 · 官网逐字稿",
+      "url": "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/physical-ai-robots-american-manufacturing-adam-jonas",
+      "reader": {
+        "slug": "ms-physical-ai-deployment",
+        "title": "自动驾驶与配送机器人，能否先在人形机器人之前跑出规模？",
+        "intro": "Adam Jonas 看好 2027 年中美自动驾驶车辆和人行道配送机器人的部署增长。衡量商业进展，要看有多少设备持续完成付费任务。",
+        "byline": "Adam Jonas · 摩根士丹利实体 AI 与机器人策略师",
+        "edition": "策略师访谈 · 中文解读",
+        "scope": "依据摩根士丹利 12 月 1 日公布的策略师逐字稿。部署预测属于 Jonas，运营指标由 FinRead 整理。",
+        "topic": "实体 AI 与自动驾驶",
+        "originalTitle": "Can Robots Make America Build Again?",
+        "actionLabel": "阅读中文解读",
+        "sourceLabel": "摩根士丹利官网逐字稿"
+      }
     }
   ],
   "furtherReading": [

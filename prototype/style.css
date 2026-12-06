@@ -200,7 +200,7 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .journal-lead h2,.feature-reading h2,.reader-heading h1,.shelf h3 { font-family:var(--headline); letter-spacing:0; font-weight:700; text-wrap:pretty; line-height:1.35 }
 .journal-lead h2,.feature-reading h2 { font-size:clamp(25px,2.25vw,34px); margin:12px 0 }
 .journal-lead h2 a,.feature-reading h2 a,.shelf h3 a { color:inherit }
-.headline-source { color:var(--accent); font-family:var(--sans); font-weight:750; white-space:nowrap; letter-spacing:.01em }
+.headline-source { color:var(--accent); font-family:var(--sans); font-weight:750; letter-spacing:.01em }
 .journal-lead h2 .headline-source,.feature-reading h2 .headline-source,.reader-heading h1 .headline-source { display:block; font-size:1.12em; margin-bottom:5px }
 .journal-lead p,.feature-reading p { font-size:14px; line-height:1.75; margin:0 0 16px }
 .journal-lead p { color:var(--muted) }
