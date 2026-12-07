@@ -2,7 +2,7 @@
   "name": "CoreWeave",
   "listing": "Nasdaq · CRWV",
   "sector": "GPU 云与数据中心",
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-07",
   "question": "新机房能多快开始收费？收入和经营现金流何时能覆盖资本支出？",
   "thesis": "2027 年最重要的是建设速度，尤其是从通电到客户验收、起租和回款的间隔。基准模型预计全年收入在 2028 年超过现金资本支出、2029 年超过管理层口径 CapEx，经营现金流在 2030 年才覆盖现金资本支出。最后一个拐点还取决于旧 GPU 续租和新建支出回落。",
   "counter": "如果交付或预付款推迟，利息和设备款仍会到期。项目贷款覆盖率下降、旧卡空置或新建支出持续高企，都会延长对外部融资的依赖。",
@@ -95,6 +95,14 @@
     "edbuild5": [
       "X · Ed Zitron对建设方融资的质疑，非事实确认",
       "https://x.com/edzitron/status/2129311199271829764"
+    ],
+    "cbsblanche6": [
+      "CBS · 司法部长12/6节目官方逐字稿",
+      "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/"
+    ],
+    "ornn5": [
+      "Ornn · H100按需成交指数公开历史",
+      "https://api.ornnai.com/api/gpu/H100%20SXM/index-history?startDate=2026-11-28&endDate=2026-12-07"
     ]
   },
   "capitalCoverage": {
@@ -343,6 +351,29 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-05",
+      "kind": "定价与反证",
+      "title": "H100按需指数下行，企业长约与同代续租仍需分开核",
+      "body": "12月7日首次核得Ornn12/5参考点2.84美元/GPU小时，较12/4的3.03下降6.27%；指数排除预留和长期合同、贡献者未公开。Silicon Data12/6 H100小升0.31%，八家供应商九个入口公开正文未见可比挂牌变化。样本与日期不同，不由指数推公司实收同步下降。",
+      "watch": "到期GPU重签租价、租期与空置天数、集群网络服务、客户验收计费及实际回款；不以短期按需均价外推全部长约。",
+      "sources": [
+        "ornn5",
+        "cfopricing5"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "供应链与反证",
+      "title": "NVIDIA暂无犯罪证据的表述缓和叙事，未替代交付及提款",
+      "body": "司法部长12月6日官方逐字稿称目前无NVIDIA/Huang犯罪证据，但出口相关下游调查继续。对供应商刑事风险极端叙事形成反证；NVIDIA公司控制调查、台湾出货复核与最终10-Q另待核。CoreWeave尚无本次新最终贷款/首提文件，不能由部长表述推出GPU已验收或资金已到账。",
+      "watch": "43亿美元DDTL最终条款与首提、设备交付、90亿美元客户预付/押金实际收取及验收计费。",
+      "sources": [
+        "cbsblanche6",
+        "nvdaNT",
+        "cfopricing5"
+      ]
+    },
     {
       "date": "2026-12-05",
       "kind": "融资与质疑",

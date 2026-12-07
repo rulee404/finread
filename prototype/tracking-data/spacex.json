@@ -2,7 +2,7 @@
   "name": "SpaceX",
   "listing": "Nasdaq · SPCX",
   "sector": "卫星通信、航天与算力",
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-07",
   "question": "SpaceX 能否更快、更便宜地交付大型 AI 集群，并把机房转成持续收款的资产？",
   "thesis": "当前最看重地面 AI 数据中心的大规模扩张。需求强只是起点。要让股东从扩张中获益，SpaceX 必须用有优势的成本建成机房，找到愿意长期付费的客户，再让融资、设备交付和收款的时间对得上。",
   "counter": "若同口径项目看不到成本优势，大客户缩量或行使解约权，或机房延期而租金照付，规模越大，现金流缺口可能越大。",
@@ -115,6 +115,22 @@
     "colossusreply5": [
       "X · 建设速度的支持者样本",
       "https://x.com/Big_Picture_89/status/2129280963469595092"
+    ],
+    "starship43fire6": [
+      "SpaceX官方X · 12/6 Starship43六发动机静态点火",
+      "https://x.com/SpaceX/status/2129625872361525345"
+    ],
+    "muskshares6": [
+      "X · 马斯克12/6赠股计划时间表",
+      "https://x.com/elonmusk/status/2129706654359036267"
+    ],
+    "musknv6": [
+      "X · 马斯克转发NVIDIA叙事，非监管结论",
+      "https://x.com/elonmusk/status/2129705065392832542"
+    ],
+    "cbsblanche6": [
+      "CBS · 司法部长12/6节目官方逐字稿",
+      "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/"
     ]
   },
   "metrics": [
@@ -206,6 +222,13 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-06",
+      "title": "Starship43完成全时六发动机静态点火",
+      "fact": "SpaceX官方X确认Full duration six-engine static fire with Starship43。12月7日打开原帖核对，网页时间未显时区，不推定精确UTC。",
+      "impact": "提供工程测试进度证据；不是Flight16发射日期、载荷部署或客户验收，也未披露新增订单、任务利润与数据中心计费容量。下一核后续许可、飞行与合同验收。",
+      "source": "starship43fire6"
+    },
     {
       "date": "2026-12-05",
       "title": "NROL-132已发射，官方另确认Falcon9一级海上回收",
@@ -306,6 +329,29 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-06",
+      "kind": "分发与管理层计划",
+      "title": "赠股首批希望约一周内，个人股待明年6月锁定期届满",
+      "body": "马斯克原帖使用希望措辞，称首批公司股约一周内、个人另一股待明年6月自身锁定期届满。是管理层计划，尚非已交付/新融资。可见支持回复仅有限样本；推广方账户申请数未独立核为实际配股。",
+      "watch": "正式资格和分配条款、交付/稀释文件；不由申请人数推实际股数或全体政治立场。",
+      "sources": [
+        "muskshares6"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "供应链与情绪",
+      "title": "马斯克转发NVIDIA利好叙事，主管表述仍有调查边界",
+      "body": "马斯克转发Vindication；CBS官方逐字稿是司法部长称目前无犯罪证据并保留新证据起诉可能，下游出口相关调查继续。有限管理层社媒叙事不能当监管结案，也未证实GPU出货复核解除。",
+      "watch": "最终10-Q、控制整改、出货/设备交付与Apollo分批起租及客户回款。",
+      "sources": [
+        "musknv6",
+        "cbsblanche6",
+        "nvdacontrol",
+        "masterlease"
+      ]
+    },
     {
       "date": "2026-12-05",
       "kind": "建设叙事",

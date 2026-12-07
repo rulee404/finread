@@ -3,6 +3,16 @@ import { dailyCompanyWatch } from './tracking.mjs';
 import { researchHomeLead } from './research.mjs';
 export { researchPage } from './research.mjs';
 
+const dec07Daily = {
+  id: 'daily-2026-12-07', date: '2026-12-07',
+  title: '司法表态与租价分化，新交易周继续核对现金',
+  summary: 'NVIDIA 获当前证据层面的澄清，密码研究限制仍待书面确认；H100 按需指数下行与供应商挂牌稳定并存。',
+};
+const dec07Body = readFileSync(new URL('./daily-reports/ai-evidence-2026-12-07.html', import.meta.url), 'utf8');
+const dec07Sections = [['nvidia','NVIDIA 证据边界'],['crypto','密码研究与监管'],['gpu','GPU 租价分化'],['space','Starship 测试进度'],['watch','新交易周验证']];
+const dec07DailyCard = `<article class="content-panel daily-feature"><div class="publication-meta"><time datetime="${dec07Daily.date}">${dec07Daily.date}</time><span>AI 产业链</span></div><h2><a href="#${dec07Daily.id}">${dec07Daily.title}</a></h2><p>${dec07Daily.summary}</p><a class="text-link" href="#${dec07Daily.id}">阅读全文 →</a></article>`;
+const dec07DailyReader = `<article class="view reader-page" id="${dec07Daily.id}" data-parent="daily"><a class="breadcrumb" href="#daily">← 日报</a><div class="reader-heading"><div class="publication-meta"><time datetime="${dec07Daily.date}">${dec07Daily.date}</time><span>FinRead · AI 产业链</span></div><h1>${dec07Daily.title}</h1><p>${dec07Daily.summary}</p></div><div class="reader-layout"><aside class="contents" aria-label="日报目录"><details open><summary>文章目录</summary><ul>${dec07Sections.map(([slug,title])=>`<li><a href="#${dec07Daily.id}-${slug}">${title}</a></li>`).join('')}</ul></details></aside><div class="journal-text daily-story">${dec07Body}<div class="reader-end"><a href="#daily">返回日报 ↑</a><a href="#stock-crwv">查看公司跟踪 →</a></div></div></div></article>`;
+
 const dec06Daily = {
   id: 'daily-2026-12-06', date: '2026-12-06',
   title: '贷款定价与资本开支，关键证据继续落地',
@@ -74,6 +84,10 @@ const dailyIssueReader = `<article class="view reader-page" id="${dailyIssue.id}
 </article>`;
 
 const news = [
+  ['12.06','司法','NVIDIA：司法部长称目前无犯罪证据','下游出口调查继续；内控与10-Q延期仍待正式披露。','daily-2026-12-07-nvidia'],
+  ['12.06','监管','Reuters：NSA考虑AI密码研究限制','匿名源报道，正式要求、权限与适用范围仍未确认。','stock-anthropic-updates'],
+  ['12.05','租价','Ornn H100按需指数新核到2.84美元','参考点较前日下降6.27%；不代表企业长约或CoreWeave实收。','daily-2026-12-07-gpu'],
+  ['12.06','航天','Starship43完成六发动机静态点火','官方确认测试进度，尚非发射、客户验收或新增收入。','stock-spacex-updates'],
   ['12.05','融资','CoreWeave 官号转发 CFO：43 亿贷款已定价','SOFR 加 3.00% 与前期报道相符；最终签约、提款条件和到账仍需原件确认。','stock-crwv-updates'],
   ['12.04','产能','TSMC 澄清美国投资仍为 2,650 亿美元','12/6 版 CNA 完整报道补核，口头提及的 1,000 亿对应此前扩张，避免重复相加。','daily-2026-12-06-capex'],
   ['12.05','安全','Anthropic 与 OpenAI 将密码迁移提前至 2027 上半年','关键系统更早；不影响 NIST 后量子标准，未披露可独立复现方法或新增收入。','stock-anthropic-updates'],
@@ -101,7 +115,7 @@ function timeline() {
 }
 export const homeEditorial = `<div class="editorial-grid">${researchHomeLead}
 <aside class="digest"><div class="block-title"><h2>日报</h2><a href="#daily">全部日报 →</a></div>
-<ol class="timeline"><li><time datetime="${dec06Daily.date}">${dec06Daily.date.slice(5).replace('-', '.')}</time><div><small>AI 产业链</small><a class="news-title" href="#${dec06Daily.id}">${dec06Daily.title}</a></div></li></ol></aside></div>
+<ol class="timeline"><li><time datetime="${dec07Daily.date}">${dec07Daily.date.slice(5).replace('-', '.')}</time><div><small>AI 产业链</small><a class="news-title" href="#${dec07Daily.id}">${dec07Daily.title}</a></div></li></ol></aside></div>
 <div class="home-shortcuts"><a href="#weekly"><strong>本周仓位计划</strong><span>调仓条件与上周复盘 →</span></a><a href="#portfolio"><strong>公开持仓</strong><span>持仓快照与逐笔成交 →</span></a><a href="#challenge"><strong>5 万美元挑战</strong><span>独立组合与交易记录 →</span></a></div>`;
 const enterpriseEarnings = `<section class="content-panel" id="enterprise-earnings"><h2>12 月 2 日 · 企业 AI 的收入与现金检验</h2>
 <p><b>Snowflake FY2027 第三季度</b>：产品收入 16.817 亿美元，同比增长 45%；净收入留存率从上季 126% 升至 129%。全年产品收入指引从 60.70 亿上调到 62.32 亿美元。经营现金流 1.701 亿减现金资本支出 0.043 亿，简单自由现金流约 1.658 亿美元；公司调整后口径为 1.818 亿美元。GAAP 营业利润率为 −12.9%，调整后为 16.6%。<a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm" target="_blank" rel="noopener noreferrer">SEC 业绩公告 ↗</a></p>
@@ -113,6 +127,7 @@ const dec03Evidence = `<section class="content-panel" id="dec03-public-evidence"
 <p><b>11 月 ISM 服务业</b>从 54.5 升至 55.8，新订单从 55.9 升至 61.9，就业从 51.4 降至 48.9，价格指数由 73.0 降至 68.5 但仍表示上涨。光纤、存储、变压器等仍列短缺；行业问卷不能直接归为某家公司的新增订单。<a href="https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html" target="_blank" rel="noopener noreferrer">ISM 署名原始分发稿 ↗</a></p></section>`;
 export const dailyPage = `<section class="view content-page" id="daily">
   <h1>日报</h1>
+  ${dec07DailyCard}
   ${dec06DailyCard}
   ${latestDailyCard}
   <article class="content-panel daily-feature">
@@ -123,7 +138,7 @@ export const dailyPage = `<section class="view content-page" id="daily">
   </article>
   <div class="content-panel"><h2>往期市场简讯</h2>${timeline()}</div>
   ${dec03Evidence}${enterpriseEarnings}${dailyCompanyWatch}
-</section>${dec06DailyReader}${latestDailyReader}${dailyIssueReader}`;
+</section>${dec07DailyReader}${dec06DailyReader}${latestDailyReader}${dailyIssueReader}`;
 const week49Body = readFileSync(new URL('./daily-reports/ai-weekly-2026-W49.html', import.meta.url), 'utf8');
 const week49Card = `<article class="content-panel daily-feature"><div class="publication-meta"><time datetime="2026-12-06">2026-12-06</time><span>2026-W49 · 11/30—12/6</span></div><h2><a href="#weekly-2026-W49">现金转化与合规验证，周五跌势之外的整周证据</a></h2><p>比较周行情、租价、项目融资与资金口径，检验建设扩张能否转成股东现金回报。</p><a class="text-link" href="#weekly-2026-W49">阅读全文 →</a></article>`;
 const week49Reader = `<article class="view reader-page" id="weekly-2026-W49" data-parent="weekly"><a class="breadcrumb" href="#weekly">← 周报</a><div class="reader-heading"><div class="publication-meta"><time datetime="2026-12-06">2026-12-06</time><span>FinRead · W49</span></div><h1>现金转化与合规验证，周五跌势之外的整周证据</h1><p>新闻窗口11/30—12/6核对时点；市场交易周11/30—12/4，回报基准11/27收盘。</p></div><div class="journal-text daily-story">${week49Body}<div class="reader-end"><a href="#weekly">返回周报 ↑</a><a href="#daily-2026-12-06">查看最新日报 →</a></div></div></article>`;

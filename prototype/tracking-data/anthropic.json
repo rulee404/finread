@@ -2,7 +2,7 @@
   "name": "Anthropic",
   "listing": "Nasdaq · ANT",
   "sector": "企业 AI 与模型服务",
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-07",
   "question": "Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？",
   "thesis": "Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。",
   "counter": "若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。",
@@ -119,6 +119,10 @@
     "odeofficial": [
       "Ode · 与Anthropic合作的原始公告，旧背景",
       "https://www.ode.com/blog/announcing-ode-with-anthropic"
+    ],
+    "nsa6": [
+      "Reuters · NSA拟议密码研究限制，署名完整分发",
+      "https://kfgo.com/2026/12/06/exclusive-us-nsa-weighing-restrictions-on-ai-powered-cryptography-work/"
     ]
   },
   "metrics": [
@@ -203,6 +207,13 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-06",
+      "title": "Reuters称NSA考虑敏感AI密码研究安全许可，尚无成文规则",
+      "fact": "Raphael Satter署名稿援引两名知情人称，NSA考虑要求敏感密码研究政府安全许可、优先获知重要发现，并限制商业模型找密码弱点的能力；Google、OpenAI、Anthropic被报已应要求暂停相关密码研究。公司与NSA当时未回应。12月7日核对，暂停范围及具体时点属匿名人士口径。",
+      "impact": "监管约束可能影响研究访问、跨国团队和可售能力，但Reuters无法确认是否强制、法律方式、执行机关与适用范围，不能写成已生效政策或全模型研发暂停；未量化收入损失。下一核政府原文、公司回应与豁免。",
+      "source": "nsa6"
+    },
     {
       "date": "2026-12-05",
       "title": "联合声明将自家密码迁移目标提前至2027上半年",
@@ -345,6 +356,17 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-06",
+      "kind": "研究与合规",
+      "title": "安全迁移需求与研究开放成本同时上升",
+      "body": "此前两家联合声明给出2027上半年迁移目标，本次新增是NSA拟议约束的署名报道。限制模型能力与促进防御迁移可以并存；没有新增贡献利润、成功任务成本或每kWh贡献数字。",
+      "watch": "政府正式范围、企业回应、迁移验收、客户付费及留存；匿名提案不升级为强制规则。",
+      "sources": [
+        "nsa6",
+        "cryptography5"
+      ]
+    },
     {
       "date": "2026-12-05",
       "kind": "安全与披露",
