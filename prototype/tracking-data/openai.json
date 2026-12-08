@@ -2,17 +2,36 @@
   "name": "OpenAI",
   "listing": "未上市 · 公司观察",
   "sector": "ChatGPT、企业 AI 与模型 API",
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-08",
   "question": "ChatGPT 的用户规模能否持续转化为订阅、企业和 API 收入？",
   "thesis": "ChatGPT 已验证消费者付费需求。企业版、开发者 API 和广告让同一套模型进入更多预算。增长能否持续，要看客户在编程、办公等任务上是否反复付费，以及算力成本增长能否低于收入增长。",
   "counter": "若年化收入停滞，企业客户转向账单更低的模型，或付费用量增长主要靠折扣支撑，新增收入对算力支出的覆盖就会减弱。",
   "next": "跟踪 Q4 确认收入、12 月末年化收入、企业续约与扩单、免费用户广告贡献，以及每项成功任务的收费和成本。",
   "sources": {
-    "historical": ["Financial Times · 过往财务数据报道", "https://www.ft.com/content/e15b0d7e-ff6b-4f16-ba7a-4068feddb828"],
-    "firstHalf": ["WSJ · Q2 收入报道", "https://www.wsj.com/tech/ai/openais-second-quarter-sales-show-tepid-growth-compared-with-anthropic-5cb42998"],
-    "interview": ["Yahoo Finance · CFO 采访", "https://finance.yahoo.com/video/openai-cfo-q3-was-a-blockbuster-quarter-as-revenue-jumped-50-223012490.html"],
-    "cfo": ["OpenAI · CFO 年化收入回顾", "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/"],
-    "november": ["WSJ · 12 月 4 日报道", "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56"]
+    "historical": [
+      "Financial Times · 过往财务数据报道",
+      "https://www.ft.com/content/e15b0d7e-ff6b-4f16-ba7a-4068feddb828"
+    ],
+    "firstHalf": [
+      "WSJ · Q2 收入报道",
+      "https://www.wsj.com/tech/ai/openais-second-quarter-sales-show-tepid-growth-compared-with-anthropic-5cb42998"
+    ],
+    "interview": [
+      "Yahoo Finance · CFO 采访",
+      "https://finance.yahoo.com/video/openai-cfo-q3-was-a-blockbuster-quarter-as-revenue-jumped-50-223012490.html"
+    ],
+    "cfo": [
+      "OpenAI · CFO 年化收入回顾",
+      "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/"
+    ],
+    "november": [
+      "WSJ · 12 月 4 日报道",
+      "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56"
+    ],
+    "millennium8": [
+      "OpenAI · 12月8日Millennium多年合作公告",
+      "https://openai.com/index/millennium-expands-openai-access"
+    ]
   },
   "metrics": [
     {
@@ -75,6 +94,13 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-08",
+      "title": "Millennium扩大多年企业合作，合同金额与实收未披露",
+      "fact": "OpenAI官方公告扩大Millennium对ChatGPT、Codex及应用AI工程师支持的访问，覆盖投资、技术和运营团队。RSS时间05:00UTC(北京13:00)，本次晚间核验。",
+      "impact": "支持部署及工作流扩展，但未列合同金额、付费席位、实际用量、确认收入或贡献利润，不能由访问范围外推收入增长。下一核付费使用、续约、交付成本与现金回款。",
+      "source": "millennium8"
+    },
     {
       "date": "2026-12-04",
       "title": "11 月末年化收入低于内部第四季度预期",

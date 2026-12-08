@@ -2,7 +2,7 @@
   "name": "SpaceX",
   "listing": "Nasdaq · SPCX",
   "sector": "卫星通信、航天与算力",
-  "reviewed": "2026-12-07",
+  "reviewed": "2026-12-08",
   "question": "SpaceX 能否更快、更便宜地交付大型 AI 集群，并把机房转成持续收款的资产？",
   "thesis": "当前最看重地面 AI 数据中心的大规模扩张。需求强只是起点。要让股东从扩张中获益，SpaceX 必须用有优势的成本建成机房，找到愿意长期付费的客户，再让融资、设备交付和收款的时间对得上。",
   "counter": "若同口径项目看不到成本优势，大客户缩量或行使解约权，或机房延期而租金照付，规模越大，现金流缺口可能越大。",
@@ -131,6 +131,26 @@
     "cbsblanche6": [
       "CBS · 司法部长12/6节目官方逐字稿",
       "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/"
+    ],
+    "spacexend7": [
+      "SpaceX 12月7日8-K",
+      "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm"
+    ],
+    "teslaend7": [
+      "Tesla 12月7日8-K",
+      "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm"
+    ],
+    "raskin7": [
+      "Business Insider 12月7日全文转载问询函",
+      "https://www.businessinsider.com/elon-musk-spacex-data-center-deals-ndas-judiciary-committee-letter-2026-12"
+    ],
+    "oneweb7": [
+      "SpaceX OneWeb部署官帖",
+      "https://x.com/SpaceX/status/2129990275615576481"
+    ],
+    "florida7": [
+      "SpaceX佛州推进官帖",
+      "https://x.com/SpaceX/status/2130051577142538496"
     ]
   },
   "metrics": [
@@ -222,6 +242,20 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-07",
+      "title": "SpaceX与Tesla终止潜在合并讨论并解散特别委员会",
+      "fact": "SpaceX和Tesla各自8-K均确认特别委员会未能就价格、估值等条款达成一致，双方终止潜在合并讨论并解散特别委员会。Tesla另终止委员会顾问聘任，SpaceX称继续执行独立战略。",
+      "impact": "此前12月4日谈判进展的最新反证；合并协同和潜在资本安排的预期需退出基准，但不说明经营合同取消、Apollo租约变化或机房融资短缺已被证实。下一看独立资本配置、关联交易治理、交付及现金回款。",
+      "source": "spacexend7"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "OneWeb部署完成；佛州Starship硬件运输另属推进节点",
+      "fact": "SpaceX官帖确认OneWeb卫星部署完成，另称首枚赴Space Coast的Super Heavy已启程。",
+      "impact": "支持任务执行及工程推进，但没有本帖可核合同额、任务利润、客户付款或佛州首飞许可，不外推数据中心收入。",
+      "source": "oneweb7"
+    },
     {
       "date": "2026-12-06",
       "title": "Starship43完成全时六发动机静态点火",
@@ -329,6 +363,17 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-07",
+      "kind": "政治与许可",
+      "title": "民主党问询机房NDA，信息请求与停工决定分开",
+      "body": "Business Insider全文转载12月7日致SpaceXSI的Raskin问询函，要求披露机房、与政府的NDA及相关资料。官网Letters目录未见本函，故采用已打开的媒体全文转载级别；函中批评是议员立场，不等于违法认定、传票、许可撤销或停工。",
+      "watch": "公司书面回应、具体项目许可/水电条件与工期；12月9日Cochise当地听证和实际验收计费。有限政治报道不能代表民主党全国立场。",
+      "sources": [
+        "raskin7",
+        "spacexend7"
+      ]
+    },
     {
       "date": "2026-12-06",
       "kind": "分发与管理层计划",

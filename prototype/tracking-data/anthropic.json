@@ -2,7 +2,7 @@
   "name": "Anthropic",
   "listing": "Nasdaq · ANT",
   "sector": "企业 AI 与模型服务",
-  "reviewed": "2026-12-07",
+  "reviewed": "2026-12-08",
   "question": "Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？",
   "thesis": "Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。",
   "counter": "若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。",
@@ -123,6 +123,14 @@
     "nsa6": [
       "Reuters · NSA拟议密码研究限制，署名完整分发",
       "https://kfgo.com/2026/12/06/exclusive-us-nsa-weighing-restrictions-on-ai-powered-cryptography-work/"
+    ],
+    "muse7": [
+      "Meta 12月7日Muse欧盟公告",
+      "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+    ],
+    "pomelli7": [
+      "Google 12月7日Pomelli公告",
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/"
     ]
   },
   "metrics": [
@@ -356,6 +364,17 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-07",
+      "kind": "竞争与分发",
+      "title": "Meta Muse进入欧盟，免费入口与付费留存继续分开",
+      "body": "Meta官方称Muse面向欧盟上线，免费基础使用并可选订阅，支持应用/WhatsApp及连接器；Google Pomelli另新增免费营销视频格式。它们扩大Agent和内容工作流分发竞争，但没有披露Claude客户迁移、同质量成功任务成本或新增确认收入。",
+      "watch": "编程之外的企业留存、付费任务成功率、同质量总账单与贡献利润；免费覆盖不等于收费渗透。",
+      "sources": [
+        "muse7",
+        "pomelli7"
+      ]
+    },
     {
       "date": "2026-12-06",
       "kind": "研究与合规",
