@@ -43,6 +43,7 @@ function readArticle(item) {
 const editions = allItems.filter(item=>item.reader).map(readArticle);
 const picks = editions.slice(0,5);
 const lead = picks[0];
+const collections = editions.filter(item => item.reader.collection);
 const idSet = new Set(editions.map(localId));
 if (!lead || idSet.size !== editions.length) throw new Error('精选文章为空或标识重复');
 
@@ -108,6 +109,7 @@ function editionPage(item) {
 }
 export const researchPage = `<section class="view library" id="research"><div class="library-heading"><div><h1>研报站</h1><p>机构研究与 FinRead 原创专题</p></div><span>选入 ${picks.length} 篇 · 核对至 ${escape(feed.checked)}</span></div>
 <div class="library-grid" id="institution-updates">${featureCard(lead)}<div class="shelf">${picks.slice(1).map(bookshelf).join('')}</div></div>
+${collections.length ? '<section class="content-panel directory" id="research-collections" aria-labelledby="research-collections-title"><h2 id="research-collections-title">研报合集</h2><div class="shelf">' + collections.map(bookshelf).join('') + '</div></section>' : ''}
 ${editions.length > picks.length ? '<details class="content-panel directory"><summary>往期中文解读（' + (editions.length - picks.length) + '）</summary><div class="shelf">' + editions.slice(picks.length).map(bookshelf).join('') + '</div></details>' : ''}
 <details class="content-panel directory"><summary>跟踪机构与原文入口（${feed.sources.length}）</summary><ul class="institution-list">${sourceDirectory()}</ul><h3>延伸阅读</h3><ul class="institution-list">${feed.furtherReading.map(source=>`<li>${link(source.url,source.name)}<span>${escape(source.focus)}</span></li>`).join('')}</ul></details></section>
 ${editions.map(editionPage).join('\n')}`;

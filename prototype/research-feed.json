@@ -69,6 +69,101 @@
     {
       "source": "finread-company-research",
       "date": "2026-12-09",
+      "title": "2027 机构投资展望合集：18 项原文、AI 投资与市场分歧",
+      "note": "按算力与融资、市场情景、全球配置组织 18 项资料，分别列出原文或官方摘要、核心判断、重点页与口径限制。",
+      "kind": "FinRead 原创 · 研报合集",
+      "url": "https://x.com/RohOnChain/status/2130371698428158378",
+      "reader": {
+        "slug": "2027-institutional-investment-outlooks",
+        "title": "2027 机构投资展望合集：18 项原文、AI 投资与市场分歧",
+        "intro": "集中打开 18 项机构资料，先读小摩的每兆瓦模型、PGIM 的情景表，再对照美股目标、AI 资本开支、融资和现金回报。",
+        "byline": "FinRead 研究",
+        "edition": "18 项资料 · 原文导航 · 跨报告复算",
+        "scope": "核对至北京时间 2026 年 12 月 9 日。资料以 2026 年秋季发布的展望为主；页面区分 PDF 长报、公开摘要与会议逐字稿。各项机构数字是发布时的预测或情景，不是当前公司指引。",
+        "topic": "专题合集 · 2027 市场与 AI 投资",
+        "actionLabel": "打开研报合集",
+        "sourceLabel": "RohOnChain · 18 项资料的初始索引",
+        "citationLinks": true,
+        "collection": true,
+        "sources": [
+          {
+            "label": "小摩资管全球 · Still up, but a bumpier path（PDF）",
+            "url": "https://cdn.jpmorganfunds.com/content/dam/jpm-am-aem/global/en/insights/market-insights/investment-outlook-2027.pdf"
+          },
+          {
+            "label": "摩根士丹利 · Embrace Risk, but Favor Quality（官网正文）",
+            "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"
+          },
+          {
+            "label": "瑞银 CIO · Sustaining resilience（原版 PDF 公开存档）",
+            "url": "https://theideafarm.com/wp-content/uploads/2026/11/ubs-year-ahead-2027-sustaining-resilience.pdf"
+          },
+          {
+            "label": "高盛 · Global Markets Outlook: Growing Pains（官网导读）",
+            "url": "https://www.goldmansachs.com/insights/goldman-sachs-research/global-markets-outlook-growing-pains"
+          },
+          {
+            "label": "巴克莱私行 · Until the Music Stops（PDF）",
+            "url": "https://privatebank.barclays.com/content/dam/privatebank-barclays-com/en-gb/private-bank/documents/insights/2026/outlook-2027/Barclays_Private_Bank_Outlook_2027.pdf"
+          },
+          {
+            "label": "小摩私行 · The Price of Progress（PDF）",
+            "url": "https://www.jpmorgan.com/content/dam/jpmorgan/documents/wealth-management/outlook-2027.pdf"
+          },
+          {
+            "label": "PGIM · Growth Without Goldilocks（PDF）",
+            "url": "https://www.pgim.com/content/dam/pgim/us/en/pgim-center/active/documents/campaigns/PGIM_2027%20Global%20Market%20Outlook.pdf"
+          },
+          {
+            "label": "DWS · 10 Investment Themes for 2027（官网专题）",
+            "url": "https://www.deutsche-am.com/en-us/insights/cio-view/macro/10-themes-for-the-year-ahead/"
+          },
+          {
+            "label": "汇丰私行 · Think Future 2027（PDF）",
+            "url": "https://www.hsbc.com.my/content/dam/hsbc/en/docs/wealth-insights/market-outlook/investment-outlook/think-future-2027.pdf"
+          },
+          {
+            "label": "Santander · The Year Ahead 2027（PDF）",
+            "url": "https://www.santander.com/content/dam/santander-com/es/contenido-paginas/sala-de-comunicacion/the-year-ahead-2027/the-year-ahead-2027-report.pdf"
+          },
+          {
+            "label": "高盛宏观 · Steady Baseline, Downside Risks（官网摘要）",
+            "url": "https://www.goldmansachs.com/insights/articles/the-global-economy-is-forecast-to-grow-2-point-8-percent-in-2027-as-oil-prices-decline"
+          },
+          {
+            "label": "景顺 · Beyond Concentration（官网发布稿）",
+            "url": "https://www.invesco.com/hk/en/insights/press-and-media/2026/invesco-releases-2027-investment-outlook-Beyond-concentration-expects-continued-economic-expansion-and-greater-differentiation.html"
+          },
+          {
+            "label": "ING THINK · Power Play（官网总览）",
+            "url": "https://think.ing.com/reports/ing-global-outlook-power-play-report/"
+          },
+          {
+            "label": "小摩资管亚洲 · A year to stay BID（PDF）",
+            "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/regional/en/insights/market-insights/market-outlook-2027/MI-Market%20Outlook%202027.pdf"
+          },
+          {
+            "label": "Neuberger · Solving for 2027（官网逐字稿）",
+            "url": "https://www.nb.com/insights/webinar-replay-solving-for-2027"
+          },
+          {
+            "label": "ABN AMRO · How resilient is resilience?（PDF）",
+            "url": "https://assets.ctfassets.net/1u811bvgvthc/KsAQG92v2oQ85VqoY3B4m/ec19697c768241e49cecc71be5297a88/Global_Outlook_2027.pdf"
+          },
+          {
+            "label": "EFG · Outlook 2027（PDF）",
+            "url": "https://www.efginternational.com/doc/jcr:de3129b7-c06c-4c00-88ec-b5fe2c46ecd3/EFG_Outlook_2027_EN.pdf/lang:en/EFG_Outlook_2027_EN.pdf"
+          },
+          {
+            "label": "Columbia Threadneedle · Multi-Asset Investment Outlook 2027（9 月版 PDF）",
+            "url": "https://docs.columbiathreadneedle.com/documents/Multi-Asset%20Investment%20Outlook%202027%20-%20Technological%20tailwind,%20geopolitical%20headwind.pdf?inline=true"
+          }
+        ]
+      }
+    },
+    {
+      "source": "finread-company-research",
+      "date": "2026-12-09",
       "title": "Anthropic（ANT）近两周研究：企业业务在扩张，但 12 月股价先要过流通盘这一关",
       "note": "核对 Claude 企业部署、收入与算力成本，以及 12 月分批解禁和 Nasdaq-100 纳入的实际安排。另拆解第五封投资者信中的万亿美元年化情景。",
       "kind": "FinRead 原创 · 个股深度",
