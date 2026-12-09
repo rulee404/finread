@@ -2,7 +2,7 @@
   "name": "Anthropic",
   "listing": "Nasdaq · ANT",
   "sector": "企业 AI 与模型服务",
-  "reviewed": "2026-12-08",
+  "reviewed": "2026-12-09",
   "question": "Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？",
   "thesis": "Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。",
   "counter": "若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。",
@@ -89,8 +89,20 @@
       "https://grok.com/build"
     ],
     "fastentry": [
-      "CNBC · 引述Nasdaq纳入声明，交易所原件访问失败",
-      "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html"
+      "Nasdaq · 纳入 Nasdaq-100 正式公告",
+      "https://www.globenewswire.com/news-release/2026/12/04/3415341/6948/en/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution.html"
+    ],
+    "lockup": [
+      "SEC · 最终招股书第 318–319 页",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#ibc14e5b61db545f8b7ed54a5562b6f9a_17231"
+    ],
+    "dario-pacing": [
+      "Dario Amodei · 预训练排期原文",
+      "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    ],
+    "quickbooks": [
+      "Claude · QuickBooks 公开发布",
+      "https://x.com/claudeai/status/2130290328305565878"
     ],
     "pacing": [
       "Anthropic · Kaplan预训练loss与能力度量",
@@ -216,6 +228,20 @@
   ],
   "updates": [
     {
+      "date": "2026-12-09",
+      "title": "核对 12 月 15 日下一批解禁：上限 3.03 亿股",
+      "fact": "最终招股书列 1.74 亿 Class A 和 1.29 亿 Class N，适用条款自美东 06:00 起；2027 年 1 月 5 日、1 月 19 日和 2 月 2 日仍有固定日期批次。",
+      "impact": "股份有资格转让与实际抛售不同。观察解禁后相对 QQQ 的表现、成交和收盘承接，不把这一上限与指数资金预估直接相减。",
+      "source": "lockup"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Claude 在美国推出 QuickBooks 集成",
+      "fact": "Claude 可协助交易分类、对账和账单管理，用户确认后才写入；向美国各 Claude 套餐开放。",
+      "impact": "为非编程生产流程增加一个可跟踪样本；能否产生付费扩张、留存与收入尚待财务数据。",
+      "source": "quickbooks"
+    },
+    {
       "date": "2026-12-06",
       "title": "Reuters称NSA考虑敏感AI密码研究安全许可，尚无成文规则",
       "fact": "Raphael Satter署名稿援引两名知情人称，NSA考虑要求敏感密码研究政府安全许可、优先获知重要发现，并限制商业模型找密码弱点的能力；Google、OpenAI、Anthropic被报已应要求暂停相关密码研究。公司与NSA当时未回应。12月7日核对，暂停范围及具体时点属匿名人士口径。",
@@ -237,9 +263,9 @@
       "source": "pacing"
     },
     {
-      "date": "2026-12-04",
-      "title": "媒体引述Nasdaq：预计12月21日开盘前纳入Nasdaq-100",
-      "fact": "CNBC称Nasdaq宣布ANT按Fast Entry条款加入Nasdaq-100，12月21日开盘前生效，其余年度增删12月11日盘后公布。交易所官网与署名通讯稿链接本次403，当前核验级别为可靠媒体引述。",
+      "date": "2026-12-03",
+      "title": "Nasdaq 正式确认 12 月 21 日开盘前纳入 Nasdaq-100",
+      "fact": "Nasdaq 美东 12 月 3 日 20:00 公告，ANT 按 Fast Entry 条款加入 Nasdaq-100，12 月 21 日开盘前生效；年度重构完整结果 12 月 11 日盘后公布。",
       "impact": "指数需求可能变化，最终权重和实际调整资金尚未取得；不能把纳入当经营收入改善，也不估算被动买入金额。",
       "source": "fastentry"
     },
@@ -263,6 +289,13 @@
       "fact": "AWS 在发布面向推理的新芯片时披露了既有部署规模。",
       "impact": "已有大规模替代硬件路径。判断利润率能否改善，要等同类工作负载的单位成本或公司财报体现。",
       "source": "aws"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Dario：下一模型预训练由 11 月移至 1 月",
+      "fact": "CEO 称为改善安全与模型对齐，至少延后六周；较小规模内部研发未暂停。",
+      "impact": "观察下一代能力与竞争窗口。预训练开始日不等于公开发布日，不能推断现有 Claude 停更。",
+      "source": "dario-pacing"
     },
     {
       "date": "2026-11-20",

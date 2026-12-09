@@ -1,6 +1,13 @@
 {
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "sources": [
+    {
+      "id": "finread-company-research",
+      "name": "FinRead 原创",
+      "englishName": "FinRead Company Research",
+      "focus": "公司披露、产业动态、市场定价与交易事件核查",
+      "url": "https://finread.vercel.app/market.html#research"
+    },
     {
       "id": "ms",
       "name": "摩根士丹利",
@@ -59,6 +66,56 @@
     }
   ],
   "items": [
+    {
+      "source": "finread-company-research",
+      "date": "2026-12-09",
+      "title": "Anthropic（ANT）近两周研究：企业业务在扩张，但 12 月股价先要过流通盘这一关",
+      "note": "核对 Claude 企业部署、收入与算力成本，以及 12 月分批解禁和 Nasdaq-100 纳入的实际安排。另拆解第五封投资者信中的万亿美元年化情景。",
+      "kind": "FinRead 原创 · 个股深度",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "reader": {
+        "slug": "anthropic-ant-two-week-review-2026-12-09",
+        "title": "Anthropic（ANT）近两周研究：企业业务在扩张，但 12 月股价先要过流通盘这一关",
+        "intro": "ANT 两周跑赢 QQQ，但企业渠道扩张、实际收入加速和指数买盘是三件不同的事。核对 12 月 15 日解禁、12 月 21 日纳入，以及万亿美元叙事需要怎样的付费规模。",
+        "byline": "FinRead 研究",
+        "edition": "个股专题 · 财务复算 · 事件日历",
+        "scope": "核查窗口为 2026 年 11 月 25 日至 12 月 9 日（北京时间）；最新完整行情为美东 12 月 8 日正盘。除注明外，交易、解禁和指数日期均为美东时间。",
+        "topic": "ANT · 企业 AI 与 IPO 定价",
+        "actionLabel": "阅读完整研究",
+        "sourceLabel": "SEC 最终招股书",
+        "company": "anthropic",
+        "citationLinks": true,
+        "sources": [
+          {"label":"Anthropic · IPO 交割公告","url":"https://www.anthropic.com/news/ipo-close"},
+          {"label":"Nasdaq · Nasdaq-100 纳入公告","url":"https://www.globenewswire.com/news-release/2026/12/04/3415341/6948/en/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution.html"},
+          {"label":"MSCI · ANT A 股纳入公告","url":"https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZcAS5badq4U"},
+          {"label":"FTSE Russell · 12 月 4 日候选增补名单","url":"https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ru3000-additions-20261204.pdf"},
+          {"label":"LSEG · 2026 年 12 月重构日历","url":"https://www.lseg.com/en/ftse-russell/russell-reconstitution"},
+          {"label":"Stock Analysis · ANT 日线 OHLCV","url":"https://stockanalysis.com/stocks/ant/history/?p=custom&start=2026-11-25&end=2026-12-08"},
+          {"label":"Yahoo Finance · QQQ 历史行情","url":"https://finance.yahoo.com/quote/QQQ/history/"},
+          {"label":"Dario Amodei · We Must Pace the Frontier, Part 2","url":"https://darioamodei.com/post/we-must-pace-the-frontier-part-2"},
+          {"label":"Dario Amodei · 12 月 8 日加州提案回应","url":"https://x.com/DarioAmodei/status/2130409054237298715"},
+          {"label":"Jared Kaplan · 模型能力与训练算力","url":"https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"},
+          {"label":"AWS · Claude Managed Agents 预览","url":"https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"},
+          {"label":"Amazon · Claude 客户机房部署与意向案例","url":"https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"},
+          {"label":"Amazon · Trainium 与 Claude","url":"https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"},
+          {"label":"Claude Platform · 版本更新","url":"https://platform.claude.com/docs/en/release-notes/overview"},
+          {"label":"Claude · QuickBooks 集成","url":"https://x.com/claudeai/status/2130290328305565878"},
+          {"label":"Latent Space · Ode 工程负责人访谈","url":"https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/"},
+          {"label":"Yahoo Finance · 转述 Jeff Pu 收入估计","url":"https://finance.yahoo.com/technology/ai/articles/anthropic-climbs-4-gf-securities-142156142.html"},
+          {"label":"Ramp · 企业 AI 支出与 token 指标","url":"https://ramp.com/data/ai-index?detail=maker&metric=token-spend&mode=share"},
+          {"label":"Vercel · Gemini 4 AI Gateway 首周样本","url":"https://x.com/vercel/status/2127788958469816437"},
+          {"label":"06.ai · 模型公司运行率追踪","url":"https://06.ai/trackers/openai-anthropic-revenue/"},
+          {"label":"CISA · ONCD、NSA、CISA 联合声明","url":"https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"},
+          {"label":"Anthropic 与 OpenAI · 12 月 5 日联合声明","url":"https://www.anthropic.com/news/joint-statement-cryptography"},
+          {"label":"Reuters · 拟议研究限制报道","url":"https://kfgo.com/2026/12/06/exclusive-us-nsa-weighing-restrictions-on-ai-powered-cryptography-work/"},
+          {"label":"Gavin Baker · 云增量与模型公司估值","url":"https://x.com/GavinSBaker/status/2129694349881745894"},
+          {"label":"Whale Analyzer · 第五封投资者信逐页解读","url":"https://whaleanalyzer.com/zh/academy/situational-awareness-letter-5-q3-2026#letter-revenue"},
+          {"label":"Refine · 第五封投资者信数学与口径复核","url":"https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter"},
+          {"label":"Themes ETFs · 指数资金第三方预测汇总","url":"https://themesetfs.com/insights/anthropic-index-inclusion-when-ant-could-join-the-russell-1000-and-nasdaq-100"}
+        ]
+      }
+    },
     {
       "source": "ms",
       "date": "2026-12-07",

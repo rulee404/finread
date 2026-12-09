@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { companyRampSnapshot, rampBoard } from './ramp-tokens.mjs';
 import { companyLabRunRate, labRunRateBoard } from './lab-run-rates.mjs';
+import { companyResearchLinks } from './research.mjs';
 
 const anthropicEssay = readFileSync(new URL('./tracking-data/anthropic-thesis.html', import.meta.url), 'utf8');
 const crwvCapacity = JSON.parse(readFileSync(new URL('./tracking-data/crwv-capacity.json', import.meta.url), 'utf8'));
@@ -300,6 +301,7 @@ function companyPage(s) {
     <section class="stock-thesis" id="${id}-thesis"><div class="stock-byline"><h2>投资逻辑</h2>${s.thesisDate ? `<small>作者当前判断 · ${escape(s.thesisDate)}</small>` : ''}</div>
     <h3>${escape(s.question)}</h3><p>${escape(s.thesis)}</p>
     ${s.essay ? `<a class="stock-essay-link" href="#${escape(s.essay.id)}">阅读完整投资逻辑 · ${escape(s.essay.title)} →</a>` : ''}
+    ${companyResearchLinks(s.slug)}
     ${pillars ? `<ul class="stock-observations stock-pillars">${pillars}</ul>` : ''}
     <div class="stock-checks"><div><h4>什么会削弱判断</h4><p>${escape(s.counter)}</p></div><div><h4>下一步验证</h4><p>${escape(s.next)}</p></div></div>
     ${history ? `<details class="stock-revisions"><summary>查看逻辑修订记录</summary>${history}</details>` : ''}</section>

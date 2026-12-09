@@ -11,6 +11,22 @@ function link(url, text) {
   if (new URL(url).protocol !== 'https:') throw new Error('研究来源须使用 HTTPS');
   return `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(text)} ↗</a>`;
 }
+function readerBlock(block, render) {
+  const lines = block.split('\n').map(line => line.trim());
+  if (lines.length < 3 || !lines[0].startsWith('|') || !/^\|(?:\s*:?-{3,}:?\s*\|)+$/.test(lines[1])) {
+    return `<p>${render(block)}</p>`;
+  }
+  const rows = lines.map(line => {
+    if (!line.startsWith('|') || !line.endsWith('|')) throw new Error('研报表格须以竖线界定每行');
+    return line.slice(1, -1).split('|').map(cell => cell.trim());
+  });
+  const [headers, , ...data] = rows;
+  if (rows.some(row => row.length !== headers.length)) throw new Error('研报表格列数不一致');
+  return `<div class="reader-data-region" tabindex="0" role="region" aria-label="研究数据表，可横向滚动"><table>
+    <thead><tr>${headers.map(cell => `<th scope="col">${render(cell)}</th>`).join('')}</tr></thead>
+    <tbody>${data.map(([rowHeader, ...cells]) => `<tr><th scope="row">${render(rowHeader)}</th>${cells.map(cell => `<td>${render(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>`;
+}
 function readArticle(item) {
   const slug = item.reader.slug;
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('无效文章标识 ' + slug);
@@ -46,6 +62,12 @@ function homeComparison() {
 export const researchHomeLead = `<article class="journal-lead"><div class="lead-story"><div class="lead-meta"><a class="issue-label" href="#research">研报站 · 本期主读</a><time datetime="${escape(lead.date)}">${escape(lead.date)}</time></div>
 <h2><a href="#${localId(lead)}">${headline(lead)}</a></h2><p>${escape(lead.reader.intro)}</p><a class="journal-action" href="#${localId(lead)}">${actionLabel(lead)} →</a></div>${homeComparison()}</article>`;
 
+export function companyResearchLinks(company) {
+  return editions.filter(item => item.reader.company === company).map(item =>
+    `<a class="stock-essay-link" href="#${localId(item)}">${escape(item.date)} 个股专题 · ${escape(item.reader.title)} →</a>`
+  ).join('');
+}
+
 function featureCard(item) {
   return `<article class="feature-reading">${meta(item)}<h2><a href="#${localId(item)}">${headline(item)}</a></h2><p>${escape(item.reader.intro)}</p><a class="reader-link" href="#${localId(item)}">${actionLabel(item)} →</a><small>${escape(item.reader.edition)} · 约 ${item.minutes} 分钟</small></article>`;
 }
@@ -63,17 +85,28 @@ function editionPage(item) {
   const id = localId(item);
   const sections = item.sections.map((section,i)=>({...section, anchor:id+'-s'+(i+1)}));
   const toc = sections.map(s=>`<li><a href="#${s.anchor}">${escape(s.heading)}</a></li>`).join('');
-  const body = sections.map(s=>`<section id="${s.anchor}"><h2>${escape(s.heading)}</h2>${s.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')}</section>`).join('');
+  const sources = [{url:item.url, label:item.reader.sourceLabel ?? '英文原文'}, ...(item.reader.sources ?? [])];
+  const render = item.reader.citationLinks ? value => escape(value).replace(/【(\d+)】/g, (citation, index) => {
+    const source = sources[Number(index) - 1];
+    if (!source) throw new Error('研报引用没有对应来源 ' + id + ' ' + citation);
+    if (new URL(source.url).protocol !== 'https:') throw new Error('研究来源须使用 HTTPS');
+    return `<a class="reader-citation" href="${escape(source.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(source.label)}">${citation}</a>`;
+  }) : escape;
+  const body = sections.map(s => `<section id="${s.anchor}"><h2>${escape(s.heading)}</h2>${s.paragraphs.map(block => readerBlock(block, render)).join('')}</section>`).join('');
   const originalTitle = item.reader.originalTitle ? `<p lang="en">${escape(item.reader.originalTitle)}</p>` : '';
-  const primarySource = link(item.url, item.reader.sourceLabel ?? '英文原文');
-  const sourceLinks = [primarySource, ...(item.reader.sources ?? []).map(source => link(source.url, source.label))];
+  const sourceLinks = sources.map((source, i) => link(source.url, (item.reader.citationLinks ? `【${i + 1}】` : '') + source.label));
+  const sourceList = item.reader.citationLinks
+    ? `<details class="reader-source-list"><summary>全部资料来源（${sourceLinks.length}）</summary><ul>${sourceLinks.map(a => `<li>${a}</li>`).join('')}</ul></details>`
+    : sourceLinks.join(' · ');
+  const companyLink = item.reader.company && /^[a-z0-9-]+$/.test(item.reader.company)
+    ? `<a href="#stock-${item.reader.company}">查看个股跟踪 →</a>` : '';
   return `<article class="view reader-page" id="${id}" data-parent="research"><a class="breadcrumb" href="#research">← 研报站</a>
 <div class="reader-heading">${meta(item)}<h1>${headline(item)}</h1>${originalTitle}<div class="reader-signature">${escape(item.reader.byline)}<span>${escape(item.reader.edition)} · 约 ${item.minutes} 分钟</span></div></div>
 <div class="reader-layout"><aside class="contents"><details open><summary>文章目录</summary><ul>${toc}</ul></details></aside>
-<div class="journal-text"><div class="translation-line"><p>${escape(item.reader.scope)} 章节导航由 FinRead 整理。</p>${sourceLinks.join(' · ')}</div>${body}
-<div class="reader-end">${link(item.url,item.reader.sourceLabel ?? '核对英文原文')}<a href="#research">返回研报站 ↑</a></div></div></div></article>`;
+<div class="journal-text"><div class="translation-line"><p>${escape(item.reader.scope)}${item.reader.citationLinks ? '' : ' 章节导航由 FinRead 整理。'}</p>${sourceList}</div>${body}
+<div class="reader-end">${companyLink}${link(item.url,item.reader.sourceLabel ?? '核对英文原文')}<a href="#research">返回研报站 ↑</a></div></div></div></article>`;
 }
-export const researchPage = `<section class="view library" id="research"><div class="library-heading"><div><h1>研报站</h1><p>近期机构研究 · 中文精选</p></div><span>选入 ${picks.length} 篇 · 核对至 ${escape(feed.checked)}</span></div>
+export const researchPage = `<section class="view library" id="research"><div class="library-heading"><div><h1>研报站</h1><p>机构研究与 FinRead 原创专题</p></div><span>选入 ${picks.length} 篇 · 核对至 ${escape(feed.checked)}</span></div>
 <div class="library-grid" id="institution-updates">${featureCard(lead)}<div class="shelf">${picks.slice(1).map(bookshelf).join('')}</div></div>
 ${editions.length > picks.length ? '<details class="content-panel directory"><summary>往期中文解读（' + (editions.length - picks.length) + '）</summary><div class="shelf">' + editions.slice(picks.length).map(bookshelf).join('') + '</div></details>' : ''}
 <details class="content-panel directory"><summary>跟踪机构与原文入口（${feed.sources.length}）</summary><ul class="institution-list">${sourceDirectory()}</ul><h3>延伸阅读</h3><ul class="institution-list">${feed.furtherReading.map(source=>`<li>${link(source.url,source.name)}<span>${escape(source.focus)}</span></li>`).join('')}</ul></details></section>

@@ -249,6 +249,14 @@ form button {border:0;padding:7px 12px;border-radius:5px;background:var(--accent
 .journal-text section { margin-top:28px }
 .journal-text h2 { font-size:21px; letter-spacing:-.025em; line-height:1.45; margin-bottom:9px }
 .journal-text section p { font-size:16px; line-height:1.92; color:var(--ink); margin:0 0 13px }
+.reader-data-region { max-width:100%; overflow-x:auto; margin:13px 0 20px }
+.reader-data-region table { width:100%; min-width:490px; border-collapse:collapse; font-size:13px; line-height:1.62; text-align:left }
+.reader-data-region th,.reader-data-region td { padding:9px 10px; border-bottom:1px solid var(--rule); vertical-align:top }
+.reader-data-region thead th { border-bottom:2px solid var(--rule); white-space:nowrap }
+.reader-data-region tbody th { font-weight:650; color:var(--ink) }
+.reader-citation { font-size:.78em; white-space:nowrap }
+.reader-source-list summary { cursor:pointer; font-weight:650 }
+.reader-source-list ul { margin:6px 0 0; padding-left:20px }
 .journal-text section:target h2 { color:var(--accent) }
 .reader-end { font-size:13px; margin-top:26px; padding-top:15px; border-top:1px solid var(--rule) }
 .daily-feature { border-top:3px solid var(--accent) }
