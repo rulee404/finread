@@ -25,7 +25,7 @@ const ornn = ['Ornn · 每日结算','https://data.ornn.com/'];
 const silicon = gpu => ['Silicon Data · '+gpu+' 逐日读数','https://www.silicondata.com/products/silicon-index/'+gpu.toLowerCase()];
 const gpuRate = {prefix:'$', unit:' / 卡时', delta:'美元', digits:2};
 const ctaDate = '2026-12-04';
-const tradedate = '2026-12-04';
+const tradedate = '2026-12-08';
 
 function metric(id, label, summary, series, sources, more, options = {}) {
   return { id, label, summary, series, sources, more, unit:'', cadence:'日', digits:2, ...options };
@@ -37,7 +37,7 @@ function rentIndex(id, chip, series) {
 }
 
 export const gpuQuotes = [
-  {name:'Ornn',basis:'成交结算',date:tradedate,h100:3.03,b200:8.71,link:ornn[1],note:'已成交租约，按交易量加权并对极端价格缩尾。'},
+  {name:'Ornn',basis:'成交结算',date:'2026-12-04',h100:3.03,b200:8.71,link:ornn[1],note:'本行保留12月4日可比双型号读数；12月8日H100新读数2.98另列下方指标，B200本轮未重核。'},
   {name:'Silicon Data',basis:'标准化指数',date:inputs.siliconH100.at(-1)[0],h100:inputs.siliconH100.at(-1)[1],b200:inputs.siliconB200.at(-1)[1],link:silicon('H100')[1],note:'专业云与 GPU 市场样本，校正租期与硬件配置。',bLink:silicon('B200')[1]},
   {name:'Lambda',basis:'按需挂牌',date:'2026-12-02',h100:4.59,b200:7.69,link:'https://lambda.com/pricing',note:'8 卡 HGX 实例，官方直接列出每卡时费率，另加适用税费。'},
   {name:'Nebius',basis:'按需挂牌',date:'2026-12-02',h100:4.50,b200:8.50,link:'https://nebius.com/prices',note:'HGX 按需 GPU-hour 栏。存储等按产品另计。'},
@@ -58,6 +58,10 @@ export const groups = [
     metric('cpi-energy','能源 CPI 环比','汽油、电力等能源项目的价格变化，常是总体与核心通胀分化的原因。', inputs.energyMom,[bls('CUSR0000SA0E')],'按相邻月份季调指数计算。分项涨幅代表价格变化，计算对整体 CPI 的贡献还需要相对权重。',{...month,digits:2}),
   ]},
   { id:'rates', section:'macro', title:'利率与风险定价', metrics:[
+    metric('treasury-cmt-2y','美国2年期国债CMT','美国财政部每日公布的2年期恒定期限收益率。',data.cmt2Y,[['美国财政部 · CMT','https://home.treasury.gov/resource-center-data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026']],'日度CMT，并非盘中期货或政策利率；变化以基点计算。',{unit:'%',delta:'bp',digits:2}),
+    metric('treasury-cmt-10y','美国10年期国债CMT','美国财政部每日公布的10年期恒定期限收益率。',data.cmt10Y,[['美国财政部 · CMT','https://home.treasury.gov/resource-center-data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026']],'日度CMT；与原Yahoo收益率报价历史分别展示。',{unit:'%',delta:'bp',digits:2}),
+    metric('treasury-cmt-30y','美国30年期国债CMT','美国财政部每日公布的30年期恒定期限收益率。',data.cmt30Y,[['美国财政部 · CMT','https://home.treasury.gov/resource-center-data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026']],'日度CMT，变化以基点计算。',{unit:'%',delta:'bp',digits:2}),
+
     metric('treasury','美国 10 年期国债收益率','美国政府长期借款的基准利率。收益率上升时，未来利润折算到今天的价值通常下降。',market['^TNX'],[quote('^TNX')],'取 10 年期美债收益率行情收盘值。变化按基点计算。',{unit:'%',delta:'bp',digits:3}),
     metric('sofr','SOFR 隔夜融资利率','用美债作抵押借一晚现金的成本。与 SOFR 挂钩的浮息债务会随基准重新定价。',data.sofr,[['纽约联储 · SOFR','https://www.newyorkfed.org/markets/reference-rates/sofr']],'按纽约联储公布的利率生效日列示。',{unit:'%',delta:'bp'}),
     metric('oas','美国高收益债利差 OAS','低评级企业债相对美债多付的收益率。利差扩大，说明投资者要求更多信用风险补偿。',data.oasBps,[['ICE BofA 指数 · FRED 数据','https://fred.stlouisfed.org/series/BAMLH0A0HYM2']],'已调整债券内含期权。FRED 原序列的单位为百分点，表中换算为基点，100 个基点等于 1 个百分点。',{unit:' bp',delta:'bp',digits:0}),
@@ -66,7 +70,12 @@ export const groups = [
     metric('dxy','美元指数 DXY','美元相对欧元、日元等六种货币的强弱。指数上涨表示美元对这个货币篮子升值。',market['DX-Y.NYB'],[quote('DX-Y.NYB')],'欧元权重最高。变化栏为指数相对前收的涨跌幅。',{unit:' 点'}),
     metric('wti','WTI 原油近月期货','一桶美国基准原油最近交割月份的期货报价，可用来跟踪能源成本。',market['CL=F'],[quote('CL=F')],'单位为美元／桶。近月合约换月也可能引起报价变化。',usd),
   ]},
+  { id:'semiconductor-market', section:'ai', title:'半导体市场', metrics:[
+    metric('sox','费城半导体指数 SOX','美国上市半导体公司的市场价格指数。',market['^SOX'],[quote('^SOX')],'按最近完整正盘收盘值列示。指数涨跌不能直接识别资金净申赎。',dailyIndex),
+    metric('smh','VanEck 半导体 ETF SMH','跟踪半导体产业股票组合的交易所基金。',market['SMH'],[quote('SMH')],'按最近完整正盘收盘价列示；市场价格与基金净值及份额申赎分开。',usd),
+  ]},
   { id:'industry', section:'ai', title:'GPU 租价趋势', metrics:[
+    metric('ornn-h100-latest','Ornn H100 SXM成交基准','公开API中的H100 SXM每卡时基准，排除预留及长约。',[['2026-12-07',2.96],['2026-12-08',2.98]],[ornn],'成交量加权并对极端值缩尾；样本与Silicon标准化指数不同，不拼接趋势。',{prefix:'$',unit:' / 卡时',digits:2}),
     rentIndex('h100','H100',inputs.siliconH100),
     rentIndex('b200','B200',inputs.siliconB200),
   ]},

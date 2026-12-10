@@ -9,6 +9,16 @@ const challengeCapitalUsd = new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', maximumFractionDigits: 0,
 }).format(challengeCapital);
 
+const dec10Daily = {
+  id: 'daily-2026-12-10', date: '2026-12-10',
+  title: '加息、融资交割与项目暂停，算力建设更要核对现金',
+  summary: 'FOMC加息，CoreWeave证券发行交割；博通披露新增长与现金流，NVIDIA最终季报和同行项目融资提供新的风险证据。',
+};
+const dec10Body = readFileSync(new URL('./daily-reports/ai-cash-rates-2026-12-10.html', import.meta.url), 'utf8');
+const dec10Sections = [["rates", "政策利率与融资"], ["cash", "证券交割与建设融资"], ["earnings", "财报与控制"], ["market", "半导体反弹"], ["products", "分发与效率"], ["tsmc", "TSMC月营收"], ["watch", "下一步验证"]];
+const dec10DailyCard = `<article class="content-panel daily-feature"><div class="publication-meta"><time datetime="${dec10Daily.date}">${dec10Daily.date}</time><span>AI 产业链</span></div><h2><a href="#${dec10Daily.id}">${dec10Daily.title}</a></h2><p>${dec10Daily.summary}</p><a class="text-link" href="#${dec10Daily.id}">阅读全文 →</a></article>`;
+const dec10DailyReader = `<article class="view reader-page" id="${dec10Daily.id}" data-parent="daily"><a class="breadcrumb" href="#daily">← 日报</a><div class="reader-heading"><div class="publication-meta"><time datetime="${dec10Daily.date}">${dec10Daily.date}</time><span>FinRead · AI 产业链</span></div><h1>${dec10Daily.title}</h1><p>${dec10Daily.summary}</p></div><div class="reader-layout"><aside class="contents" aria-label="日报目录"><details open><summary>文章目录</summary><ul>${dec10Sections.map(([slug,title])=>`<li><a href="#${dec10Daily.id}-${slug}">${title}</a></li>`).join('')}</ul></details></aside><div class="journal-text daily-story">${dec10Body}<div class="reader-end"><a href="#daily">返回日报 ↑</a><a href="#stock-crwv">查看公司跟踪 →</a></div></div></div></article>`;
+
 const dec08Daily = {
   id: 'daily-2026-12-08', date: '2026-12-08',
   title: 'CoreWeave 新融资与合并讨论终止，现金验证进入下一步',
@@ -100,6 +110,10 @@ const dailyIssueReader = `<article class="view reader-page" id="${dailyIssue.id}
 </article>`;
 
 const news = [
+  ["12.09", "政策", "FOMC加息25bp，2027年利率预测上调", "预测与承诺路径区分，浮息建设融资继续核提款和回款。", "daily-2026-12-10-rates"],
+  ["12.09", "融资", "CoreWeave证券组合完成交割", "净额29.604亿美元，客户预付与DDTL释放单列。", "stock-crwv-updates"],
+  ["12.09", "财报", "博通AI收入223亿美元，现金转化环比回落", "下一季指引与实际确认收入分开。", "daily-2026-12-10-earnings"],
+  ["12.09", "风险", "Monarch因融资未完成减缓施工", "Nscale预计2027Q1融资交割后恢复，尚非永久取消。", "stock-anthropic-updates"],
   ['12.07','融资','CoreWeave 披露约30亿美元股权与权证组合发行','预计12/9交割、净额29.604亿美元；客户预付、ATM实收与贷款提款分别核对。','stock-crwv-updates'],
   ['12.07','并购','SpaceX与Tesla终止潜在合并评估','双方8-K称未能就价格及其他条款达成一致，独立经营成为当前验证基线。','stock-spacex-updates'],
   ['12.07','市场','SOX再跌约3.96%，尚不能由跌幅识别CTA卖盘','ETF份额未核全，不把价格导致的AUM下降当净赎回。','daily-2026-12-08-market'],
@@ -134,7 +148,7 @@ function timeline() {
 }
 export const homeEditorial = `<div class="editorial-grid">${researchHomeLead}
 <aside class="digest"><div class="block-title"><h2>日报</h2><a href="#daily">全部日报 →</a></div>
-<ol class="timeline"><li><time datetime="${dec08Daily.date}">${dec08Daily.date.slice(5).replace('-', '.')}</time><div><small>AI 产业链</small><a class="news-title" href="#${dec08Daily.id}">${dec08Daily.title}</a></div></li></ol></aside></div>
+<ol class="timeline"><li><time datetime="${dec10Daily.date}">${dec10Daily.date.slice(5).replace('-', '.')}</time><div><small>AI 产业链</small><a class="news-title" href="#${dec10Daily.id}">${dec10Daily.title}</a></div></li></ol></aside></div>
 <div class="home-shortcuts"><a href="#weekly"><strong>本周仓位计划</strong><span>调仓条件与上周复盘 →</span></a><a href="#portfolio"><strong>公开持仓</strong><span>持仓快照与逐笔成交 →</span></a><a href="#challenge"><strong>${challengeLabel}</strong><span>独立组合与交易记录 →</span></a></div>`;
 const enterpriseEarnings = `<section class="content-panel" id="enterprise-earnings"><h2>12 月 2 日 · 企业 AI 的收入与现金检验</h2>
 <p><b>Snowflake FY2027 第三季度</b>：产品收入 16.817 亿美元，同比增长 45%；净收入留存率从上季 126% 升至 129%。全年产品收入指引从 60.70 亿上调到 62.32 亿美元。经营现金流 1.701 亿减现金资本支出 0.043 亿，简单自由现金流约 1.658 亿美元；公司调整后口径为 1.818 亿美元。GAAP 营业利润率为 −12.9%，调整后为 16.6%。<a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm" target="_blank" rel="noopener noreferrer">SEC 业绩公告 ↗</a></p>
@@ -146,6 +160,7 @@ const dec03Evidence = `<section class="content-panel" id="dec03-public-evidence"
 <p><b>11 月 ISM 服务业</b>从 54.5 升至 55.8，新订单从 55.9 升至 61.9，就业从 51.4 降至 48.9，价格指数由 73.0 降至 68.5 但仍表示上涨。光纤、存储、变压器等仍列短缺；行业问卷不能直接归为某家公司的新增订单。<a href="https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html" target="_blank" rel="noopener noreferrer">ISM 署名原始分发稿 ↗</a></p></section>`;
 export const dailyPage = `<section class="view content-page" id="daily">
   <h1>日报</h1>
+  ${dec10DailyCard}
   ${dec08DailyCard}
   ${dec07DailyCard}
   ${dec06DailyCard}
@@ -158,7 +173,7 @@ export const dailyPage = `<section class="view content-page" id="daily">
   </article>
   <div class="content-panel"><h2>往期市场简讯</h2>${timeline()}</div>
   ${dec03Evidence}${enterpriseEarnings}${dailyCompanyWatch}
-</section>${dec08DailyReader}${dec07DailyReader}${dec06DailyReader}${latestDailyReader}${dailyIssueReader}`;
+</section>${dec10DailyReader}${dec08DailyReader}${dec07DailyReader}${dec06DailyReader}${latestDailyReader}${dailyIssueReader}`;
 const week49Body = readFileSync(new URL('./daily-reports/ai-weekly-2026-W49.html', import.meta.url), 'utf8');
 const week49Card = `<article class="content-panel daily-feature"><div class="publication-meta"><time datetime="2026-12-06">2026-12-06</time><span>2026-W49 · 11/30—12/6</span></div><h2><a href="#weekly-2026-W49">现金转化与合规验证，周五跌势之外的整周证据</a></h2><p>比较周行情、租价、项目融资与资金口径，检验建设扩张能否转成股东现金回报。</p><a class="text-link" href="#weekly-2026-W49">阅读全文 →</a></article>`;
 const week49Reader = `<article class="view reader-page" id="weekly-2026-W49" data-parent="weekly"><a class="breadcrumb" href="#weekly">← 周报</a><div class="reader-heading"><div class="publication-meta"><time datetime="2026-12-06">2026-12-06</time><span>FinRead · W49</span></div><h1>现金转化与合规验证，周五跌势之外的整周证据</h1><p>新闻窗口11/30—12/6核对时点；市场交易周11/30—12/4，回报基准11/27收盘。</p></div><div class="journal-text daily-story">${week49Body}<div class="reader-end"><a href="#weekly">返回周报 ↑</a><a href="#daily-2026-12-06">查看最新日报 →</a></div></div></article>`;

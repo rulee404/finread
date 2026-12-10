@@ -2,13 +2,24 @@
   "name": "Alphabet / Google",
   "listing": "Nasdaq · GOOGL / GOOG",
   "sector": "Google Cloud、Gemini、搜索与广告",
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-10",
   "question": "Gemini 能否扩大云与订阅收入，同时维持搜索广告的赚钱能力？",
   "thesis": "Alphabet 能通过 Gemini API、云基础设施、TPU、订阅和搜索广告变现。云业务率先体现 AI 需求。股东回报还取决于 AI 搜索的单次查询收入，以及云毛利能否覆盖持续增加的基础设施投入。",
   "counter": "若 AI Mode 查询占比上升而变现率改善缓慢，或第三方算力和新增折旧持续压低云利润率，AI 使用量增长对利润和现金流的拉动可能减弱。",
   "next": "逐季跟踪云 AI 收入、TPU 系统销售、Gemini Enterprise 扩单、AI Mode 单次查询变现，以及资本开支后的自由现金流。",
   "sources": {
-    "q3": ["Alphabet · 2026 Q3 财报会", "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/"]
+    "q3": [
+      "Alphabet · 2026 Q3 财报会",
+      "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/"
+    ],
+    "nano8": [
+      "Google · Nano Banana 3",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    ],
+    "ultra9": [
+      "Google · 第三方编程Agent试点",
+      "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    ]
   },
   "metrics": [
     {
@@ -65,11 +76,26 @@
   ],
   "updates": [
     {
+      "date": "2026-12-08",
+      "title": "Nano Banana 3扩展图像编辑与企业分发",
+      "fact": "Google发布Nano Banana 3，支持对象与图层编辑，并通过Gemini API及Adobe、Figma等渠道分发。原文12月8日发布、12月9日更新。",
+      "impact": "产品和分发能力增强，免费入口、API挂牌与合作伙伴集成尚不能直接外推新增付费、Cloud确认收入或利润。",
+      "source": "nano8"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "AI Ultra增加第三方编程Agent限期试点",
+      "fact": "合资格第三方编程Agent可参与30日试点至2027年1月9日，单独使用额度未披露。",
+      "impact": "增加工作流入口和留存验证样本；关注实际付费和同质量任务成本，不能把试点访问当新增收入。",
+      "source": "ultra9"
+    },
+    {
       "date": "2026-10-28",
       "title": "Google Cloud 收入翻倍，AI Mode 查询增长",
       "fact": "Alphabet 报告 Google Cloud 收入 307 亿美元，同比增长 103%。管理层同时表示，AI Mode 的变现水平仍低于传统搜索。",
       "impact": "云 AI 收入和搜索单次查询变现分别决定新增收入与现有利润的变化。",
       "source": "q3"
     }
-  ]
+  ],
+  "signals": []
 }

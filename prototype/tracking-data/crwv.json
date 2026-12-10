@@ -2,7 +2,7 @@
   "name": "CoreWeave",
   "listing": "Nasdaq · CRWV",
   "sector": "GPU 云与数据中心",
-  "reviewed": "2026-12-08",
+  "reviewed": "2026-12-10",
   "question": "新机房能多快开始收费？收入和经营现金流何时能覆盖资本支出？",
   "thesis": "2027 年最重要的是建设速度，尤其是从通电到客户验收、起租和回款的间隔。基准模型预计全年收入在 2028 年超过现金资本支出、2029 年超过管理层口径 CapEx，经营现金流在 2030 年才覆盖现金资本支出。最后一个拐点还取决于旧 GPU 续租和新建支出回落。",
   "counter": "如果交付或预付款推迟，利息和设备款仍会到期。项目贷款覆盖率下降、旧卡空置或新建支出持续高企，都会延长对外部融资的依赖。",
@@ -111,6 +111,18 @@
     "finalpros7": [
       "CoreWeave 12月7日最终424B2",
       "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm"
+    ],
+    "crwvclose9": [
+      "CoreWeave · 12月9日8-K",
+      "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm"
+    ],
+    "nscale9": [
+      "WCHS · Nscale发言人回应",
+      "https://wchstv.com/news/local/development-of-mason-county-data-center-project-paused-to-address-project-financing"
+    ],
+    "fed9": [
+      "Fed · 12月9日FOMC声明",
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
     ]
   },
   "capitalCoverage": {
@@ -316,6 +328,13 @@
   ],
   "updates": [
     {
+      "date": "2026-12-09",
+      "title": "组合证券完成交割，净额29.604亿美元",
+      "fact": "12月9日8-K确认此前定价的证券组合已于当日完成交割，扣承销折扣及预计发行费用后的净额约29.604亿美元。700万股普通股、4300万预付权证和随附5000万可分离权证的原条款继续适用。",
+      "impact": "交割从预期事项变为已发生事实，降低本笔证券融资执行风险。没有由此确认客户预付全部实收、43亿美元DDTL最终签署或托管资金全部释放，亦不代表今日现金余额。",
+      "source": "crwvclose9"
+    },
+    {
       "date": "2026-12-07",
       "title": "30亿美元证券组合已定价，客户额外预付仍为预期",
       "fact": "最终424B2列700万股Class A、4300万份预付权证及5000万份可分离权证。每股/每份预付权证均与一份可分离权证组成60美元发行组合；预付权证余下行权价0.000005美元，可分离权证行权价95美元，期限至2031年12月19日。预计12月9日交割，扣承销费及预计费用后净额29.604亿美元。官网称Jane Street将购买这批证券，Q4 ATM已收约6.5亿美元，另预计收新客户额外预付逾15亿美元。",
@@ -373,6 +392,18 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-09",
+      "kind": "融资与反证",
+      "title": "股权融资落地，同行项目暂停提示融资与需求的时点差",
+      "body": "CoreWeave完成证券交割；同窗Nscale向当地媒体确认Monarch项目因融资未完成而减缓施工。后者不是CoreWeave项目，也不是其客户违约证据，但说明签约需求不自动完成建设融资。FOMC加息提高浮息资金基准。",
+      "watch": "客户预付实收、最终DDTL与托管释放、设备验收及计费回款；按项目核建设和偿债时间。",
+      "sources": [
+        "crwvclose9",
+        "nscale9",
+        "fed9"
+      ]
+    },
     {
       "date": "2026-12-07",
       "kind": "融资与稀释",

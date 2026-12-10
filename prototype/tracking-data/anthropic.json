@@ -2,7 +2,7 @@
   "name": "Anthropic",
   "listing": "Nasdaq · ANT",
   "sector": "企业 AI 与模型服务",
-  "reviewed": "2026-12-09",
+  "reviewed": "2026-12-10",
   "question": "Claude 能否在编程之外再造一条增长曲线，并在模型换代前赚回训练投入？",
   "thesis": "Anthropic 同时掌握前沿模型和直接面向付费用户的产品。看好它，是因为模型每学会做一类有价值的工作，Claude 就可能进入企业的另一笔预算。长期股东回报还取决于它能保留多少效率收益，以及上一代模型能否在下一代接棒前收回投入。",
   "counter": "若新场景长期停在试用，老客户扩张减慢，或降价与模型换代吃掉每项任务的贡献利润，即使总用量增加，也应下调预期。",
@@ -143,6 +143,18 @@
     "pomelli7": [
       "Google 12月7日Pomelli公告",
       "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/"
+    ],
+    "nscale9": [
+      "WCHS · Nscale发言人回应",
+      "https://wchstv.com/news/local/development-of-mason-county-data-center-project-paused-to-address-project-financing"
+    ],
+    "aup9": [
+      "Anthropic · 使用政策",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "ultra9": [
+      "Google · 第三方编程Agent试点",
+      "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
     ]
   },
   "metrics": [
@@ -227,6 +239,20 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-09",
+      "title": "Monarch建设暂停，融资兑现成为下游验证点",
+      "fact": "WCHS在12月9日18:36EST刊文，直接引述Nscale发言人称Monarch项目正有序减缓施工，融资尚未最终完成；公司预计2027年第一季度融资交割后恢复加速。",
+      "impact": "这是供应链项目融资与工期的新风险证据。项目与Anthropic合同金额、退出条件及直接收入影响尚未获原始合同验证，不将暂停等同永久取消或违约。",
+      "source": "nscale9"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "密码用途限制应按攻击行为界定",
+      "fact": "Anthropic使用政策明确禁止开发密码攻击，包括破坏加密、认证或数字签名等。原政策已直接核对。",
+      "impact": "不能概括为禁止所有密码学或安全研究；受影响收入、客户数与合规成本尚未披露。",
+      "source": "aup9"
+    },
     {
       "date": "2026-12-09",
       "title": "核对 12 月 15 日下一批解禁：上限 3.03 亿股",
@@ -397,6 +423,17 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-09",
+      "kind": "竞争与交付",
+      "title": "Google开放第三方编程Agent试点，容量交付风险并行",
+      "body": "Google AI Ultra面向合资格第三方coding agents推出30日试点，至2027年1月9日；独立额度未披露。工作流分发竞争增强，但不等于Claude客户迁移。Nscale融资暂停另需沿合同与交付节点核验。",
+      "watch": "同质量成功任务成本、非编程付费留存、云容量实际验收和贡献利润。",
+      "sources": [
+        "ultra9",
+        "nscale9"
+      ]
+    },
     {
       "date": "2026-12-07",
       "kind": "竞争与分发",

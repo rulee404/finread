@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-05",
+  "checked": "2026-12-10",
   "readings": [
     {
       "label": "野村 · 标普 500 趋势信号",
@@ -58,32 +58,26 @@
     ]
   },
   "fund": {
-    "date": "2026-12-04",
-    "source": [
-      "First Trust · 基金持仓表；纳指与罗素合约本期未列示",
-      "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMF"
-    ],
+    "date": "2026-12-08",
     "positions": [
-      [
-        "标普 500",
-        "ESZ6",
-        1,
-        365250
-      ],
       [
         "道琼斯工业指数",
         "DMZ6",
         -11,
-        -2794495
+        -2792845
       ],
       [
         "标普中盘 400",
         "FAZ6",
         -18,
-        -6628500
+        -6522120
       ]
     ],
-    "note": "仅列最新官方表中出现的美国股指期货。NQZ6 与 RTYZ6 不再列示，未把缺失填为零。相对 12 月 1 日，ES 从 −12 张转为 +1，Dow 从 +8 转为 −11，中盘仍为 −18；无法仅凭两个截面判断具体交易时间。"
+    "note": "本轮官网仅列这两笔美国股指期货；未列S&P500、Nasdaq及Russell行不补零。单只管理期货基金，非全行业CTA。",
+    "source": [
+      "First Trust · FMF官方持仓",
+      "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMF"
+    ]
   },
   "scenarioHistory": [
     {
@@ -148,6 +142,34 @@
           -7481970
         ]
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "source": [
+        "First Trust · 基金持仓表；纳指与罗素合约本期未列示",
+        "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMF"
+      ],
+      "positions": [
+        [
+          "标普 500",
+          "ESZ6",
+          1,
+          365250
+        ],
+        [
+          "道琼斯工业指数",
+          "DMZ6",
+          -11,
+          -2794495
+        ],
+        [
+          "标普中盘 400",
+          "FAZ6",
+          -18,
+          -6628500
+        ]
+      ],
+      "note": "仅列最新官方表中出现的美国股指期货。NQZ6 与 RTYZ6 不再列示，未把缺失填为零。相对 12 月 1 日，ES 从 −12 张转为 +1，Dow 从 +8 转为 −11，中盘仍为 −18；无法仅凭两个截面判断具体交易时间。"
     }
   ]
 }

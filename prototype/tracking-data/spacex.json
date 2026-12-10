@@ -2,7 +2,7 @@
   "name": "SpaceX",
   "listing": "Nasdaq · SPCX",
   "sector": "卫星通信、航天与算力",
-  "reviewed": "2026-12-08",
+  "reviewed": "2026-12-10",
   "question": "SpaceX 能否更快、更便宜地交付大型 AI 集群，并把机房转成持续收款的资产？",
   "thesis": "当前最看重地面 AI 数据中心的大规模扩张。需求强只是起点。要让股东从扩张中获益，SpaceX 必须用有优势的成本建成机房，找到愿意长期付费的客户，再让融资、设备交付和收款的时间对得上。",
   "counter": "若同口径项目看不到成本优势，大客户缩量或行使解约权，或机房延期而租金照付，规模越大，现金流缺口可能越大。",
@@ -151,6 +151,14 @@
     "florida7": [
       "SpaceX佛州推进官帖",
       "https://x.com/SpaceX/status/2130051577142538496"
+    ],
+    "cochise9": [
+      "KVOA · Cochise听证报道",
+      "https://www.kvoa.com/news/cochisecounty/hundreds-pack-cochise-county-meeting-on-massive-spacex-project/article_66ff9bb5-fc6f-4de5-a73c-5ae05a74e16a.html"
+    ],
+    "nscale9": [
+      "WCHS · Nscale发言人回应",
+      "https://wchstv.com/news/local/development-of-mason-county-data-center-project-paused-to-address-project-financing"
     ]
   },
   "metrics": [
@@ -242,6 +250,13 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-09",
+      "title": "Cochise听证已到时，最终决议仍待原件确认",
+      "fact": "当地报道确认居民参加Cochise大型项目听证；本轮取得的议程与新闻尚不能核实最终许可决定及附带条件。",
+      "impact": "将会期推进与许可获批、通电、验收及起租分开。继续查正式决议、水电要求和公司工期回应，不将听证当批准。",
+      "source": "cochise9"
+    },
     {
       "date": "2026-12-07",
       "title": "SpaceX与Tesla终止潜在合并讨论并解散特别委员会",
@@ -363,6 +378,17 @@
     }
   ],
   "signals": [
+    {
+      "date": "2026-12-09",
+      "kind": "许可与融资",
+      "title": "建设速度仍受许可条件及资金时点约束",
+      "body": "Cochise最终决议未核；同行Monarch因融资未完成而减缓施工，不能直接归因SpaceX。当前判断仍须由具体项目的成本、融资、接电与客户验收验证。",
+      "watch": "县政府正式决议、融资租赁逐批交付与起租，以及已验收计费容量。",
+      "sources": [
+        "cochise9",
+        "nscale9"
+      ]
+    },
     {
       "date": "2026-12-07",
       "kind": "政治与许可",

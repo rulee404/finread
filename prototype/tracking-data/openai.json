@@ -2,7 +2,7 @@
   "name": "OpenAI",
   "listing": "未上市 · 公司观察",
   "sector": "ChatGPT、企业 AI 与模型 API",
-  "reviewed": "2026-12-08",
+  "reviewed": "2026-12-10",
   "question": "ChatGPT 的用户规模能否持续转化为订阅、企业和 API 收入？",
   "thesis": "ChatGPT 已验证消费者付费需求。企业版、开发者 API 和广告让同一套模型进入更多预算。增长能否持续，要看客户在编程、办公等任务上是否反复付费，以及算力成本增长能否低于收入增长。",
   "counter": "若年化收入停滞，企业客户转向账单更低的模型，或付费用量增长主要靠折扣支撑，新增收入对算力支出的覆盖就会减弱。",
@@ -31,6 +31,10 @@
     "millennium8": [
       "OpenAI · 12月8日Millennium多年合作公告",
       "https://openai.com/index/millennium-expands-openai-access"
+    ],
+    "energy9": [
+      "OpenAI · 推理能耗研究",
+      "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
     ]
   },
   "metrics": [
@@ -95,6 +99,13 @@
   ],
   "updates": [
     {
+      "date": "2026-12-09",
+      "title": "公开推理能耗分布，均值与中位数差异很大",
+      "fact": "OpenAI研究使用2026年7月、覆盖逾四分之一推理容量的样本：每次查询用电中位0.33Wh、均值2.9Wh；较3月平均下降27%。范围不含训练、API及芯片和机房建造。",
+      "impact": "长尾、模型和任务组合会改变均值，单次降耗不代表总需求下降，也不能与单token能耗或每kWh贡献利润混用。",
+      "source": "energy9"
+    },
+    {
       "date": "2026-12-08",
       "title": "Millennium扩大多年企业合作，合同金额与实收未披露",
       "fact": "OpenAI官方公告扩大Millennium对ChatGPT、Codex及应用AI工程师支持的访问，覆盖投资、技术和运营团队。RSS时间05:00UTC(北京13:00)，本次晚间核验。",
@@ -115,5 +126,6 @@
       "impact": "编程和企业代理带来新的付费场景。后续观察同一批企业客户的续约和支出。",
       "source": "interview"
     }
-  ]
+  ],
+  "signals": []
 }
