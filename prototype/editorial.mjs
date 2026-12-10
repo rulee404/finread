@@ -3,6 +3,12 @@ import { dailyCompanyWatch } from './tracking.mjs';
 import { researchHomeLead } from './research.mjs';
 export { researchPage } from './research.mjs';
 
+const challengeCapital = 100_000;
+const challengeLabel = `${challengeCapital / 10_000} 万美元挑战`;
+const challengeCapitalUsd = new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+}).format(challengeCapital);
+
 const dec08Daily = {
   id: 'daily-2026-12-08', date: '2026-12-08',
   title: 'CoreWeave 新融资与合并讨论终止，现金验证进入下一步',
@@ -129,7 +135,7 @@ function timeline() {
 export const homeEditorial = `<div class="editorial-grid">${researchHomeLead}
 <aside class="digest"><div class="block-title"><h2>日报</h2><a href="#daily">全部日报 →</a></div>
 <ol class="timeline"><li><time datetime="${dec08Daily.date}">${dec08Daily.date.slice(5).replace('-', '.')}</time><div><small>AI 产业链</small><a class="news-title" href="#${dec08Daily.id}">${dec08Daily.title}</a></div></li></ol></aside></div>
-<div class="home-shortcuts"><a href="#weekly"><strong>本周仓位计划</strong><span>调仓条件与上周复盘 →</span></a><a href="#portfolio"><strong>公开持仓</strong><span>持仓快照与逐笔成交 →</span></a><a href="#challenge"><strong>5 万美元挑战</strong><span>独立组合与交易记录 →</span></a></div>`;
+<div class="home-shortcuts"><a href="#weekly"><strong>本周仓位计划</strong><span>调仓条件与上周复盘 →</span></a><a href="#portfolio"><strong>公开持仓</strong><span>持仓快照与逐笔成交 →</span></a><a href="#challenge"><strong>${challengeLabel}</strong><span>独立组合与交易记录 →</span></a></div>`;
 const enterpriseEarnings = `<section class="content-panel" id="enterprise-earnings"><h2>12 月 2 日 · 企业 AI 的收入与现金检验</h2>
 <p><b>Snowflake FY2027 第三季度</b>：产品收入 16.817 亿美元，同比增长 45%；净收入留存率从上季 126% 升至 129%。全年产品收入指引从 60.70 亿上调到 62.32 亿美元。经营现金流 1.701 亿减现金资本支出 0.043 亿，简单自由现金流约 1.658 亿美元；公司调整后口径为 1.818 亿美元。GAAP 营业利润率为 −12.9%，调整后为 16.6%。<a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm" target="_blank" rel="noopener noreferrer">SEC 业绩公告 ↗</a></p>
 <p><b>Salesforce FY2027 第三季度</b>：收入 116.30 亿美元，同比增长 13%，其中 Informatica 贡献 4.70 亿美元。简单自由现金流 14.66 亿美元，同比下降约 33%；GAAP／调整后营业利润率为 22.8%／36.4%。这些集团数字尚不能单独证明 Agent 产品的实际付费与利润。<a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm" target="_blank" rel="noopener noreferrer">SEC 业绩公告 ↗</a></p>
@@ -160,10 +166,10 @@ export const weeklyPage = `<section class="view content-page" id="weekly"><h1>�
 <div class="content-panel"><div class="block-title"><h2>本周仓位变动计划</h2><small>11 月 30 日 — 12 月 6 日</small></div><p>本周暂无已公开计划。</p>
 <details class="plan-editor"><summary>编辑本机草稿</summary><form id="plan"><label>准备调整的仓位<input name="allocation" placeholder="标的或板块、当前占比、目标占比"></label><label>什么条件下行动<input name="trigger" placeholder="记录可核验的价格、数据或事件"></label><label>什么变化会让计划失效<input name="cancel" placeholder="判断失效或放弃操作的条件"></label><label>执行后复盘<textarea name="review" placeholder="实际成交、偏离计划的原因"></textarea></label><div><button>保存本机草稿</button> <output id="saved" aria-live="polite"></output></div></form></details></div>
 <div class="content-panel"><h2>往期周报</h2><details open><summary><time>2026.04.06</time>　稳定币、预测市场与平台收入</summary><p>旧站第 12 期比较三种收入来源。关注 Robinhood 的交易收入能否扩展到更多品类、Coinbase 的订阅与服务能否缓冲交易波动，以及 Circle 的支付网络何时贡献收入。该期留下的是研究判断，具体仓位比例未披露。</p><a data-site-path="/weekly/weekly-12" hidden>阅读周报原文 →</a></details><details><summary><time>2026.03.09</time>　增长与利润能否同时维持？</summary><p>旧站第 8 期从 Robinhood 的收入增速与利润率出发，讨论加密交易活跃带来的周期性收入，以及订阅等收入的持续性。</p><a data-site-path="/weekly/weekly-8" hidden>阅读周报原文 →</a></details></div></section>${week49Reader}`;
-export const portfolioPage = `<section class="view content-page" id="portfolio"><h1>公开持仓</h1><p class="deck">按报表期查看持仓快照与逐笔成交。5 万美元挑战单独记账。</p>
-<div class="portfolio-nav"><a href="#positions">持仓快照</a><a href="#trades">全部交易单</a><a href="#challenge">5 万美元挑战</a></div>
+export const portfolioPage = `<section class="view content-page" id="portfolio"><h1>公开持仓</h1><p class="deck">按报表期查看持仓快照与逐笔成交。${challengeLabel}单独记账。</p>
+<div class="portfolio-nav"><a href="#positions">持仓快照</a><a href="#trades">全部交易单</a><a href="#challenge">${challengeLabel}</a></div>
 <section class="content-panel" id="positions"><h2>持仓快照</h2><div data-ledger="positions">尚未发布持仓快照。</div></section>
 <section class="content-panel" id="trades"><h2>全部交易单</h2><div data-ledger="trades">尚未发布逐笔成交。股票和期权按成交时间排列。</div></section>
-<section class="content-panel challenge" id="challenge"><div class="block-title"><h2>5 万美元挑战</h2><small>独立组合</small></div><p class="challenge-number">$50,000 <small>挑战起始本金</small></p><div data-ledger="challenge">挑战起始日、净值与成交记录待首次披露。</div></section>
+<section class="content-panel challenge" id="challenge"><div class="block-title"><h2>${challengeLabel}</h2><small>独立组合</small></div><p class="challenge-number">${challengeCapitalUsd} <small>挑战起始本金</small></p><div data-ledger="challenge">挑战起始日、净值与成交记录待首次披露。</div></section>
 <details class="content-panel import"><summary>本机预览交易报表</summary><p>选择 IBKR Activity Statement 的 CSV，预览其中的期末持仓和成交明细。刷新后清除。挑战账户请单独选择对应报表。</p>
-<label>预览组合 <select id="book"><option value="main">主组合</option><option value="challenge">5 万美元挑战</option></select></label> <label>选择 CSV <input id="statement" type="file" accept=".csv,text/csv"></label><output id="import-status" aria-live="polite"></output></details></section>`;
+<label>预览组合 <select id="book"><option value="main">主组合</option><option value="challenge">${challengeLabel}</option></select></label> <label>选择 CSV <input id="statement" type="file" accept=".csv,text/csv"></label><output id="import-status" aria-live="polite"></output></details></section>`;
